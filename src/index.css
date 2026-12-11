@@ -1400,9 +1400,35 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .topbar {
     padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-name {
+    font-size: 13.5px;
+  }
+
+  .top-nav {
+    gap: 4px;
+  }
+
+  .topbar .icon-btn,
+  .topbar .search-pill {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    justify-content: center;
   }
 
   .progress-pill {

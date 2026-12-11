@@ -69,7 +69,7 @@ export const TrackDropdown: React.FC<TrackDropdownProps> = ({ value, onChange })
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select learning track"
-        className="h-8 px-2.5 sm:px-3 rounded-lg border border-[var(--line-2)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-xs sm:text-[12.5px] font-semibold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
+        className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border border-[var(--line-2)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-xs sm:text-[12.5px] font-semibold inline-flex items-center gap-1 sm:gap-2 cursor-pointer transition-colors whitespace-nowrap"
       >
         <span className="text-[var(--accent)] flex items-center">{selected.icon}</span>
         <span>{selected.label}</span>
@@ -83,7 +83,7 @@ export const TrackDropdown: React.FC<TrackDropdownProps> = ({ value, onChange })
         <div
           role="listbox"
           aria-label="Learning tracks"
-          className="absolute right-0 lg:left-0 lg:right-auto mt-1.5 w-56 rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-xl p-1.5 z-50"
+          className="fixed left-3 right-3 sm:absolute sm:left-auto sm:right-0 lg:left-0 lg:right-auto mt-1.5 sm:w-64 rounded-xl border border-[var(--line)] bg-[var(--surface)] shadow-xl p-1.5 z-50"
           style={{ boxShadow: '0 12px 32px -8px rgba(0, 0, 0, 0.22)' }}
         >
           <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
