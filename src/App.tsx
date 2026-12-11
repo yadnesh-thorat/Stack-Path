@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   BookOpen,
   Briefcase,
@@ -12,6 +12,7 @@ import {
   Folder,
   FolderOpen,
   GitBranch,
+  HelpCircle,
   Layers,
   Lightbulb,
   Menu,
@@ -59,6 +60,7 @@ import { AskChatGptButton } from './components/AskChatGptButton';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MockTimerPill } from './components/MockTimerPill';
 import { TrackDropdown } from './components/TrackDropdown';
+import { WelcomeGuideModal } from './components/WelcomeGuideModal';
 import { applyPageSeo } from './utils/seo';
 
 type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os';
@@ -192,6 +194,11 @@ export default function App() {
   }, []);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [globalSearchOpen, setGlobalSearchOpen] = useState<boolean>(false);
+  const [guideOpen, setGuideOpen] = useState<boolean>(() => !localStorage.getItem('stackpath_onboarded'));
+  const closeGuide = useCallback(() => {
+    localStorage.setItem('stackpath_onboarded', '1');
+    setGuideOpen(false);
+  }, []);
 
   // DSA Lab state
   const [dsaPracticeMode, setDsaPracticeMode] = useState<'visual' | 'testcases'>('visual');
@@ -353,8 +360,13 @@ export default function App() {
     }
   }, [language, conceptId, selectedTheoryId]);
 
-  // Keep URL synced to /python/... or /java/...
+  // Keep URL synced to /python/... or /java/... after user navigates (keep / on initial visit)
+  const hasNavigatedRef = useRef(window.location.pathname !== '/');
   useEffect(() => {
+    if (!hasNavigatedRef.current) {
+      hasNavigatedRef.current = true;
+      return;
+    }
     const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId);
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
@@ -844,6 +856,15 @@ export default function App() {
               <ChevronRight size={16} />
             </button>
           </div>
+
+          <button
+            className="icon-btn"
+            onClick={() => setGuideOpen(true)}
+            title="How StackPath works"
+            aria-label="How StackPath works"
+          >
+            <HelpCircle size={15} />
+          </button>
 
           <button
             className="icon-btn"
@@ -2327,6 +2348,8 @@ export default function App() {
           setMode('theory');
         }}
       />
+
+      <WelcomeGuideModal open={guideOpen} onClose={closeGuide} />
     </div>
   );
 }
