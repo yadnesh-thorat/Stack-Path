@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stack-path.vercel.app/sitemap.xml
+Sitemap: https://stack-lilac-psi.vercel.app/sitemap.xml

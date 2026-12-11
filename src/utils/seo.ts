@@ -19,17 +19,20 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 export function applyPageSeo({ title, description, path, section, itemTitle }: PageSeoParams) {
   const origin = window.location.origin.startsWith('http')
     ? window.location.origin
-    : 'https://stack-path.vercel.app';
+    : 'https://stack-lilac-psi.vercel.app';
   const canonicalUrl = `${origin}${path}`;
   const cleanDesc = description.replace(/`/g, '').slice(0, 160);
+  const ogImage = `${origin}/og-image.png`;
 
   document.title = title;
   setMeta('name', 'description', cleanDesc);
   setMeta('property', 'og:title', title);
   setMeta('property', 'og:description', cleanDesc);
   setMeta('property', 'og:url', canonicalUrl);
+  setMeta('property', 'og:image', ogImage);
   setMeta('name', 'twitter:title', title);
   setMeta('name', 'twitter:description', cleanDesc);
+  setMeta('name', 'twitter:image', ogImage);
 
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
