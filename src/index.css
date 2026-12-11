@@ -1336,14 +1336,37 @@ textarea:focus-visible {
   }
 
   .py-view {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
     overflow: visible;
   }
 
   .py-pane {
-    padding: 14px 16px;
-    overflow: visible;
+    padding: 14px 14px;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .py-pane pre,
+  .py-pane table,
+  .center pre,
+  .right pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .narrative-box,
+  .py-prose,
+  .card,
+  .step-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 
   .theory-grid {

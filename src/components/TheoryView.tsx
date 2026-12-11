@@ -163,7 +163,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
     <div className="py-view">
       {/* Left: W3Schools-Style Structured Tutorial & Related Questions */}
       <section className="py-pane">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
             style={{
               fontSize: 11.5,
@@ -178,7 +178,7 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
           >
             <BookOpen size={14} /> DSA Theory #{theoryItem.id}
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <AskChatGptButton
               title={theoryItem.question}
               context={theoryItem.answer}
