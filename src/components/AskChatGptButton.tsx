@@ -1,0 +1,69 @@
+import React from 'react';
+import { Sparkles } from 'lucide-react';
+
+interface AskChatGptButtonProps {
+  title: string;
+  context?: string;
+  language?: string;
+  code?: string;
+  compact?: boolean;
+}
+
+export function buildChatGptUrl({
+  title,
+  context,
+  language,
+  code,
+}: Omit<AskChatGptButtonProps, 'compact'>): string {
+  const parts: string[] = [
+    `I am studying "${title}"${language ? ` in ${language}` : ''}.`,
+  ];
+  if (context) {
+    parts.push(`Concept: ${context}`);
+  }
+  if (code) {
+    parts.push(`Here is the code/query:\n\`\`\`\n${code.slice(0, 900)}\n\`\`\``);
+  }
+  parts.push(
+    'Please explain the intuition step-by-step, walk through an example, mention common edge cases/mistakes, and give me 1-2 follow-up practice variations.'
+  );
+  const prompt = parts.join('\n\n');
+  return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+}
+
+export const AskChatGptButton: React.FC<AskChatGptButtonProps> = ({
+  title,
+  context,
+  language,
+  code,
+  compact = false,
+}) => {
+  const url = buildChatGptUrl({ title, context, language, code });
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open this question directly in ChatGPT"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 6,
+        padding: compact ? '4px 9px' : '5px 11px',
+        borderRadius: 8,
+        border: '1px solid var(--b-side)',
+        background: 'var(--b-soft)',
+        color: 'var(--b-ink)',
+        fontSize: 12,
+        fontWeight: 600,
+        textDecoration: 'none',
+        cursor: 'pointer',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      <Sparkles size={13} />
+      <span>Ask ChatGPT</span>
+    </a>
+  );
+};
