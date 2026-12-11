@@ -14,6 +14,7 @@ import {
   GitBranch,
   Layers,
   Lightbulb,
+  Menu,
   Moon,
   PanelLeft,
   Pause,
@@ -23,6 +24,7 @@ import {
   SkipBack,
   SkipForward,
   Sun,
+  X,
 } from 'lucide-react';
 import { LESSONS, THEORY_QA, PRACTICAL_SOLUTIONS } from './data/curriculum';
 import { PYTHON_CONCEPTS, ConceptLevel } from './data/pythonConcepts';
@@ -179,7 +181,14 @@ export default function App() {
     if (path.startsWith('/python')) return 'python';
     return (localStorage.getItem('dsa_lang') as Language) || initial.language;
   });
-  const [sidebarOpen, setSidebarOpen] = useState<boolean>(true);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 1024 : true
+  );
+  const closeMobileSidebar = useCallback(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 1024) {
+      setSidebarOpen(false);
+    }
+  }, []);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [globalSearchOpen, setGlobalSearchOpen] = useState<boolean>(false);
 
@@ -634,6 +643,55 @@ export default function App() {
   const isSolved = solvedIds.has(lesson.id);
   const isLanguageTrack = mode === 'dsa' || mode === 'python' || mode === 'theory';
 
+  const navArrows = useMemo(() => {
+    let canPrev = false;
+    let canNext = false;
+    let onPrevItem = () => { };
+    let onNextItem = () => { };
+
+    if (mode === 'git') {
+      const i = GIT_QUESTIONS.findIndex((g) => g.id === gitQId);
+      canPrev = i > 0; canNext = i < GIT_QUESTIONS.length - 1;
+      onPrevItem = () => { setGitQId(GIT_QUESTIONS[i - 1].id); setGitStepIdx(0); setGitPlaying(false); };
+      onNextItem = () => { setGitQId(GIT_QUESTIONS[i + 1].id); setGitStepIdx(0); setGitPlaying(false); };
+    } else if (mode === 'jsreact' && jsReactSubMode === 'concepts') {
+      const i = JS_REACT_QUESTIONS.findIndex((j) => j.id === jsReactQId);
+      canPrev = i > 0; canNext = i < JS_REACT_QUESTIONS.length - 1;
+      onPrevItem = () => { setJsReactQId(JS_REACT_QUESTIONS[i - 1].id); setJsReactStepIdx(0); setJsReactPlaying(false); };
+      onNextItem = () => { setJsReactQId(JS_REACT_QUESTIONS[i + 1].id); setJsReactStepIdx(0); setJsReactPlaying(false); };
+    } else if (mode === 'os') {
+      const i = OS_TOPICS.findIndex((o) => o.id === osId);
+      canPrev = i > 0; canNext = i < OS_TOPICS.length - 1;
+      onPrevItem = () => setOsId(OS_TOPICS[i - 1].id);
+      onNextItem = () => setOsId(OS_TOPICS[i + 1].id);
+    } else if (mode === 'dataqa') {
+      const i = DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId);
+      canPrev = i > 0; canNext = i < DATA_QA_TOPICS.length - 1;
+      onPrevItem = () => setDataQaId(DATA_QA_TOPICS[i - 1].id);
+      onNextItem = () => setDataQaId(DATA_QA_TOPICS[i + 1].id);
+    } else if (mode === 'interview') {
+      const i = INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId);
+      canPrev = i > 0; canNext = i < INTERVIEW_TOPICS.length - 1;
+      onPrevItem = () => setInterviewId(INTERVIEW_TOPICS[i - 1].id);
+      onNextItem = () => setInterviewId(INTERVIEW_TOPICS[i + 1].id);
+    } else if (mode === 'python') {
+      canPrev = conceptIdx > 0; canNext = conceptIdx < activeConcepts.length - 1;
+      onPrevItem = () => setConceptId(activeConcepts[conceptIdx - 1].id);
+      onNextItem = () => setConceptId(activeConcepts[conceptIdx + 1].id);
+    } else if (mode === 'dsa' && language === 'sql') {
+      const i = SQL_QUESTIONS.findIndex((s) => s.id === sqlQId);
+      canPrev = i > 0; canNext = i < SQL_QUESTIONS.length - 1;
+      onPrevItem = () => { setSqlQId(SQL_QUESTIONS[i - 1].id); setSqlStepIdx(0); setSqlPlaying(false); };
+      onNextItem = () => { setSqlQId(SQL_QUESTIONS[i + 1].id); setSqlStepIdx(0); setSqlPlaying(false); };
+    } else {
+      canPrev = lessonIdx > 0; canNext = lessonIdx < LESSONS.length - 1;
+      onPrevItem = () => selectLesson(LESSONS[lessonIdx - 1].id);
+      onNextItem = () => selectLesson(LESSONS[lessonIdx + 1].id);
+    }
+
+    return { canPrev, canNext, onPrevItem, onNextItem };
+  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
+
   const handlePickRandom = useCallback(() => {
     if (mode === 'git') {
       const r = GIT_QUESTIONS[Math.floor(Math.random() * GIT_QUESTIONS.length)];
@@ -673,11 +731,18 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <button
-            className="icon-btn"
+            className="icon-btn sidebar-toggle-btn"
             onClick={() => setSidebarOpen((o) => !o)}
-            title="Toggle curriculum sidebar"
+            title={sidebarOpen ? 'Close menu / sidebar' : 'Open menu / sidebar'}
+            aria-label={sidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={sidebarOpen}
           >
-            <PanelLeft size={16} />
+            <span className="mobile-only-icon">
+              {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
+            </span>
+            <span className="desktop-only-icon">
+              <PanelLeft size={16} />
+            </span>
           </button>
           <img
             src="/logo.png"
@@ -689,9 +754,9 @@ export default function App() {
           <div className="brand-name">StackPath</div>
         </div>
 
-        {/* Center Mode Switcher (for Python / Java / SQL) */}
+        {/* Center Mode Switcher (Desktop) */}
         {isLanguageTrack && (
-          <nav className="mode-tabs" aria-label="Workspace modes">
+          <nav className="mode-tabs hidden lg:flex" aria-label="Workspace modes">
             <button
               className={`mode-tab ${mode === 'python' ? 'active' : ''}`}
               onClick={() => {
@@ -722,16 +787,16 @@ export default function App() {
           </nav>
         )}
 
-        <div className="top-nav">
+        <div className="top-nav flex items-center gap-1.5 sm:gap-2">
           <button
-            className="top-pill"
+            className="top-pill search-pill"
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
             style={{ cursor: 'pointer', gap: 6, color: 'var(--muted)', whiteSpace: 'nowrap' }}
           >
             <Search size={14} style={{ color: 'var(--accent)' }} />
-            <span>Search</span>
-            <kbd>⌘K</kbd>
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden md:inline">⌘K</kbd>
           </button>
 
           {/* Clean Single-Line Track Selector */}
@@ -760,102 +825,141 @@ export default function App() {
             <option value="interview">Interview Prep</option>
           </select>
 
-          <MockTimerPill onPickRandom={handlePickRandom} />
+          {/* Desktop-only Timer, Progress & Arrows */}
+          <div className="hidden lg:flex items-center gap-2">
+            <MockTimerPill onPickRandom={handlePickRandom} />
 
-          <div className="top-pill" title={`${pct}% of ${LESSONS.length} DSA problems solved`}>
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600 }}>
-              {solvedIds.size}/{LESSONS.length}
-            </span>
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: `${pct}%` }} />
+            <div className="top-pill progress-pill" title={`${pct}% of ${LESSONS.length} DSA problems solved`}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600 }}>
+                {solvedIds.size}/{LESSONS.length}
+              </span>
+              <div className="progress-track">
+                <div className="progress-fill" style={{ width: `${pct}%` }} />
+              </div>
             </div>
+
+            <button
+              className="icon-btn"
+              disabled={!navArrows.canPrev}
+              onClick={navArrows.onPrevItem}
+              title="Previous question / topic"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              className="icon-btn"
+              disabled={!navArrows.canNext}
+              onClick={navArrows.onNextItem}
+              title="Next question / topic"
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
-
-          {(() => {
-            let canPrev = false;
-            let canNext = false;
-            let onPrevItem = () => { };
-            let onNextItem = () => { };
-
-            if (mode === 'git') {
-              const i = GIT_QUESTIONS.findIndex((g) => g.id === gitQId);
-              canPrev = i > 0; canNext = i < GIT_QUESTIONS.length - 1;
-              onPrevItem = () => { setGitQId(GIT_QUESTIONS[i - 1].id); setGitStepIdx(0); setGitPlaying(false); };
-              onNextItem = () => { setGitQId(GIT_QUESTIONS[i + 1].id); setGitStepIdx(0); setGitPlaying(false); };
-            } else if (mode === 'jsreact' && jsReactSubMode === 'concepts') {
-              const i = JS_REACT_QUESTIONS.findIndex((j) => j.id === jsReactQId);
-              canPrev = i > 0; canNext = i < JS_REACT_QUESTIONS.length - 1;
-              onPrevItem = () => { setJsReactQId(JS_REACT_QUESTIONS[i - 1].id); setJsReactStepIdx(0); setJsReactPlaying(false); };
-              onNextItem = () => { setJsReactQId(JS_REACT_QUESTIONS[i + 1].id); setJsReactStepIdx(0); setJsReactPlaying(false); };
-            } else if (mode === 'os') {
-              const i = OS_TOPICS.findIndex((o) => o.id === osId);
-              canPrev = i > 0; canNext = i < OS_TOPICS.length - 1;
-              onPrevItem = () => setOsId(OS_TOPICS[i - 1].id);
-              onNextItem = () => setOsId(OS_TOPICS[i + 1].id);
-            } else if (mode === 'dataqa') {
-              const i = DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId);
-              canPrev = i > 0; canNext = i < DATA_QA_TOPICS.length - 1;
-              onPrevItem = () => setDataQaId(DATA_QA_TOPICS[i - 1].id);
-              onNextItem = () => setDataQaId(DATA_QA_TOPICS[i + 1].id);
-            } else if (mode === 'interview') {
-              const i = INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId);
-              canPrev = i > 0; canNext = i < INTERVIEW_TOPICS.length - 1;
-              onPrevItem = () => setInterviewId(INTERVIEW_TOPICS[i - 1].id);
-              onNextItem = () => setInterviewId(INTERVIEW_TOPICS[i + 1].id);
-            } else if (mode === 'python') {
-              canPrev = conceptIdx > 0; canNext = conceptIdx < activeConcepts.length - 1;
-              onPrevItem = () => setConceptId(activeConcepts[conceptIdx - 1].id);
-              onNextItem = () => setConceptId(activeConcepts[conceptIdx + 1].id);
-            } else if (mode === 'dsa' && language === 'sql') {
-              const i = SQL_QUESTIONS.findIndex((s) => s.id === sqlQId);
-              canPrev = i > 0; canNext = i < SQL_QUESTIONS.length - 1;
-              onPrevItem = () => { setSqlQId(SQL_QUESTIONS[i - 1].id); setSqlStepIdx(0); setSqlPlaying(false); };
-              onNextItem = () => { setSqlQId(SQL_QUESTIONS[i + 1].id); setSqlStepIdx(0); setSqlPlaying(false); };
-            } else {
-              canPrev = lessonIdx > 0; canNext = lessonIdx < LESSONS.length - 1;
-              onPrevItem = () => selectLesson(LESSONS[lessonIdx - 1].id);
-              onNextItem = () => selectLesson(LESSONS[lessonIdx + 1].id);
-            }
-
-            return (
-              <>
-                <button
-                  className="icon-btn"
-                  disabled={!canPrev}
-                  onClick={onPrevItem}
-                  title="Previous question / topic"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  className="icon-btn"
-                  disabled={!canNext}
-                  onClick={onNextItem}
-                  title="Next question / topic"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </>
-            );
-          })()}
 
           <button
             className="icon-btn"
             onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             title="Toggle light/dark theme"
+            aria-label="Toggle light or dark theme"
           >
             {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
           </button>
+        </div>
+
+        {/* Mobile/Tablet Secondary Bar (< 1024px) */}
+        <div className="flex lg:hidden flex-col w-full gap-1.5">
+          {isLanguageTrack && (
+            <nav className="mode-tabs w-full" aria-label="Workspace modes mobile">
+              <button
+                className={`mode-tab ${mode === 'python' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('python');
+                  setSearchQuery('');
+                }}
+              >
+                <Code2 size={14} />
+                <span>Concepts</span>
+              </button>
+              <button
+                className={`mode-tab ${mode === 'dsa' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('dsa');
+                  setSearchQuery('');
+                }}
+              >
+                <Layers size={14} />
+                <span>{language === 'sql' ? 'SQL Lab' : 'DSA Lab'}</span>
+              </button>
+              <button
+                className={`mode-tab ${mode === 'theory' ? 'active' : ''}`}
+                onClick={() => setMode('theory')}
+              >
+                <BookOpen size={14} />
+                <span>Theory</span>
+              </button>
+            </nav>
+          )}
+          <div className="flex items-center justify-between gap-2 w-full">
+            <MockTimerPill onPickRandom={handlePickRandom} />
+            <div className="flex items-center gap-1.5">
+              <span
+                className="top-pill text-xs font-semibold"
+                style={{ fontFamily: 'var(--mono)', height: 30, padding: '0 8px' }}
+                title={`${pct}% of ${LESSONS.length} DSA problems solved`}
+              >
+                {solvedIds.size}/{LESSONS.length}
+              </span>
+              <button
+                className="icon-btn"
+                style={{ width: 30, height: 30 }}
+                disabled={!navArrows.canPrev}
+                onClick={navArrows.onPrevItem}
+                title="Previous question / topic"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                className="icon-btn"
+                style={{ width: 30, height: 30 }}
+                disabled={!navArrows.canNext}
+                onClick={navArrows.onNextItem}
+                title="Next question / topic"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
       {/* Main Workspace */}
       <div className="workspace-body">
+        {sidebarOpen && (
+          <div
+            className="sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
         {/* Persistent Sidebar for all modes */}
         <aside
           className={`sidebar ${sidebarOpen ? '' : 'collapsed'}`}
           style={{ width: sidebarWidth }}
         >
+          <div className="mobile-drawer-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14 }}>
+              <img src="/logo.png" alt="StackPath" width={22} height={22} style={{ borderRadius: 5 }} />
+              <span>Curriculum &amp; Topics</span>
+            </div>
+            <button
+              className="icon-btn"
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Close navigation menu"
+              title="Close menu"
+            >
+              <X size={16} />
+            </button>
+          </div>
           <input
             className="drawer-search"
             type="text"
@@ -886,7 +990,14 @@ export default function App() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
 
-          <div className="chapters">
+          <div
+            className="chapters"
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('li button')) {
+                closeMobileSidebar();
+              }
+            }}
+          >
             {mode === 'dsa' && language === 'sql'
               ? Array.from(new Set(SQL_QUESTIONS.map((s) => s.part))).map((partName) => {
                 const items = SQL_QUESTIONS.filter(
@@ -1633,7 +1744,10 @@ export default function App() {
             />
 
             <aside className="right" style={{ width: rightWidth, gap: 0 }}>
-              <div style={{ height: codeHeight, minHeight: 140, display: 'flex', flexDirection: 'column', flex: 'none' }}>
+              <div
+                className="code-pane-wrap"
+                style={{ height: codeHeight, minHeight: 140, display: 'flex', flexDirection: 'column', flex: 'none' }}
+              >
                 <CodePanel
                   code={lesson.code}
                   javaCode={javaCode}

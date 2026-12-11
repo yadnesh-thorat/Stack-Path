@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
@@ -50,7 +51,7 @@ function pythonRunnerPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), pythonRunnerPlugin()],
+  plugins: [react(), tailwindcss(), pythonRunnerPlugin()],
   build: {
     rollupOptions: {
       output: {
