@@ -61,6 +61,7 @@ import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MockTimerPill } from './components/MockTimerPill';
 import { TrackDropdown } from './components/TrackDropdown';
 import { WelcomeGuideModal } from './components/WelcomeGuideModal';
+import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
 type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os';
@@ -2350,6 +2351,7 @@ export default function App() {
       />
 
       <WelcomeGuideModal open={guideOpen} onClose={closeGuide} />
+      <Analytics />
     </div>
   );
 }
