@@ -137,7 +137,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
           </button>
         )}
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
             style={{
               fontSize: 11.5,
@@ -149,7 +149,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
           >
             {concept.category}
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <AskChatGptButton
               title={cleanTitle(concept.title)}
               context={concept.summary}
@@ -367,7 +367,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
       {/* Right: Interactive Playground */}
       <section className="card code-card" style={{ minHeight: 0 }}>
         <div className="card-head">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink)' }}>
               {language === 'java'
                 ? 'Interactive Java Playground'

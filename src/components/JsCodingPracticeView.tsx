@@ -51,7 +51,7 @@ export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
     <div className="py-view">
       {/* Left: Problem, How to Think & Test Cases */}
       <section className="py-pane">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
             style={{
               fontSize: 11.5,
@@ -63,7 +63,7 @@ export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
           >
             JavaScript Coding · Day {lesson.day}
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <AskChatGptButton
               title={lesson.title}
               context={lesson.concept}

@@ -31,7 +31,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
     <div className="py-view">
       {/* Left: Theory & Breakdown */}
       <section className="py-pane">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
             style={{
               fontSize: 11.5,
@@ -46,7 +46,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
           >
             <FlaskConical size={14} /> {topic.track} · #{topic.id}
           </span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <AskChatGptButton
               title={topic.title.replace(/`/g, '')}
               context={topic.summary}
@@ -135,7 +135,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
       <section className="card code-card" style={{ minHeight: 0 }}>
         <div className="card-head">
           <span style={{ fontSize: 12.5, fontWeight: 700 }}>{topic.track} · Code Example</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <AskChatGptButton
               title={topic.title.replace(/`/g, '')}
               context={topic.summary}
