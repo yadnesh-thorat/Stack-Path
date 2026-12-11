@@ -22,7 +22,7 @@ export function applyPageSeo({ title, description, path, section, itemTitle }: P
     : 'https://stack-lilac-psi.vercel.app';
   const canonicalUrl = `${origin}${path}`;
   const cleanDesc = description.replace(/`/g, '').slice(0, 160);
-  const ogImage = `${origin}/og-image.png`;
+  const ogImage = `${origin}/og-image.jpg`;
 
   document.title = title;
   setMeta('name', 'description', cleanDesc);
