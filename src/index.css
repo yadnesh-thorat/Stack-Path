@@ -1197,7 +1197,8 @@ textarea:focus-visible {
 
 .mobile-only-icon,
 .sidebar-backdrop,
-.mobile-drawer-header {
+.mobile-drawer-header,
+.mobile-utility-bar {
   display: none;
 }
 
@@ -1239,6 +1240,15 @@ textarea:focus-visible {
     justify-content: center;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+
+  .mobile-utility-bar {
+    order: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
   }
 
   .mode-tabs::-webkit-scrollbar {

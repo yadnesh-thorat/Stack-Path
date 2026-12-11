@@ -58,6 +58,7 @@ import { JsCodingPracticeView } from './components/JsCodingPracticeView';
 import { AskChatGptButton } from './components/AskChatGptButton';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MockTimerPill } from './components/MockTimerPill';
+import { TrackDropdown } from './components/TrackDropdown';
 import { applyPageSeo } from './utils/seo';
 
 type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os';
@@ -754,9 +755,9 @@ export default function App() {
           <div className="brand-name">StackPath</div>
         </div>
 
-        {/* Center Mode Switcher (Desktop) */}
+        {/* Center Mode Switcher (Desktop & Mobile Row 2) */}
         {isLanguageTrack && (
-          <nav className="mode-tabs hidden lg:flex" aria-label="Workspace modes">
+          <nav className="mode-tabs" aria-label="Workspace modes">
             <button
               className={`mode-tab ${mode === 'python' ? 'active' : ''}`}
               onClick={() => {
@@ -799,13 +800,10 @@ export default function App() {
             <kbd className="hidden md:inline">⌘K</kbd>
           </button>
 
-          {/* Clean Single-Line Track Selector */}
-          <select
-            aria-label="Select learning track"
-            className="track-select"
+          {/* Clean Custom Track Selector */}
+          <TrackDropdown
             value={isLanguageTrack ? language : mode}
-            onChange={(e) => {
-              const v = e.target.value;
+            onChange={(v) => {
               setSearchQuery('');
               if (v === 'python' || v === 'java' || v === 'sql') {
                 setLanguage(v);
@@ -814,16 +812,7 @@ export default function App() {
                 setMode(v as AppMode);
               }
             }}
-          >
-            <option value="python">Python</option>
-            <option value="java">Java</option>
-            <option value="sql">SQL</option>
-            <option value="jsreact">JS / React</option>
-            <option value="git">Git &amp; GitHub</option>
-            <option value="os">OS &amp; Coding</option>
-            <option value="dataqa">DS &amp; QA</option>
-            <option value="interview">Interview Prep</option>
-          </select>
+          />
 
           {/* Desktop-only Timer, Progress & Arrows */}
           <div className="hidden lg:flex items-center gap-2">
@@ -866,68 +855,35 @@ export default function App() {
           </button>
         </div>
 
-        {/* Mobile/Tablet Secondary Bar (< 1024px) */}
-        <div className="flex lg:hidden flex-col w-full gap-1.5">
-          {isLanguageTrack && (
-            <nav className="mode-tabs w-full" aria-label="Workspace modes mobile">
-              <button
-                className={`mode-tab ${mode === 'python' ? 'active' : ''}`}
-                onClick={() => {
-                  setMode('python');
-                  setSearchQuery('');
-                }}
-              >
-                <Code2 size={14} />
-                <span>Concepts</span>
-              </button>
-              <button
-                className={`mode-tab ${mode === 'dsa' ? 'active' : ''}`}
-                onClick={() => {
-                  setMode('dsa');
-                  setSearchQuery('');
-                }}
-              >
-                <Layers size={14} />
-                <span>{language === 'sql' ? 'SQL Lab' : 'DSA Lab'}</span>
-              </button>
-              <button
-                className={`mode-tab ${mode === 'theory' ? 'active' : ''}`}
-                onClick={() => setMode('theory')}
-              >
-                <BookOpen size={14} />
-                <span>Theory</span>
-              </button>
-            </nav>
-          )}
-          <div className="flex items-center justify-between gap-2 w-full">
-            <MockTimerPill onPickRandom={handlePickRandom} />
-            <div className="flex items-center gap-1.5">
-              <span
-                className="top-pill text-xs font-semibold"
-                style={{ fontFamily: 'var(--mono)', height: 30, padding: '0 8px' }}
-                title={`${pct}% of ${LESSONS.length} DSA problems solved`}
-              >
-                {solvedIds.size}/{LESSONS.length}
-              </span>
-              <button
-                className="icon-btn"
-                style={{ width: 30, height: 30 }}
-                disabled={!navArrows.canPrev}
-                onClick={navArrows.onPrevItem}
-                title="Previous question / topic"
-              >
-                <ChevronLeft size={15} />
-              </button>
-              <button
-                className="icon-btn"
-                style={{ width: 30, height: 30 }}
-                disabled={!navArrows.canNext}
-                onClick={navArrows.onNextItem}
-                title="Next question / topic"
-              >
-                <ChevronRight size={15} />
-              </button>
-            </div>
+        {/* Mobile/Tablet Secondary Utility Bar (< 1024px) */}
+        <div className="mobile-utility-bar">
+          <MockTimerPill onPickRandom={handlePickRandom} />
+          <div className="flex items-center gap-1.5">
+            <span
+              className="top-pill text-xs font-semibold"
+              style={{ fontFamily: 'var(--mono)', height: 30, padding: '0 8px' }}
+              title={`${pct}% of ${LESSONS.length} DSA problems solved`}
+            >
+              {solvedIds.size}/{LESSONS.length}
+            </span>
+            <button
+              className="icon-btn"
+              style={{ width: 30, height: 30 }}
+              disabled={!navArrows.canPrev}
+              onClick={navArrows.onPrevItem}
+              title="Previous question / topic"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              className="icon-btn"
+              style={{ width: 30, height: 30 }}
+              disabled={!navArrows.canNext}
+              onClick={navArrows.onNextItem}
+              title="Next question / topic"
+            >
+              <ChevronRight size={15} />
+            </button>
           </div>
         </div>
       </header>
