@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Check, Copy, Play, RotateCcw } from 'lucide-react';
+import { Check, Copy, MessageSquareText, Play, RotateCcw } from 'lucide-react';
 import { Language } from '../types';
+import { explainCodeLine } from '../utils/lineExplain';
 
 interface CodePanelProps {
   code: string;
@@ -19,6 +20,7 @@ export const CodePanel: React.FC<CodePanelProps> = ({
 }) => {
   const activeSource = language === 'java' ? javaCode : code;
   const [tab, setTab] = useState<'trace' | 'try'>('trace');
+  const [showComments, setShowComments] = useState(true);
   const [draft, setDraft] = useState(activeSource);
   const [copied, setCopied] = useState(false);
   const [running, setRunning] = useState(false);
@@ -92,14 +94,28 @@ export const CodePanel: React.FC<CodePanelProps> = ({
             Try &amp; Run
           </button>
         </div>
-        <button
-          className="icon-btn"
-          onClick={handleCopy}
-          title="Copy code"
-          style={{ width: 28, height: 28 }}
-        >
-          {copied ? <Check size={14} style={{ color: 'var(--ok)' }} /> : <Copy size={14} />}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {tab === 'trace' && (
+            <button
+              type="button"
+              onClick={() => setShowComments((c) => !c)}
+              className={`tab-btn ${showComments ? 'active' : ''}`}
+              title="Toggle line-by-line concept comments"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, padding: '4px 8px' }}
+            >
+              <MessageSquareText size={12} />
+              <span>Line Notes</span>
+            </button>
+          )}
+          <button
+            className="icon-btn"
+            onClick={handleCopy}
+            title="Copy code"
+            style={{ width: 28, height: 28 }}
+          >
+            {copied ? <Check size={14} style={{ color: 'var(--ok)' }} /> : <Copy size={14} />}
+          </button>
+        </div>
       </div>
 
       {tab === 'trace' ? (
@@ -107,10 +123,24 @@ export const CodePanel: React.FC<CodePanelProps> = ({
           {lines.map((line, i) => {
             const lineNo = i + 1;
             const isHl = language === 'python' && lineNo === activeLine;
+            const note = showComments ? explainCodeLine(line, language) : null;
             return (
               <div key={lineNo} className={`code-line ${isHl ? 'hl' : ''}`}>
                 <span className="cnum">{lineNo}</span>
                 <span style={{ whiteSpace: 'pre' }}>{line || ' '}</span>
+                {note && (
+                  <span
+                    style={{
+                      marginLeft: 14,
+                      color: '#8e8e93',
+                      fontSize: 11.5,
+                      fontStyle: 'italic',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {note}
+                  </span>
+                )}
               </div>
             );
           })}
