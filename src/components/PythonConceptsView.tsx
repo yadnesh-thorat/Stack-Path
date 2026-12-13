@@ -57,6 +57,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
   }, [concept]);
 
   const extra = CONCEPT_EXTRAS[concept.id];
+  const cheatSheet = extra?.cheatSheet || concept.cheatSheet;
   const qaItems = CONCEPT_QA[concept.id] || [];
 
   const relatedLessons = useMemo(() => {
@@ -193,7 +194,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
         </div>
 
         {/* Cheat Sheet Table */}
-        {extra?.cheatSheet && extra.cheatSheet.length > 0 && (
+        {cheatSheet && cheatSheet.length > 0 && (
           <div
             style={{
               border: '1px solid var(--line)',
@@ -225,7 +226,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
                 </tr>
               </thead>
               <tbody>
-                {extra.cheatSheet.map((row, idx) => (
+                {cheatSheet.map((row, idx) => (
                   <tr key={idx} style={{ borderTop: '1px solid var(--line)' }}>
                     <td style={{ padding: '8px 12px', fontFamily: 'var(--mono)', fontSize: 11.5, color: 'var(--a-ink)' }}>
                       {row.syntax}

@@ -114,6 +114,82 @@ export const CONCEPT_QA: Record<string, ConceptQaItem[]> = {
       a: 'The `with` context manager guarantees `__exit__` runs and closes the file/lock even if an exception is raised inside the block.',
     },
   ],
+  'py-14': [
+    {
+      q: 'What is `int` vs `float` vs `bool` vs `None` in Python?',
+      a: '`int` stores exact whole numbers of any size, `float` stores 64-bit decimals, `bool` stores `True`/`False`, and `None` represents the absence of a value.',
+    },
+    {
+      q: 'Why does `int("3.14")` fail and how do you cast it safely?',
+      a: '`int()` only parses whole-number strings. Use `int(float("3.14"))` to parse the decimal first and then truncate to `3`.',
+    },
+  ],
+  'py-15': [
+    {
+      q: 'When should you use `divmod(a, b)` or `pow(a, b, mod)`?',
+      a: '`divmod(a, b)` gives `(quotient, remainder)` in one step (great for base conversion/digits), and `pow(a, b, mod)` runs modular exponentiation in `O(log b)` time.',
+    },
+  ],
+  'py-16': [
+    {
+      q: 'What is the difference between `==` and `is` in Python?',
+      a: '`==` checks value equality (`[1, 2] == [1, 2]` is `True`), whereas `is` checks object identity (`[1, 2] is [1, 2]` is `False`). Always use `is None`, never `== None`.',
+    },
+  ],
+  'py-17': [
+    {
+      q: 'Why are `f-strings` preferred over `%` formatting or `.format()`?',
+      a: '`f-strings` are evaluated at runtime in C, making them both faster and far easier to read (`f"{val:.2f}"`).',
+    },
+  ],
+  'py-18': [
+    {
+      q: 'What is the difference between `except Exception:` and `finally:`?',
+      a: '`except` runs only when an error is raised, `else` runs only when no error is raised, and `finally` **always** runs whether an error occurred or not.',
+    },
+  ],
+  'py-19': [
+    {
+      q: 'Does `range(1, 1000000)` use `O(n)` memory?',
+      a: 'No! `range` is a lazy sequence object that stores only `start`, `stop`, and `step` in `O(1)` memory.',
+    },
+  ],
+  'py-20': [
+    {
+      q: 'What is the difference between `json.loads()` and `json.dumps()`?',
+      a: '`json.loads(s)` parses a JSON string into a Python `dict`/`list`, while `json.dumps(obj)` serializes a Python object into a JSON string.',
+    },
+  ],
+  'py-21': [
+    {
+      q: 'Why use a virtual environment (`venv`) with `pip`?',
+      a: 'A virtual environment isolates project package versions so updating a library in one project never breaks another.',
+    },
+  ],
+  'py-22': [
+    {
+      q: 'What are `__init__` and `self` in a Python class?',
+      a: '`__init__` is the initializer called automatically when instantiating `ClassName(...)`, and `self` is the reference to that specific instance.',
+    },
+  ],
+  'py-23': [
+    {
+      q: 'What is the difference between `@classmethod` and `@staticmethod`?',
+      a: '`@classmethod` receives the class (`cls`) and can access class state or create alternate constructors; `@staticmethod` receives neither `self` nor `cls` and acts like a helper function.',
+    },
+  ],
+  'py-24': [
+    {
+      q: 'Why is `super()` important in Python inheritance?',
+      a: '`super()` delegates to the parent class (following Python\'s MRO in multiple inheritance) so parent initialization and shared logic are preserved.',
+    },
+  ],
+  'py-25': [
+    {
+      q: 'How do `_protected`, `__private`, and `@property` work in Python?',
+      a: 'Single `_name` signals "internal by convention"; double `__name` triggers name mangling (`_ClassName__name`); `@property` lets you add getter/setter validation cleanly.',
+    },
+  ],
 
   // Java Concepts Q&A
   'java-1': [
