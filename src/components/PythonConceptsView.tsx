@@ -11,6 +11,7 @@ import {
 import { PythonConcept } from '../data/pythonConcepts';
 import { CONCEPT_EXTRAS } from '../data/conceptExtras';
 import { CONCEPT_QA } from '../data/conceptQa';
+import { getConceptTutorial } from '../data/conceptTutorials';
 import { Language, Lesson } from '../types';
 import { AskChatGptButton } from './AskChatGptButton';
 
@@ -59,6 +60,17 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
   const extra = CONCEPT_EXTRAS[concept.id];
   const cheatSheet = extra?.cheatSheet || concept.cheatSheet;
   const qaItems = CONCEPT_QA[concept.id] || [];
+  const tutorial = useMemo(
+    () =>
+      getConceptTutorial(
+        concept.id,
+        concept.summary,
+        concept.keyPoints,
+        concept.code,
+        concept.expectedOutput
+      ),
+    [concept]
+  );
 
   const relatedLessons = useMemo(() => {
     const kws = extra?.relatedKeywords || [];
@@ -172,6 +184,40 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
           {renderInline(concept.summary)}
         </p>
 
+        {/* Deep Theory · How It Works */}
+        <div
+          style={{
+            background: 'var(--accent-soft)',
+            borderLeft: '3px solid var(--accent)',
+            borderRadius: 10,
+            padding: '12px 14px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              color: 'var(--accent)',
+            }}
+          >
+            How It Works · Deep Theory
+          </div>
+          {tutorial.deepTheory.map((para, idx) => (
+            <p
+              key={idx}
+              className="py-prose"
+              style={{ margin: 0, fontSize: 13.5, color: 'var(--ink)', lineHeight: 1.6 }}
+            >
+              {renderInline(para)}
+            </p>
+          ))}
+        </div>
+
         {/* Key Takeaways */}
         <div
           style={{
@@ -192,6 +238,78 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
             ))}
           </ul>
         </div>
+
+        {/* Worked Examples */}
+        {tutorial.examples.length > 0 && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div
+              style={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                color: 'var(--muted)',
+              }}
+            >
+              Examples with Output ({tutorial.examples.length})
+            </div>
+            {tutorial.examples.map((ex, idx) => (
+              <div
+                key={idx}
+                style={{
+                  border: '1px solid var(--line)',
+                  borderRadius: 10,
+                  overflow: 'hidden',
+                  background: 'var(--surface)',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '8px 12px',
+                    background: 'var(--surface-2)',
+                    borderBottom: '1px solid var(--line)',
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    color: 'var(--ink)',
+                  }}
+                >
+                  {idx + 1}. {ex.title}
+                </div>
+                <pre
+                  style={{
+                    margin: 0,
+                    padding: '10px 12px',
+                    background: 'var(--code-bg)',
+                    color: 'var(--code-ink)',
+                    fontFamily: 'var(--mono)',
+                    fontSize: 12,
+                    lineHeight: 1.55,
+                    overflowX: 'auto',
+                  }}
+                >
+                  {ex.code}
+                </pre>
+                <div
+                  style={{
+                    padding: '8px 12px',
+                    background: 'var(--surface-2)',
+                    borderTop: '1px solid var(--line)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 4,
+                  }}
+                >
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 11.5, color: 'var(--b-ink)', whiteSpace: 'pre-wrap' }}>
+                    <strong>Output:</strong> {ex.output}
+                  </div>
+                  <div className="py-prose" style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.5 }}>
+                    {renderInline(ex.explanation)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Cheat Sheet Table */}
         {cheatSheet && cheatSheet.length > 0 && (
