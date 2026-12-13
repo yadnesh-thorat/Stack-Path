@@ -65,7 +65,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({ open, onCl
           <div className="flex items-center gap-2.5">
             <img
               src="/logo.png"
-              alt="StackPath"
+              alt="LayerUp"
               width={28}
               height={28}
               className="rounded-md object-contain"
@@ -75,7 +75,7 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({ open, onCl
                 id="welcome-guide-title"
                 className="text-base font-bold tracking-tight text-[var(--ink)] m-0"
               >
-                Welcome to StackPath
+                Welcome to LayerUp
               </h2>
               <p className="text-xs text-[var(--muted)] m-0">
                 Quick 30-second guide on how it works

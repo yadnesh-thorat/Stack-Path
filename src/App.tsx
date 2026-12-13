@@ -198,9 +198,9 @@ export default function App() {
   }, []);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [globalSearchOpen, setGlobalSearchOpen] = useState<boolean>(false);
-  const [guideOpen, setGuideOpen] = useState<boolean>(() => !localStorage.getItem('stackpath_onboarded'));
+  const [guideOpen, setGuideOpen] = useState<boolean>(() => !localStorage.getItem('LayerUp_onboarded'));
   const closeGuide = useCallback(() => {
-    localStorage.setItem('stackpath_onboarded', '1');
+    localStorage.setItem('LayerUp_onboarded', '1');
     setGuideOpen(false);
   }, []);
 
@@ -209,7 +209,7 @@ export default function App() {
   const [dashboardOpen, setDashboardOpen] = useState<boolean>(false);
   const [bookmarks, setBookmarks] = useState<Set<string>>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem('stackpath_bookmarks') || '[]');
+      const raw = JSON.parse(localStorage.getItem('LayerUp_bookmarks') || '[]');
       return new Set(Array.isArray(raw) ? raw : []);
     } catch {
       return new Set();
@@ -217,7 +217,7 @@ export default function App() {
   });
   const [notes, setNotes] = useState<Record<string, string>>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem('stackpath_notes') || '{}');
+      const raw = JSON.parse(localStorage.getItem('LayerUp_notes') || '{}');
       return raw && typeof raw === 'object' ? raw : {};
     } catch {
       return {};
@@ -225,7 +225,7 @@ export default function App() {
   });
   const [streak, setStreak] = useState<{ count: number; lastDate: string }>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem('stackpath_streak') || '{}');
+      const raw = JSON.parse(localStorage.getItem('LayerUp_streak') || '{}');
       if (typeof raw?.count === 'number' && typeof raw?.lastDate === 'string') return raw;
     } catch { /* ignore */ }
     return { count: 0, lastDate: '' };
@@ -238,7 +238,7 @@ export default function App() {
       if (prev.lastDate === today) return prev;
       const nextCount = prev.lastDate === yday ? prev.count + 1 : 1;
       const next = { count: nextCount, lastDate: today };
-      localStorage.setItem('stackpath_streak', JSON.stringify(next));
+      localStorage.setItem('LayerUp_streak', JSON.stringify(next));
       return next;
     });
   }, []);
@@ -249,7 +249,7 @@ export default function App() {
       const next = new Set(prev);
       if (next.has(key)) next.delete(key);
       else next.add(key);
-      localStorage.setItem('stackpath_bookmarks', JSON.stringify(Array.from(next)));
+      localStorage.setItem('LayerUp_bookmarks', JSON.stringify(Array.from(next)));
       return next;
     });
   }, [recordActivity]);
@@ -260,7 +260,7 @@ export default function App() {
       const next = { ...prev };
       if (val) next[key] = val;
       else delete next[key];
-      localStorage.setItem('stackpath_notes', JSON.stringify(next));
+      localStorage.setItem('LayerUp_notes', JSON.stringify(next));
       return next;
     });
   }, [recordActivity]);
@@ -518,7 +518,7 @@ export default function App() {
     if (mode === 'git') {
       const t = cleanTitle(activeGitQ.title);
       applyPageSeo({
-        title: `${t} · Git & GitHub Visual Guide | StackPath`,
+        title: `${t} · Git & GitHub Visual Guide | LayerUp`,
         description: activeGitQ.answer,
         path,
         section: 'Git & GitHub',
@@ -527,7 +527,7 @@ export default function App() {
     } else if (mode === 'jsreact') {
       const t = jsReactSubMode === 'coding' ? `${lesson.title} in JavaScript` : cleanTitle(activeJsReactQ.title);
       applyPageSeo({
-        title: `${t} · JS & React Studio | StackPath`,
+        title: `${t} · JS & React Studio | LayerUp`,
         description: jsReactSubMode === 'coding' ? lesson.concept : activeJsReactQ.answer,
         path,
         section: 'JS & React',
@@ -537,7 +537,7 @@ export default function App() {
       const o = OS_TOPICS.find((x) => x.id === osId) || OS_TOPICS[0];
       const t = cleanTitle(o.title);
       applyPageSeo({
-        title: `${t} · Operating Systems | StackPath`,
+        title: `${t} · Operating Systems | LayerUp`,
         description: o.summary,
         path,
         section: 'Operating Systems',
@@ -547,7 +547,7 @@ export default function App() {
       const d = DATA_QA_TOPICS.find((x) => x.id === dataQaId) || DATA_QA_TOPICS[0];
       const t = cleanTitle(d.title);
       applyPageSeo({
-        title: `${t} · ${d.track} | StackPath`,
+        title: `${t} · ${d.track} | LayerUp`,
         description: d.summary,
         path,
         section: d.track,
@@ -557,7 +557,7 @@ export default function App() {
       const it = INTERVIEW_TOPICS.find((x) => x.id === interviewId) || INTERVIEW_TOPICS[0];
       const t = cleanTitle(it.title);
       applyPageSeo({
-        title: `${t} · Interview Prep | StackPath`,
+        title: `${t} · Interview Prep | LayerUp`,
         description: it.summary,
         path,
         section: it.category,
@@ -566,7 +566,7 @@ export default function App() {
     } else if (mode === 'python') {
       const t = cleanTitle(currentConcept.title);
       applyPageSeo({
-        title: `${t} · ${langName} Concepts | StackPath`,
+        title: `${t} · ${langName} Concepts | LayerUp`,
         description: currentConcept.summary,
         path,
         section: `${langName} Concepts`,
@@ -576,7 +576,7 @@ export default function App() {
       const allT = language === 'sql' ? SQL_THEORY : language === 'java' ? [...JAVA_OOP_THEORY, ...ALL_THEORY_QA] : ALL_THEORY_QA;
       const th = allT.find((x) => x.id === selectedTheoryId) || allT[0];
       applyPageSeo({
-        title: `${th.question} · ${langName} Theory | StackPath`,
+        title: `${th.question} · ${langName} Theory | LayerUp`,
         description: th.answer,
         path,
         section: `${langName} Theory`,
@@ -585,7 +585,7 @@ export default function App() {
     } else if (language === 'sql') {
       const t = cleanTitle(activeSqlQ.title);
       applyPageSeo({
-        title: `${t} · SQL Query Practice | StackPath`,
+        title: `${t} · SQL Query Practice | LayerUp`,
         description: activeSqlQ.concept || `Interactive SQL query visualization for ${t}`,
         path,
         section: 'SQL Lab',
@@ -593,7 +593,7 @@ export default function App() {
       });
     } else {
       applyPageSeo({
-        title: `${lesson.title} (${langName}) · Day ${lesson.day} DSA | StackPath`,
+        title: `${lesson.title} (${langName}) · Day ${lesson.day} DSA | LayerUp`,
         description: `${lesson.concept} Solved step-by-step in ${langName} with ${lesson.howToThink.complexity}.`,
         path,
         section: `${langName} DSA`,
@@ -693,7 +693,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'stackpath-progress.json';
+    a.download = 'LayerUp-progress.json';
     a.click();
     URL.revokeObjectURL(url);
   }, [solvedIds, bookmarks, notes, streak]);
@@ -708,15 +708,15 @@ export default function App() {
       if (Array.isArray(parsed.bookmarks)) {
         const nextBm = new Set<string>(parsed.bookmarks);
         setBookmarks(nextBm);
-        localStorage.setItem('stackpath_bookmarks', JSON.stringify(Array.from(nextBm)));
+        localStorage.setItem('LayerUp_bookmarks', JSON.stringify(Array.from(nextBm)));
       }
       if (parsed.notes && typeof parsed.notes === 'object') {
         setNotes(parsed.notes);
-        localStorage.setItem('stackpath_notes', JSON.stringify(parsed.notes));
+        localStorage.setItem('LayerUp_notes', JSON.stringify(parsed.notes));
       }
       if (parsed.streak && typeof parsed.streak.count === 'number') {
         setStreak(parsed.streak);
-        localStorage.setItem('stackpath_streak', JSON.stringify(parsed.streak));
+        localStorage.setItem('LayerUp_streak', JSON.stringify(parsed.streak));
       }
     } catch { /* ignore invalid JSON */ }
   }, []);
@@ -875,12 +875,12 @@ export default function App() {
           </button>
           <img
             src="/logo.png"
-            alt="StackPath logo"
+            alt="LayerUp logo"
             width={32}
             height={32}
             style={{ borderRadius: 7, flex: 'none', display: 'block', objectFit: 'contain' }}
           />
-          <div className="brand-name">StackPath</div>
+          <div className="brand-name">LayerUp</div>
         </div>
 
         {/* Center Mode Switcher (Desktop & Mobile Row 2) */}
@@ -981,8 +981,8 @@ export default function App() {
           <button
             className="icon-btn"
             onClick={() => setGuideOpen(true)}
-            title="How StackPath works"
-            aria-label="How StackPath works"
+            title="How LayerUp works"
+            aria-label="How LayerUp works"
           >
             <HelpCircle size={15} />
           </button>
@@ -1048,7 +1048,7 @@ export default function App() {
         >
           <div className="mobile-drawer-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14 }}>
-              <img src="/logo.png" alt="StackPath" width={22} height={22} style={{ borderRadius: 5 }} />
+              <img src="/logo.png" alt="LayerUp" width={22} height={22} style={{ borderRadius: 5 }} />
               <span>Curriculum &amp; Topics</span>
             </div>
             <button

@@ -63,14 +63,14 @@ export function applyPageSeo({ title, description, path, section, itemTitle }: P
         learningResourceType: 'Interactive Tutorial',
         isPartOf: {
           '@type': 'WebSite',
-          name: 'StackPath',
+          name: 'LayerUp',
           url: origin,
         },
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'StackPath', item: origin },
+          { '@type': 'ListItem', position: 1, name: 'LayerUp', item: origin },
           { '@type': 'ListItem', position: 2, name: section, item: canonicalUrl },
           { '@type': 'ListItem', position: 3, name: itemTitle, item: canonicalUrl },
         ],

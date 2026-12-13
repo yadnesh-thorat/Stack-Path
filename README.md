@@ -1,10 +1,10 @@
-# StackPath
+# LayerUp
 
 <p align="center">
-  <img src="./public/logo.png" alt="StackPath Logo" width="80" height="80" />
+  <img src="./public/logo.png" alt="LayerUp Logo" width="80" height="80" />
 </p>
 
-**StackPath** is an interactive visual DSA, SQL, Git, JavaScript/React, and Technical Interview Prep studio built with React, TypeScript, and Vite. Designed with a clean, responsive Light/Dark interface, it combines step-by-step algorithm execution visualizers, multi-case coding practice, structured prerequisite theory & cheat sheets, and mock interview tooling in one unified workspace.
+**LayerUp** is an interactive visual DSA, SQL, Git, JavaScript/React, and Technical Interview Prep studio built with React, TypeScript, and Vite. Designed with a clean, responsive Light/Dark interface, it combines step-by-step algorithm execution visualizers, multi-case coding practice, structured prerequisite theory & cheat sheets, and mock interview tooling in one unified workspace.
 
 ---
 
@@ -78,7 +78,7 @@ This project includes [`vercel.json`](./vercel.json) configured for client-side 
 ```text
 python-dsa-app/
 ├── public/
-│   ├── logo.png          # StackPath brand icon & favicon
+│   ├── logo.png          # LayerUp brand icon & favicon
 │   ├── robots.txt        # Crawler rules
 │   └── sitemap.xml       # Sitemap across all tracks and problems
 ├── src/
