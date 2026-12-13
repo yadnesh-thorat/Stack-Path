@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
+  Bookmark,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -61,6 +62,8 @@ import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { MockTimerPill } from './components/MockTimerPill';
 import { TrackDropdown } from './components/TrackDropdown';
 import { WelcomeGuideModal } from './components/WelcomeGuideModal';
+import { BookmarkNotesBar } from './components/BookmarkNotesBar';
+import { ProgressDashboardModal } from './components/ProgressDashboardModal';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
@@ -200,6 +203,67 @@ export default function App() {
     localStorage.setItem('stackpath_onboarded', '1');
     setGuideOpen(false);
   }, []);
+
+  // Bookmarks, Personal Notes, Daily Streak & Progress Dashboard
+  const [savedOnly, setSavedOnly] = useState<boolean>(false);
+  const [dashboardOpen, setDashboardOpen] = useState<boolean>(false);
+  const [bookmarks, setBookmarks] = useState<Set<string>>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('stackpath_bookmarks') || '[]');
+      return new Set(Array.isArray(raw) ? raw : []);
+    } catch {
+      return new Set();
+    }
+  });
+  const [notes, setNotes] = useState<Record<string, string>>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('stackpath_notes') || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch {
+      return {};
+    }
+  });
+  const [streak, setStreak] = useState<{ count: number; lastDate: string }>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem('stackpath_streak') || '{}');
+      if (typeof raw?.count === 'number' && typeof raw?.lastDate === 'string') return raw;
+    } catch { /* ignore */ }
+    return { count: 0, lastDate: '' };
+  });
+
+  const recordActivity = useCallback(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const yday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    setStreak((prev) => {
+      if (prev.lastDate === today) return prev;
+      const nextCount = prev.lastDate === yday ? prev.count + 1 : 1;
+      const next = { count: nextCount, lastDate: today };
+      localStorage.setItem('stackpath_streak', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  const toggleBookmark = useCallback((key: string) => {
+    recordActivity();
+    setBookmarks((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      localStorage.setItem('stackpath_bookmarks', JSON.stringify(Array.from(next)));
+      return next;
+    });
+  }, [recordActivity]);
+
+  const updateNote = useCallback((key: string, val: string) => {
+    if (val.trim()) recordActivity();
+    setNotes((prev) => {
+      const next = { ...prev };
+      if (val) next[key] = val;
+      else delete next[key];
+      localStorage.setItem('stackpath_notes', JSON.stringify(next));
+      return next;
+    });
+  }, [recordActivity]);
 
   // DSA Lab state
   const [dsaPracticeMode, setDsaPracticeMode] = useState<'visual' | 'testcases'>('visual');
@@ -599,6 +663,7 @@ export default function App() {
   }, [steps.length, mode]);
 
   const toggleSolved = (id: string) => {
+    recordActivity();
     setSolvedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -606,6 +671,55 @@ export default function App() {
       return next;
     });
   };
+
+  const handleJumpNextUnsolved = useCallback(() => {
+    const next = LESSONS.find((l) => !solvedIds.has(l.id)) || LESSONS[0];
+    if (next) {
+      if (language === 'sql') setLanguage('python');
+      setMode('dsa');
+      selectLesson(next.id);
+    }
+  }, [solvedIds, language, selectLesson]);
+
+  const handleExportProgress = useCallback(() => {
+    const payload = {
+      solvedIds: Array.from(solvedIds),
+      bookmarks: Array.from(bookmarks),
+      notes,
+      streak,
+      exportedAt: new Date().toISOString(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'stackpath-progress.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [solvedIds, bookmarks, notes, streak]);
+
+  const handleImportProgress = useCallback((jsonText: string) => {
+    try {
+      const parsed = JSON.parse(jsonText);
+      if (Array.isArray(parsed.solvedIds)) {
+        const nextSolved = new Set<string>(parsed.solvedIds);
+        setSolvedIds(nextSolved);
+      }
+      if (Array.isArray(parsed.bookmarks)) {
+        const nextBm = new Set<string>(parsed.bookmarks);
+        setBookmarks(nextBm);
+        localStorage.setItem('stackpath_bookmarks', JSON.stringify(Array.from(nextBm)));
+      }
+      if (parsed.notes && typeof parsed.notes === 'object') {
+        setNotes(parsed.notes);
+        localStorage.setItem('stackpath_notes', JSON.stringify(parsed.notes));
+      }
+      if (parsed.streak && typeof parsed.streak.count === 'number') {
+        setStreak(parsed.streak);
+        localStorage.setItem('stackpath_streak', JSON.stringify(parsed.streak));
+      }
+    } catch { /* ignore invalid JSON */ }
+  }, []);
 
   const cycleSpeed = () => {
     const speeds = [0.75, 1, 1.5, 2];
@@ -620,6 +734,7 @@ export default function App() {
       { week: number; title: string; days: Map<number, { day: number; title: string; items: typeof LESSONS }> }
     >();
     for (const l of LESSONS) {
+      if (savedOnly && !bookmarks.has(`dsa:${l.id}`)) continue;
       if (
         q &&
         !l.title.toLowerCase().includes(q) &&
@@ -638,7 +753,7 @@ export default function App() {
       w.days.get(l.day)!.items.push(l);
     }
     return Array.from(map.values());
-  }, [searchQuery]);
+  }, [searchQuery, savedOnly, bookmarks]);
 
   const conceptGroups = useMemo(() => {
     const levels: ConceptLevel[] = ['Beginner', 'Intermediate', 'Advanced'];
@@ -831,14 +946,19 @@ export default function App() {
           <div className="hidden lg:flex items-center gap-2">
             <MockTimerPill onPickRandom={handlePickRandom} />
 
-            <div className="top-pill progress-pill" title={`${pct}% of ${LESSONS.length} DSA problems solved`}>
+            <button
+              type="button"
+              onClick={() => setDashboardOpen(true)}
+              className="top-pill progress-pill cursor-pointer hover:border-[var(--accent)] transition-colors"
+              title={`${pct}% of ${LESSONS.length} DSA problems solved — click for Progress Dashboard`}
+            >
               <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600 }}>
                 {solvedIds.size}/{LESSONS.length}
               </span>
               <div className="progress-track">
                 <div className="progress-fill" style={{ width: `${pct}%` }} />
               </div>
-            </div>
+            </button>
 
             <button
               className="icon-btn"
@@ -881,13 +1001,15 @@ export default function App() {
         <div className="mobile-utility-bar">
           <MockTimerPill onPickRandom={handlePickRandom} />
           <div className="flex items-center gap-1.5">
-            <span
-              className="top-pill text-xs font-semibold"
+            <button
+              type="button"
+              onClick={() => setDashboardOpen(true)}
+              className="top-pill text-xs font-semibold cursor-pointer hover:border-[var(--accent)]"
               style={{ fontFamily: 'var(--mono)', height: 30, padding: '0 8px' }}
-              title={`${pct}% of ${LESSONS.length} DSA problems solved`}
+              title={`${pct}% of ${LESSONS.length} DSA problems solved — click for Progress Dashboard`}
             >
               {solvedIds.size}/{LESSONS.length}
-            </span>
+            </button>
             <button
               className="icon-btn"
               style={{ width: 30, height: 30 }}
@@ -968,6 +1090,32 @@ export default function App() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
 
+          <div className="flex items-center gap-1.5 mb-2">
+            <button
+              type="button"
+              onClick={() => setSavedOnly(false)}
+              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors ${
+                !savedOnly
+                  ? 'bg-[var(--accent-soft)] border-[var(--a-side)] text-[var(--a-ink)]'
+                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
+              }`}
+            >
+              All Topics
+            </button>
+            <button
+              type="button"
+              onClick={() => setSavedOnly(true)}
+              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer inline-flex items-center justify-center gap-1 transition-colors ${
+                savedOnly
+                  ? 'bg-[var(--c-soft)] border-[var(--c)] text-[var(--c-ink)]'
+                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
+              }`}
+            >
+              <Bookmark size={11} fill={savedOnly ? 'currentColor' : 'none'} />
+              <span>Saved ({bookmarks.size})</span>
+            </button>
+          </div>
+
           <div
             className="chapters"
             onClick={(e) => {
@@ -981,6 +1129,7 @@ export default function App() {
                 const items = SQL_QUESTIONS.filter(
                   (s) =>
                     s.part === partName &&
+                    (!savedOnly || bookmarks.has(`sql:${s.id}`)) &&
                     (!searchQuery.trim() ||
                       s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                       s.concept.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -1284,6 +1433,7 @@ export default function App() {
                             const items = JS_REACT_QUESTIONS.filter(
                               (j) =>
                                 j.part === partName &&
+                                (!savedOnly || bookmarks.has(`jsreact:${j.id}`)) &&
                                 (!searchQuery.trim() ||
                                   j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   j.answer.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -1334,6 +1484,7 @@ export default function App() {
                               const items = GIT_QUESTIONS.filter(
                                 (g) =>
                                   g.part === partName &&
+                                  (!savedOnly || bookmarks.has(`git:${g.id}`)) &&
                                   (!searchQuery.trim() ||
                                     g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                     g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -1611,6 +1762,13 @@ export default function App() {
                   <div className="concept-box">{renderInlineCode(activeSqlQ.concept)}</div>
                 )}
 
+                <BookmarkNotesBar
+                  bookmarked={bookmarks.has(`sql:${activeSqlQ.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`sql:${activeSqlQ.id}`)}
+                  note={notes[`sql:${activeSqlQ.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`sql:${activeSqlQ.id}`, val)}
+                />
+
                 <div className="narrative-box">
                   <div
                     style={{
@@ -1831,6 +1989,13 @@ export default function App() {
                 {lesson.concept && (
                   <div className="concept-box">{renderInlineCode(lesson.concept)}</div>
                 )}
+
+                <BookmarkNotesBar
+                  bookmarked={bookmarks.has(`dsa:${lesson.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`dsa:${lesson.id}`)}
+                  note={notes[`dsa:${lesson.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`dsa:${lesson.id}`, val)}
+                />
 
                 {/* Prerequisites: Python & Theory Notes */}
                 <div className="prereq-box">
@@ -2120,6 +2285,13 @@ export default function App() {
                       {renderInlineCode(activeJsReactQ.answer)}
                     </div>
 
+                    <BookmarkNotesBar
+                      bookmarked={bookmarks.has(`jsreact:${activeJsReactQ.id}`)}
+                      onToggleBookmark={() => toggleBookmark(`jsreact:${activeJsReactQ.id}`)}
+                      note={notes[`jsreact:${activeJsReactQ.id}`] || ''}
+                      onChangeNote={(val) => updateNote(`jsreact:${activeJsReactQ.id}`, val)}
+                    />
+
                     <div className="narrative-box">
                       <div
                         style={{
@@ -2255,6 +2427,13 @@ export default function App() {
                 <div className="concept-box" style={{ whiteSpace: 'pre-line' }}>
                   {renderInlineCode(activeGitQ.answer)}
                 </div>
+
+                <BookmarkNotesBar
+                  bookmarked={bookmarks.has(`git:${activeGitQ.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`git:${activeGitQ.id}`)}
+                  note={notes[`git:${activeGitQ.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`git:${activeGitQ.id}`, val)}
+                />
 
                 <div className="narrative-box">
                   <div
@@ -2401,6 +2580,18 @@ export default function App() {
       />
 
       <WelcomeGuideModal open={guideOpen} onClose={closeGuide} />
+      <ProgressDashboardModal
+        open={dashboardOpen}
+        onClose={() => setDashboardOpen(false)}
+        lessons={LESSONS}
+        solvedIds={solvedIds}
+        bookmarksCount={bookmarks.size}
+        notesCount={Object.keys(notes).length}
+        streakCount={streak.count}
+        onJumpNextUnsolved={handleJumpNextUnsolved}
+        onExportProgress={handleExportProgress}
+        onImportProgress={handleImportProgress}
+      />
       <Analytics />
     </div>
   );
