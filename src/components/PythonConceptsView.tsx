@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PythonConcept } from '../data/pythonConcepts';
 import { CONCEPT_EXTRAS } from '../data/conceptExtras';
+import { CONCEPT_QA } from '../data/conceptQa';
 import { Language, Lesson } from '../types';
 import { AskChatGptButton } from './AskChatGptButton';
 
@@ -56,6 +57,7 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
   }, [concept]);
 
   const extra = CONCEPT_EXTRAS[concept.id];
+  const qaItems = CONCEPT_QA[concept.id] || [];
 
   const relatedLessons = useMemo(() => {
     const kws = extra?.relatedKeywords || [];
@@ -236,6 +238,54 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {/* Concept Q&A · Read First */}
+        {qaItems.length > 0 && (
+          <div
+            style={{
+              border: '1px solid var(--line)',
+              borderRadius: 10,
+              overflow: 'hidden',
+              background: 'var(--surface)',
+            }}
+          >
+            <div
+              style={{
+                padding: '9px 12px',
+                background: 'var(--surface-2)',
+                borderBottom: '1px solid var(--line)',
+                fontSize: 11.5,
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                color: 'var(--accent)',
+              }}
+            >
+              Concept Q&amp;A · Read First ({qaItems.length})
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {qaItems.map((item, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: '11px 13px',
+                    borderTop: idx === 0 ? 'none' : '1px solid var(--line)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 4,
+                  }}
+                >
+                  <div className="py-prose" style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink)' }}>
+                    {renderInline(item.q)}
+                  </div>
+                  <div className="py-prose" style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.55 }}>
+                    {renderInline(item.a)}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

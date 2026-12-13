@@ -1,0 +1,229 @@
+export interface ConceptQaItem {
+  q: string;
+  a: string;
+}
+
+export const CONCEPT_QA: Record<string, ConceptQaItem[]> = {
+  'py-1': [
+    {
+      q: 'What is `int` in Python?',
+      a: '`int` represents whole numbers (positive, negative, or zero) with **arbitrary precision** — Python integers never overflow (`2 ** 200` works out of the box), unlike fixed `32-bit` or `64-bit` ints in C/Java.',
+    },
+    {
+      q: 'What is `float` in Python and why does `0.1 + 0.2 != 0.3`?',
+      a: '`float` stores 64-bit IEEE-754 floating-point numbers (decimals like `3.14` or `1e-5`). Because binary floating point cannot represent `0.1` or `0.2` exactly, `0.1 + 0.2` equals `0.30000000000000004`. Use `math.isclose(a, b)` or `decimal.Decimal` for exact money math.',
+    },
+    {
+      q: 'What are `str`, `bool`, and `None`?',
+      a: '`str` is an immutable sequence of Unicode characters (`"Ada"`). `bool` is a subclass of `int` with `True` (`1`) and `False` (`0`). `None` is Python\'s singleton null value — always check it with `x is None` or `x is not None`.',
+    },
+    {
+      q: 'What is the difference between `/` and `//`, and how does casting work?',
+      a: '`/` always returns a `float` (`7 / 2 == 3.5`), while `//` performs floor division (`7 // 2 == 3`, `-7 // 2 == -4`). Cast explicitly with `int("42")`, `float("3.5")`, `str(10)`, and `bool(0)`.',
+    },
+  ],
+  'py-2': [
+    {
+      q: 'Why are Python strings immutable?',
+      a: 'Once a `str` is created, its characters cannot be modified in place (`s[0] = "X"` raises `TypeError`). Immutability makes strings hashable (usable as `dict` keys and `set` items) and safe to share.',
+    },
+    {
+      q: 'Why is `"".join(parts)` faster than `+` in a loop?',
+      a: 'Repeated `s += ch` creates a new string each time (`O(n^2)` total). Appending to a list and calling `"".join(parts)` allocates once in `O(n)` time.',
+    },
+  ],
+  'py-3': [
+    {
+      q: 'Which values are falsy vs truthy in Python?',
+      a: 'Falsy values are `False`, `None`, `0`, `0.0`, `""`, `[]`, `{}`, and `set()`. Everything else is truthy — so `if nums:` cleanly checks for a non-empty list.',
+    },
+    {
+      q: 'When should you use `enumerate()` and `zip()`?',
+      a: 'Use `enumerate(nums)` when you need both index and value (`for i, x in enumerate(nums)`), and `zip(a, b)` to walk multiple sequences in lockstep.',
+    },
+  ],
+  'py-4': [
+    {
+      q: 'What is the difference between `list` and `tuple`?',
+      a: '`list` (`[1, 2]`) is mutable and supports `append`/`pop`, while `tuple` (`(1, 2)`) is immutable, slightly lighter in memory, and hashable when its elements are hashable.',
+    },
+    {
+      q: 'What is the time complexity of `append()`, `pop()`, and `insert(0, x)`?',
+      a: '`append(x)` and `pop()` at the end are `O(1)` amortized. `insert(0, x)` or `pop(0)` shifts all elements and takes `O(n)` — use `collections.deque` for `O(1)` front operations.',
+    },
+  ],
+  'py-5': [
+    {
+      q: 'Why are `dict` and `set` lookup `O(1)` on average?',
+      a: 'Both use hash tables under the hood: Python hashes the key (`hash(k)`) to jump directly to its bucket instead of scanning linearly.',
+    },
+    {
+      q: 'What can be a `dict` key or `set` element?',
+      a: 'Only hashable (immutable) objects like `int`, `float`, `str`, and `tuple` of immutables. Mutable `list` or `dict` raises `TypeError: unhashable type`.',
+    },
+  ],
+  'py-6': [
+    {
+      q: 'When should you prefer a comprehension over `map`/`filter`?',
+      a: 'List/dict/set comprehensions (`[x * 2 for x in nums if x > 0]`) are more Pythonic, faster than `lambda` calls in `map`, and easier to read.',
+    },
+  ],
+  'py-7': [
+    {
+      q: 'What do `*args` and `**kwargs` do?',
+      a: '`*args` collects extra positional arguments into a `tuple`, and `**kwargs` collects extra keyword arguments into a `dict`.',
+    },
+    {
+      q: 'Why is a mutable default argument (`def f(x=[])`) dangerous?',
+      a: 'Default values are evaluated once when the function is defined, so every call shares the same list. Use `def f(x=None): x = [] if x is None else x`.',
+    },
+  ],
+  'py-8': [
+    {
+      q: 'When do you use `Counter`, `defaultdict`, and `deque`?',
+      a: '`Counter` counts frequencies in `O(n)`, `defaultdict(list)` avoids `KeyError` when grouping, and `deque` gives `O(1)` `appendleft`/`popleft` for BFS queues and sliding windows.',
+    },
+  ],
+  'py-9': [
+    {
+      q: 'How do you build a max-heap with `heapq` in Python?',
+      a: '`heapq` only provides a min-heap, so negate numbers (`-x`) when pushing and negate again when popping.',
+    },
+  ],
+  'py-10': [
+    {
+      q: 'What does `@dataclass` generate automatically?',
+      a: '`@dataclass` auto-generates `__init__`, `__repr__`, and `__eq__` (and `__lt__` with `order=True`), eliminating boilerplate on data models.',
+    },
+  ],
+  'py-11': [
+    {
+      q: 'What is the difference between `return` and `yield`?',
+      a: '`return` exits a function and builds the full result in memory, whereas `yield` produces a lazy generator that yields one item at a time in `O(1)` space.',
+    },
+  ],
+  'py-12': [
+    {
+      q: 'How does `@lru_cache(maxsize=None)` speed up recursion?',
+      a: 'It caches function return values by arguments, turning exponential overlapping recursion (like Fibonacci or Top-Down DP) into `O(n)` memoized lookup.',
+    },
+  ],
+  'py-13': [
+    {
+      q: 'Why use `with open(...) as f:` instead of manual `f.close()`?',
+      a: 'The `with` context manager guarantees `__exit__` runs and closes the file/lock even if an exception is raised inside the block.',
+    },
+  ],
+
+  // Java Concepts Q&A
+  'java-1': [
+    {
+      q: 'What are `int`, `long`, `float`, and `double` in Java?',
+      a: '`int` is a 32-bit signed integer (`-2^31` to `2^31 - 1`), `long` is 64-bit (`100L`), `float` is 32-bit decimal (`3.14f`), and `double` is 64-bit decimal (default for decimals in Java).',
+    },
+    {
+      q: 'What is the difference between `int` (primitive) and `Integer` (wrapper)?',
+      a: '`int` stores the raw value directly on the stack/array with no `null` and low memory. `Integer` is an object needed for generics (`List<Integer>`), can be `null`, and supports autoboxing/unboxing.',
+    },
+    {
+      q: 'Why does `Integer a = 128; Integer b = 128; a == b` return `false`?',
+      a: 'Java caches `Integer` objects only from `-128` to `127`. Outside that range, `==` compares object references instead of values — always use `.equals()` for wrapper objects.',
+    },
+    {
+      q: 'How does `int` overflow behave in Java?',
+      a: 'Unlike Python, Java `int` wraps around silently (`Integer.MAX_VALUE + 1 == Integer.MIN_VALUE`). Use `long` for prefix sums, products, or midpoints (`l + (r - l) / 2`).',
+    },
+  ],
+  'java-2': [
+    {
+      q: 'Why use `StringBuilder` instead of `+` in a Java loop?',
+      a: 'Java `String` is immutable, so `+` inside a loop allocates a new `String` every iteration (`O(n^2)`). `StringBuilder` mutates an internal buffer in `O(n)` total time.',
+    },
+  ],
+  'java-3': [
+    {
+      q: 'What is the difference between `int[]` length and `String` length?',
+      a: 'Arrays expose a field `arr.length`, `String` exposes a method `s.length()`, and collections (`ArrayList`, `HashMap`) expose `size()`.',
+    },
+  ],
+  'java-4': [
+    {
+      q: 'How do `HashMap.getOrDefault()` and `computeIfAbsent()` help in interviews?',
+      a: '`map.put(k, map.getOrDefault(k, 0) + 1)` handles frequency counting cleanly, and `map.computeIfAbsent(k, x -> new ArrayList<>()).add(v)` builds adjacency lists in one line.',
+    },
+  ],
+  'java-5': [
+    {
+      q: 'Why prefer `ArrayDeque` over `Stack` in Java?',
+      a: '`java.util.Stack` is a legacy synchronized class extending `Vector` (slower). `ArrayDeque` is faster, non-synchronized, and works as both a `Stack` (`push`/`pop`) and `Queue` (`offer`/`poll`).',
+    },
+  ],
+  'java-6': [
+    {
+      q: 'What is a Java `record` vs a normal `class`?',
+      a: 'A `record` (`record Point(int x, int y) {}`) creates an immutable data carrier with automatic constructor, getters, `equals()`, `hashCode()`, and `toString()`.',
+    },
+  ],
+  'java-7': [
+    {
+      q: 'What is a `@FunctionalInterface` in Java?',
+      a: 'An interface with exactly one abstract method (such as `Comparator<T>`, `Predicate<T>`, or `Runnable`) so it can be implemented with a concise lambda expression.',
+    },
+  ],
+  'java-8': [
+    {
+      q: 'When should you use `Optional<T>`?',
+      a: 'Use `Optional<T>` as a method return type to explicitly signal that a value may be absent instead of returning `null` and risking a `NullPointerException`.',
+    },
+  ],
+  'java-9': [
+    {
+      q: 'How does `try-with-resources` prevent resource leaks?',
+      a: 'Any `AutoCloseable` declared in `try (BufferedReader br = ...)` is automatically closed when the block exits, even if an exception occurs.',
+    },
+  ],
+
+  // SQL Concepts Q&A
+  'sql-1': [
+    {
+      q: 'What are the core SQL data types (`INT`, `DECIMAL`, `FLOAT`, `VARCHAR`, `DATE`, `BOOLEAN`)?',
+      a: '`INT`/`BIGINT` store whole numbers. `DECIMAL(p, s)` / `NUMERIC` store exact decimals (use for money). `FLOAT`/`DOUBLE` store approximate scientific decimals. `VARCHAR(n)` stores variable-length text, `DATE`/`TIMESTAMP` store dates/times, and `BOOLEAN` stores `TRUE`/`FALSE`.',
+    },
+    {
+      q: 'What is `NULL` in SQL and why does `col = NULL` fail?',
+      a: '`NULL` means missing/unknown, not zero or empty string. Any comparison with `=` or `!=` against `NULL` evaluates to `UNKNOWN` — always use `IS NULL` or `IS NOT NULL`, and `COALESCE(col, 0)` for defaults.',
+    },
+    {
+      q: 'What is the logical execution order of a SQL query?',
+      a: '`FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`. That is why `WHERE` cannot reference a `SELECT` alias!',
+    },
+  ],
+  'sql-2': [
+    {
+      q: 'What is the difference between `WHERE` and `HAVING`?',
+      a: '`WHERE` filters individual rows **before** grouping (`GROUP BY`), whereas `HAVING` filters aggregated groups **after** `GROUP BY` (e.g. `HAVING COUNT(*) > 5`).',
+    },
+    {
+      q: 'What is the difference between `COUNT(*)` and `COUNT(col)`?',
+      a: '`COUNT(*)` counts every row including `NULL`s, while `COUNT(col)` counts only non-`NULL` values in `col`.',
+    },
+  ],
+  'sql-3': [
+    {
+      q: 'What is the difference between `INNER JOIN` and `LEFT JOIN`?',
+      a: '`INNER JOIN` returns only rows that match in both tables. `LEFT JOIN` keeps all rows from the left table and fills unmatched right-table columns with `NULL`.',
+    },
+  ],
+  'sql-4': [
+    {
+      q: 'When should you use a CTE (`WITH`) instead of a nested subquery?',
+      a: 'CTEs make multi-step transformations readable, reusable within the same query, and support recursive hierarchies (`WITH RECURSIVE`).',
+    },
+  ],
+  'sql-5': [
+    {
+      q: 'What is the difference between `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()`?',
+      a: 'For ties `[100, 100, 90]`: `ROW_NUMBER()` gives `1, 2, 3`; `RANK()` gives `1, 1, 3` (skips 2); `DENSE_RANK()` gives `1, 1, 2` (no gaps).',
+    },
+  ],
+};
