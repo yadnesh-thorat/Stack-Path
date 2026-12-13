@@ -4333,5 +4333,149 @@ export const JS_REACT_QUESTIONS: JsReactQuestion[] = [
         ]
       }
     ]
+  },
+  {
+    "id": 101,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "JavaScript Primitive Data Types (`number`, `bigint`, `string`, `boolean`, `null`, `undefined`, `symbol`)",
+    "answer": "JavaScript has 7 primitive types (`number`, `bigint`, `string`, `boolean`, `undefined`, `null`, `symbol`) and 1 reference type (`object`, including arrays & functions). `number` is 64-bit IEEE-754 float (safe integers up to `Number.MAX_SAFE_INTEGER`); use `BigInt` (`10n`) for larger integers.",
+    "code": "const count = 42;        // number\nconst big = 9007199254740993n; // bigint\nconst name = 'LayerUp';  // string\nlet uninit;              // undefined\nconst empty = null;      // null (typeof === 'object' quirk!)\nconsole.log(typeof count, typeof big, typeof empty);",
+    "steps": [
+      {
+        "label": "1. Primitive Values & typeof",
+        "narrative": "Primitives are immutable and compared by value. Note the historic JS quirk: `typeof null` returns `'object'` — always check `val === null` directly.",
+        "boxes": [
+          { "title": "Primitives", "items": ["number: 42", "bigint: 9007199254740993n", "string: 'LayerUp'", "undefined / null"] }
+        ],
+        "output": ["number bigint object"]
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "Type Casting, Coercion & `==` vs `===`",
+    "answer": "`===` (strict equality) compares both type and value without coercion, whereas `==` (loose equality) coerces types (`'5' == 5` is `true`, `null == undefined` is `true`). Use `Number()`, `String()`, `Boolean()`, `parseInt(s, 10)` for explicit casting.",
+    "code": "console.log('5' == 5, '5' === 5);\nconsole.log(Number('3.14'), parseInt('42px', 10), Boolean(''));",
+    "steps": [
+      {
+        "label": "1. Strict Equality & Explicit Casting",
+        "narrative": "Always prefer `===` and explicit `Number(x)` / `parseInt(x, 10)` to avoid surprise coercion bugs.",
+        "boxes": [
+          { "title": "Comparisons", "items": ["'5' == 5 -> true", "'5' === 5 -> false", "Boolean('') -> false"] }
+        ],
+        "output": ["true false", "3.14 42 false"]
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "Modern Operators: Nullish Coalescing (`??`), Optional Chaining (`?.`) & Spread (`...`)",
+    "answer": "`??` falls back ONLY on `null` or `undefined` (preserving `0` and `''`, unlike `||`). `?.` safely reads nested properties without throwing `TypeError`. `...` spreads arrays/objects shallowly.",
+    "code": "const score = 0;\nconsole.log(score || 10, score ?? 10);\nconst user = { profile: { name: 'Riya' } };\nconsole.log(user?.address?.city ?? 'Remote');",
+    "steps": [
+      {
+        "label": "1. ?? vs || and ?.",
+        "narrative": "`0 || 10` returns `10` because `0` is falsy, whereas `0 ?? 10` keeps `0` because it checks only `null`/`undefined`.",
+        "boxes": [
+          { "title": "Safe Access", "items": ["score || 10 -> 10", "score ?? 10 -> 0", "user?.address?.city -> undefined"] }
+        ],
+        "output": ["10 0", "Remote"]
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "Loops (`for...of` vs `for...in`), `Set` & `Map`",
+    "answer": "Use `for...of` to iterate over **values** of arrays, strings, `Set`, and `Map`. Use `for...in` only for enumerable object **keys**. Prefer `Map` and `Set` over plain objects for frequent key lookups/deletions (`O(1)`).",
+    "code": "const arr = ['a', 'b'];\nfor (const val of arr) console.log(val);\nconst freq = new Map([['a', 2]]);\nconsole.log(freq.get('a'), new Set([1, 1, 2]).size);",
+    "steps": [
+      {
+        "label": "1. Iterable Loops & Map/Set",
+        "narrative": "`for...of` walks values cleanly; `Map` preserves insertion order and allows any key type.",
+        "boxes": [
+          { "title": "Collections", "items": ["for..of -> 'a', 'b'", "Map.get('a') -> 2", "Set([1,1,2]).size -> 2"] }
+        ],
+        "output": ["a", "b", "2 2"]
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "Error Handling (`try / catch / finally` & Custom `Error`)",
+    "answer": "Wrap risky synchronous code or `await` calls in `try { ... } catch (err) { ... } finally { ... }`. Always check `err instanceof Error` in TypeScript before reading `err.message`.",
+    "code": "function parseJSON(raw) {\n  try {\n    return JSON.parse(raw);\n  } catch (err) {\n    return { error: err.message };\n  } finally {\n    // always runs\n  }\n}\nconsole.log(parseJSON('{bad}'));",
+    "steps": [
+      {
+        "label": "1. Catching Runtime Errors",
+        "narrative": "`JSON.parse('{bad}')` throws `SyntaxError`, caught cleanly without crashing the app.",
+        "boxes": [
+          { "title": "Exception Flow", "items": ["try -> SyntaxError", "catch -> { error: ... }", "finally -> cleanup"] }
+        ],
+        "output": ["{ error: 'Expected property name...' }"]
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "`Math`, `JSON` & `RegExp` Essentials",
+    "answer": "`Math.floor`, `Math.trunc`, `Math.max(...arr)` handle numeric operations; `JSON.stringify` / `JSON.parse` serialize data; `RegExp` (`/\\d+/g`) matches patterns (`test`, `match`, `replace`).",
+    "code": "console.log(Math.trunc(-3.9), Math.floor(-3.9));\nconst nums = 'Day 14: 100%'.match(/\\d+/g);\nconsole.log(JSON.stringify({ nums }));",
+    "steps": [
+      {
+        "label": "1. Built-in Utilities",
+        "narrative": "`Math.trunc(-3.9)` gives `-3` (drops decimal), whereas `Math.floor(-3.9)` gives `-4`.",
+        "boxes": [
+          { "title": "Math & RegExp", "items": ["trunc(-3.9) -> -3", "floor(-3.9) -> -4", "match(/\\d+/g) -> ['14', '100']"] }
+        ],
+        "output": ["-3 -4", "{\"nums\":[\"14\",\"100\"]}"]
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "JavaScript OOP: `class`, `constructor`, `this` & `#private` Fields",
+    "answer": "ES6 `class` syntax is clean syntactic sugar over JavaScript's prototype chain. Use `#balance` (ES2022) for true runtime-enforced private fields and `get` / `set` accessors.",
+    "code": "class BankAccount {\n  #balance = 0;\n  constructor(initial) { this.#balance = initial; }\n  get balance() { return this.#balance; }\n  deposit(amt) { this.#balance += amt; }\n}\nconst acc = new BankAccount(500);\nacc.deposit(100);\nconsole.log(acc.balance);",
+    "steps": [
+      {
+        "label": "1. Encapsulation with #private",
+        "narrative": "Accessing `acc.#balance` outside the class throws a `SyntaxError`; reading `acc.balance` invokes the getter cleanly.",
+        "boxes": [
+          { "title": "BankAccount Instance", "items": ["#balance: 600 (private)", "getter balance() -> 600"] }
+        ],
+        "output": ["600"]
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "track": "JS / TS",
+    "part": "JS / TS · Part 7: Core Data Types, Operators & OOP (Q101–Q108)",
+    "title": "JavaScript Inheritance (`extends`, `super`) & Prototype Chain",
+    "answer": "`class Dog extends Animal` sets up prototype inheritance cleanly. When defining a `constructor` in a subclass, you must call `super(...)` before accessing `this`.",
+    "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {\n  speak() { return `${this.name} barks!`; }\n}\nconsole.log(new Dog('Rex').speak());",
+    "steps": [
+      {
+        "label": "1. Prototype Lookup & Method Override",
+        "narrative": "`Dog.prototype` links to `Animal.prototype`. Calling `.speak()` resolves `Dog.prototype.speak` first.",
+        "boxes": [
+          { "title": "Prototype Chain", "items": ["rex -> Dog.prototype", "Dog.prototype -> Animal.prototype", "speak() -> 'Rex barks!'"] }
+        ],
+        "output": ["Rex barks!"]
+      }
+    ]
   }
 ];

@@ -258,6 +258,54 @@ export const CONCEPT_QA: Record<string, ConceptQaItem[]> = {
       a: 'Any `AutoCloseable` declared in `try (BufferedReader br = ...)` is automatically closed when the block exits, even if an exception occurs.',
     },
   ],
+  'java-10': [
+    {
+      q: 'Why does `(double) a / b` differ from `(double) (a / b)` in Java?',
+      a: 'In `(double) (7 / 2)`, `7 / 2` runs integer division first (`3`) and then casts to `3.0`. Casting `a` first forces floating-point division (`3.5`).',
+    },
+  ],
+  'java-11': [
+    {
+      q: 'When should you use `for-each` vs indexed `for` in Java?',
+      a: 'Use `for (int x : arr)` for clean read-only traversal, and indexed `for (int i = 0; i < n; i++)` when you need the index or are mutating elements in place.',
+    },
+  ],
+  'java-12': [
+    {
+      q: 'What is the difference between `final`, `finally`, and `finalize`?',
+      a: '`final` makes a variable constant (or prevents method override/class inheritance), `finally` is the cleanup block after `try/catch`, and `finalize()` is a deprecated GC hook.',
+    },
+  ],
+  'java-13': [
+    {
+      q: 'What is the role of `this` in a Java constructor?',
+      a: '`this.name = name` distinguishes the instance field from the constructor parameter, and `this(...)` delegates to another overloaded constructor in the same class.',
+    },
+  ],
+  'java-14': [
+    {
+      q: 'What does `static` mean on a Java variable or method?',
+      a: '`static` belongs to the class itself rather than any object instance — shared across all instances and callable as `ClassName.method()`.',
+    },
+  ],
+  'java-15': [
+    {
+      q: 'What is the difference between method overloading and overriding?',
+      a: 'Overloading is compile-time polymorphism (same name, different parameters in the same class). Overriding (`@Override`) is runtime polymorphism (subclass replaces parent method).',
+    },
+  ],
+  'java-16': [
+    {
+      q: 'When do you choose an `interface` vs an `abstract class`?',
+      a: 'Use an `interface` to define a capability/contract across unrelated classes (a class can implement many); use an `abstract class` to share state/fields in an "is-a" hierarchy.',
+    },
+  ],
+  'java-17': [
+    {
+      q: 'Why can `Long sum = 0L` inside a loop hurt performance?',
+      a: 'Every `sum += i` unboxes `Long` to `long`, adds, and boxes a brand-new `Long` object on the heap — always use primitive `long sum = 0L` for counters.',
+    },
+  ],
 
   // SQL Concepts Q&A
   'sql-1': [

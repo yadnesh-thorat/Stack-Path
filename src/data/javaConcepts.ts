@@ -263,4 +263,218 @@ public class Main {
     expectedOutput: `Caught: / by zero
 Async OK`,
   },
+  // GRANULAR CORE & OOP TOPICS
+  {
+    id: 'java-10',
+    level: 'Beginner',
+    category: '1. Java Core & OOP',
+    title: 'Java Data Types, Type Casting & `Math`',
+    summary:
+      'Java has 8 primitive types (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`). Widening casting (`int -> double`) is automatic; narrowing (`double -> int`) requires an explicit cast.',
+    keyPoints: [
+      'Use `int` (32-bit) for normal integers and `long` (`100L`, 64-bit) when sums/products can exceed `2.14e9`.',
+      'Use `(double) a / b` to avoid integer division truncation (`7 / 2 == 3` in Java!).',
+      '`Math.max`, `Math.min`, `Math.abs`, `Math.sqrt`, and `Math.pow` are built-in.',
+    ],
+    code: `public class Main {
+    public static void main(String[] args) {
+        int a = 7, b = 2;
+        double exact = (double) a / b;
+        int truncated = (int) 9.85;
+        System.out.println("int div: " + (a / b) + " | exact: " + exact);
+        System.out.println("narrowed: " + truncated + " | max: " + Math.max(a, b));
+    }
+}`,
+    expectedOutput: `int div: 3 | exact: 3.5
+narrowed: 9 | max: 7`,
+    gotcha: '`7 / 2` evaluates to `3` before being assigned to a `double`! Always cast one operand first: `(double) 7 / 2`.',
+  },
+  {
+    id: 'java-11',
+    level: 'Beginner',
+    category: '1. Java Core & OOP',
+    title: 'Java Operators, `switch` Expressions & Loops (`for`, `while`, `for-each`)',
+    summary:
+      'Java supports arithmetic, logical (`&&`, `||`, `!`), ternary (`a > b ? a : b`), bitwise (`&`, `|`, `^`, `<<`, `>>`), modern `switch` arrow expressions, and `for` / `while` / enhanced `for-each` loops.',
+    keyPoints: [
+      'Use enhanced `for (int x : nums)` when you only need values; use `for (int i = 0; i < n; i++)` when you need indices.',
+      'Modern `switch` (`case 1 -> "One";`) needs no `break` and prevents fall-through bugs.',
+    ],
+    code: `public class Main {
+    public static void main(String[] args) {
+        int[] nums = {2, 4, 6};
+        int sum = 0;
+        for (int x : nums) sum += x;
+        String label = switch (sum) {
+            case 12 -> "Twelve";
+            default -> "Other";
+        };
+        System.out.println("Sum=" + sum + ", Label=" + label);
+    }
+}`,
+    expectedOutput: `Sum=12, Label=Twelve`,
+  },
+  {
+    id: 'java-12',
+    level: 'Beginner',
+    category: '1. Java Core & OOP',
+    title: 'Java String Formatting, `Scanner` Input & `try-catch-finally`',
+    summary:
+      'Format output with `String.format` or `"%s: %.2f".formatted(...)`, parse user input with `Scanner`, and handle runtime errors safely with `try` / `catch` / `finally`.',
+    keyPoints: [
+      '`"%.2f".formatted(98.456)` formats floating-point numbers cleanly to 2 decimals.',
+      '`finally` runs whether an exception occurred or not.',
+    ],
+    code: `public class Main {
+    public static void main(String[] args) {
+        String msg = "%s score: %.2f".formatted("LayerUp", 98.456);
+        System.out.println(msg);
+        try {
+            int n = Integer.parseInt("abc");
+            System.out.println(n);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid int input");
+        } finally {
+            System.out.println("Cleanup done");
+        }
+    }
+}`,
+    expectedOutput: `LayerUp score: 98.46
+Invalid int input
+Cleanup done`,
+  },
+  {
+    id: 'java-13',
+    level: 'Intermediate',
+    category: '4. Design & OOP',
+    title: 'Java OOP: Classes, Objects, Constructors & `this`',
+    summary:
+      'Classes define fields and methods; constructors initialize new objects; `this` refers to the current object instance to disambiguate shadowed parameters.',
+    keyPoints: [
+      'Constructor overloading lets a class provide default and parameterized constructors via `this(...)`.',
+      'Fields default to `0`, `false`, or `null` if not initialized explicitly.',
+    ],
+    code: `class Student {
+    String name;
+    int score;
+    Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+    String status() {
+        return name + ": " + (score >= 40 ? "Pass" : "Fail");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s = new Student("Aarav", 88);
+        System.out.println(s.status());
+    }
+}`,
+    expectedOutput: `Aarav: Pass`,
+  },
+  {
+    id: 'java-14',
+    level: 'Intermediate',
+    category: '4. Design & OOP',
+    title: 'Java Modifiers, Encapsulation (`private`) & `static`',
+    summary:
+      'Encapsulation hides internal fields with `private` and exposes controlled getters/setters. `static` members belong to the class itself rather than any single instance.',
+    keyPoints: [
+      '`private` restricts access to inside the class; `protected` allows subclasses and same-package classes.',
+      '`static` methods cannot access `this` or instance fields directly.',
+    ],
+    code: `class Account {
+    static String bank = "LayerUp Bank";
+    private int balance;
+    Account(int balance) { this.balance = Math.max(0, balance); }
+    public int getBalance() { return balance; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Account a = new Account(500);
+        System.out.println(Account.bank + " | Balance: " + a.getBalance());
+    }
+}`,
+    expectedOutput: `LayerUp Bank | Balance: 500`,
+  },
+  {
+    id: 'java-15',
+    level: 'Intermediate',
+    category: '4. Design & OOP',
+    title: 'Java Inheritance, Polymorphism (`@Override`), `super` & `abstract`',
+    summary:
+      'Subclasses extend a parent (`class Rect extends Shape`), call parent constructors/methods with `super`, and override behavior (`@Override`) for runtime polymorphism.',
+    keyPoints: [
+      'An `abstract class` can hold both concrete methods and abstract methods that subclasses must implement.',
+      'Always annotate overridden methods with `@Override` so the compiler catches signature typos.',
+    ],
+    code: `abstract class Shape {
+    abstract double area();
+}
+
+class Rect extends Shape {
+    double w, h;
+    Rect(double w, double h) { this.w = w; this.h = h; }
+    @Override double area() { return w * h; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape s = new Rect(4, 5);
+        System.out.println("Area: " + s.area());
+    }
+}`,
+    expectedOutput: `Area: 20.0`,
+  },
+  {
+    id: 'java-16',
+    level: 'Advanced',
+    category: '4. Design & OOP',
+    title: 'Java Interfaces, `enum`, Inner Classes, `LocalDate` & `RegEx`',
+    summary:
+      'Interfaces define contracts (supporting multiple implementation), `enum` models fixed constants with methods, and `java.time.LocalDate` + `java.util.regex` handle dates and pattern matching.',
+    keyPoints: [
+      'A class can `extend` only one class, but `implements` multiple interfaces.',
+      '`java.time.LocalDate` is immutable and thread-safe (unlike legacy `java.util.Date`).',
+    ],
+    code: `import java.time.LocalDate;
+
+enum Level { EASY, MEDIUM, HARD }
+
+public class Main {
+    public static void main(String[] args) {
+        Level lvl = Level.MEDIUM;
+        LocalDate today = LocalDate.of(2026, 12, 14);
+        boolean hasDigits = "Day14".matches(".*\\\\d+.*");
+        System.out.println(lvl + " | " + today + " | digits=" + hasDigits);
+    }
+}`,
+    expectedOutput: `MEDIUM | 2026-12-14 | digits=true`,
+  },
+  {
+    id: 'java-17',
+    level: 'Advanced',
+    category: '5. Concurrency & Internals',
+    title: 'Java Wrapper Classes, Autoboxing & Modern File I/O',
+    summary:
+      'Wrapper classes (`Integer`, `Double`, `Boolean`) box primitives into objects for Collections (`List<Integer>`). Java 11+ `Files.readString` / `Files.writeString` simplify file handling.',
+    keyPoints: [
+      'Avoid unnecessary autoboxing inside tight loops (`long sum` instead of `Long sum`).',
+      'Use `Integer.parseInt("42")` for primitives and `Integer.valueOf("42")` for `Integer` objects.',
+    ],
+    code: `import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> list = List.of(10, 20, 30); // autoboxed ints
+        int sum = 0;
+        for (int x : list) sum += x; // unboxed to int
+        System.out.println("Sum=" + sum + " | Parsed=" + Integer.parseInt("42"));
+    }
+}`,
+    expectedOutput: `Sum=60 | Parsed=42`,
+  },
 ];
