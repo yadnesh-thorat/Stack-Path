@@ -1329,7 +1329,57 @@ export default function App() {
                               </div>
                             );
                           })
-                          : language === 'sql' ? (
+                          : mode === 'git'
+                            ? Array.from(new Set(GIT_QUESTIONS.map((g) => g.part))).map((partName) => {
+                              const items = GIT_QUESTIONS.filter(
+                                (g) =>
+                                  g.part === partName &&
+                                  (!searchQuery.trim() ||
+                                    g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                              );
+                              if (items.length === 0) return null;
+                              return (
+                                <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                  <div className="day-label" style={{ paddingLeft: 6 }}>
+                                    {partName}
+                                  </div>
+                                  <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                    {items.map((g) => (
+                                      <li key={g.id}>
+                                        <button
+                                          className={g.id === activeGitQ.id ? 'on' : ''}
+                                          onClick={() => {
+                                            setGitQId(g.id);
+                                            setGitStepIdx(0);
+                                            setGitPlaying(false);
+                                          }}
+                                        >
+                                          <GitBranch
+                                            size={13}
+                                            style={{
+                                              flex: 'none',
+                                              color: g.id === activeGitQ.id ? 'var(--accent)' : 'var(--muted)',
+                                            }}
+                                          />
+                                          <span
+                                            style={{
+                                              flex: 1,
+                                              overflow: 'hidden',
+                                              textOverflow: 'ellipsis',
+                                              whiteSpace: 'nowrap',
+                                            }}
+                                          >
+                                            {g.id}. {cleanTitle(g.title)}
+                                          </span>
+                                        </button>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              );
+                            })
+                            : language === 'sql' ? (
                             <div className="chap open" style={{ marginBottom: 8 }}>
                               <div className="day-label" style={{ paddingLeft: 6 }}>
                                 SQL Theory ({SQL_THEORY.length})
