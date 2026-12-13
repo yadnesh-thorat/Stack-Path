@@ -135,6 +135,160 @@ export const CONCEPT_TUTORIALS: Record<string, ConceptTutorial> = {
       },
     ],
   },
+  'java-3': {
+    deepTheory: [
+      'Java arrays (`int[] nums = new int[n]`) are fixed-size contiguous blocks in memory with `O(1)` index access. `Arrays.sort(nums)` uses Dual-Pivot Quicksort for primitives (`O(n log n)` average) and TimSort for objects.',
+      'Unlike `List.size()` or `String.length()`, arrays use the `.length` field without parentheses.',
+    ],
+    examples: [
+      {
+        title: 'Sorting & Searching with Arrays',
+        code: 'int[] nums = {5, 1, 4, 2};\nArrays.sort(nums);\nint idx = Arrays.binarySearch(nums, 4);\nSystem.out.println(Arrays.toString(nums) + " | idx=" + idx);',
+        output: '[1, 2, 4, 5] | idx=2',
+        explanation: '`Arrays.binarySearch` requires the array to be sorted first.',
+      },
+    ],
+  },
+  'java-4': {
+    deepTheory: [
+      '`ArrayList<E>` is a resizable array (`O(1)` amortized `add`, `O(1)` `get`), while `HashMap<K, V>` and `HashSet<E>` use hash buckets for `O(1)` average lookup, insertion, and deletion.',
+      'Java Collections require object types (`Integer`, `String`), not primitives (`int`). Use `getOrDefault` and `computeIfAbsent` to keep frequency-map and graph-adjacency code concise.',
+    ],
+    examples: [
+      {
+        title: 'Frequency Map with getOrDefault',
+        code: 'Map<Character, Integer> freq = new HashMap<>();\nfor (char c : "abca".toCharArray()) {\n    freq.put(c, freq.getOrDefault(c, 0) + 1);\n}\nSystem.out.println(freq);',
+        output: '{a=2, b=1, c=1}',
+        explanation: '`getOrDefault(c, 0)` avoids null checks on the first occurrence of a key.',
+      },
+    ],
+  },
+  'java-5': {
+    deepTheory: [
+      '`ArrayDeque<E>` is a resizable circular-array deque offering `O(1)` `push`/`pop` (stack) and `offer`/`poll` (FIFO queue) — faster than the legacy synchronized `Stack` class.',
+      '`PriorityQueue<E>` is a binary min-heap (`O(log n)` `offer`/`poll`, `O(1)` `peek`). Pass `Collections.reverseOrder()` or a custom lambda `(a, b) -> b - a` for a max-heap.',
+    ],
+    examples: [
+      {
+        title: 'Min-Heap & Max-Heap in Java',
+        code: 'PriorityQueue<Integer> maxH = new PriorityQueue<>(Collections.reverseOrder());\nmaxH.offer(3); maxH.offer(10); maxH.offer(5);\nSystem.out.println("Max: " + maxH.poll());',
+        output: 'Max: 10',
+        explanation: 'Passing `Collections.reverseOrder()` flips the default min-heap into a max-heap.',
+      },
+    ],
+  },
+  'java-10': {
+    deepTheory: [
+      'Java separates primitive types (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`) from object references. Widening (`int -> long -> double`) happens implicitly without data loss; narrowing (`double -> int`) requires an explicit cast `(int)` and truncates decimals.',
+      'Always be careful with `int / int`: `7 / 2` evaluates to `3` in integer arithmetic before any assignment to `double`.',
+    ],
+    examples: [
+      {
+        title: 'Widening vs Narrowing Cast',
+        code: 'int n = 7;\ndouble d = (double) n / 2; // 3.5\nint truncated = (int) 9.99; // 9\nSystem.out.println(d + " | " + truncated);',
+        output: '3.5 | 9',
+        explanation: 'Casting `n` to `double` first ensures floating-point division.',
+      },
+    ],
+  },
+  'java-11': {
+    deepTheory: [
+      'Java provides `for`, `while`, `do-while`, and enhanced `for (Type item : collection)` loops, along with modern arrow `switch` expressions (`case 1 -> "One";`) that eliminate accidental fall-through.',
+      'Bitwise operators (`&`, `|`, `^`, `<<`, `>>`, `>>>`) work directly on `int` and `long` bits for fast bit-masking and overflow-safe midpoints.',
+    ],
+    examples: [
+      {
+        title: 'Modern Switch Expression & Enhanced Loop',
+        code: 'int[] arr = {1, 2, 3};\nint sum = 0;\nfor (int x : arr) sum += x;\nString tag = switch (sum) { case 6 -> "Exact 6"; default -> "Other"; };\nSystem.out.println(tag);',
+        output: 'Exact 6',
+        explanation: 'Arrow `switch` expressions return a value directly without `break`.',
+      },
+    ],
+  },
+  'java-12': {
+    deepTheory: [
+      'Use `String.format` or `"%.2f".formatted(val)` for clean numeric formatting, `Scanner` for reading standard input tokens, and `try / catch / finally` to handle checked and unchecked exceptions gracefully.',
+      'The `finally` block always executes (for closing streams or releasing locks), even if an exception is thrown or caught.',
+    ],
+    examples: [
+      {
+        title: 'Safe Parsing with try-catch-finally',
+        code: 'try {\n    int val = Integer.parseInt("42");\n    System.out.println("Parsed: " + val);\n} catch (NumberFormatException e) {\n    System.out.println("Bad number");\n} finally {\n    System.out.println("Done");\n}',
+        output: 'Parsed: 42\nDone',
+        explanation: '`finally` runs regardless of whether `parseInt` succeeds or throws.',
+      },
+    ],
+  },
+  'java-13': {
+    deepTheory: [
+      'A Java `class` defines state (fields) and behavior (methods). Constructors share the class name with no return type and initialize new objects via `new ClassName(...)`.',
+      'Inside constructors and methods, `this` refers to the current object instance, resolving shadowing between parameter names and field names.',
+    ],
+    examples: [
+      {
+        title: 'Constructor Overloading with this()',
+        code: 'class Box {\n    int w, h;\n    Box() { this(1, 1); }\n    Box(int w, int h) { this.w = w; this.h = h; }\n}\nBox b = new Box(3, 4);\nSystem.out.println(b.w * b.h);',
+        output: '12',
+        explanation: '`this(1, 1)` delegates from the no-arg constructor to the 2-arg constructor.',
+      },
+    ],
+  },
+  'java-14': {
+    deepTheory: [
+      'Access modifiers (`private`, package-private, `protected`, `public`) enforce encapsulation by hiding internal fields (`private`) behind validated getters/setters.',
+      'The `static` keyword attaches a field or method to the class itself rather than individual objects — ideal for constants (`public static final`) and utility methods.',
+    ],
+    examples: [
+      {
+        title: 'Encapsulation + Static Counter',
+        code: 'class Counter {\n    static int total = 0;\n    private int id;\n    Counter() { this.id = ++total; }\n    public int getId() { return id; }\n}\nCounter c1 = new Counter(), c2 = new Counter();\nSystem.out.println(c1.getId() + ", " + c2.getId());',
+        output: '1, 2',
+        explanation: '`total` is shared across all `Counter` instances because it is `static`.',
+      },
+    ],
+  },
+  'java-15': {
+    deepTheory: [
+      'Inheritance (`class Child extends Parent`) lets subclasses reuse parent fields/methods and specialize behavior with `@Override` (runtime polymorphism / dynamic dispatch).',
+      'Use `super(...)` as the first line of a subclass constructor to initialize the parent class state, and `abstract class` when a base type should not be instantiated directly.',
+    ],
+    examples: [
+      {
+        title: 'Runtime Polymorphism with @Override',
+        code: 'class Animal { String speak() { return "..."; } }\nclass Dog extends Animal {\n    @Override String speak() { return "Woof!"; }\n}\nAnimal a = new Dog();\nSystem.out.println(a.speak());',
+        output: 'Woof!',
+        explanation: 'Even though the reference type is `Animal`, JVM dispatches `Dog.speak()` at runtime.',
+      },
+    ],
+  },
+  'java-16': {
+    deepTheory: [
+      'Interfaces define pure capability contracts (a class can `implements` multiple interfaces, whereas it can `extends` only one class). `enum` defines type-safe constant sets with fields and methods.',
+      'Modern Java (`java.time.LocalDate`, `LocalDateTime`) provides immutable date/time APIs, and `Pattern`/`Matcher` (or `String.matches`) handles regular expressions.',
+    ],
+    examples: [
+      {
+        title: 'Implementing Multiple Interfaces',
+        code: 'interface Printable { void print(); }\nclass Report implements Printable {\n    public void print() { System.out.println("Report OK"); }\n}\nnew Report().print();',
+        output: 'Report OK',
+        explanation: 'Interfaces decouple what a class can do from its inheritance hierarchy.',
+      },
+    ],
+  },
+  'java-17': {
+    deepTheory: [
+      'Wrapper classes (`Integer`, `Double`, `Boolean`) wrap primitives as objects so they work with generics (`List<Integer>`, `Map<String, Integer>`). Java automatically converts between primitives and wrappers (autoboxing / unboxing).',
+      'Watch out for `NullPointerException` when unboxing a `null` wrapper, and avoid wrapper objects for loop accumulators to prevent unnecessary heap allocations.',
+    ],
+    examples: [
+      {
+        title: 'Autoboxing & Safe Parsing',
+        code: 'Integer boxed = 42;       // autoboxing\nint unboxed = boxed;      // unboxing\nint parsed = Integer.parseInt("108");\nSystem.out.println(unboxed + parsed);',
+        output: '150',
+        explanation: 'Use `Integer.parseInt` for primitive `int` and `Integer.valueOf` for `Integer` objects.',
+      },
+    ],
+  },
   'sql-1': {
     deepTheory: [
       'SQL is **declarative**: you describe *what* columns and rows you want, and the database query planner decides *how* to fetch them. However, SQL evaluates clauses in a strict logical order: `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY` -> `LIMIT`.',

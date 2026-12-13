@@ -2162,7 +2162,7 @@ export default function App() {
                   style={{ padding: '4px 10px', fontSize: 12.5 }}
                   onClick={() => setJsReactSubMode('concepts')}
                 >
-                  JS &amp; React Concepts (100)
+                  JS &amp; React Concepts ({JS_REACT_QUESTIONS.length})
                 </button>
                 <button
                   className={`mode-tab ${jsReactSubMode === 'coding' ? 'active' : ''}`}
@@ -2318,6 +2318,20 @@ export default function App() {
                     <div className="code" style={{ padding: '12px 14px', whiteSpace: 'pre-wrap' }}>
                       {activeJsReactQ.code}
                     </div>
+                    {activeJsReactStep.output && activeJsReactStep.output.length > 0 && (
+                      <div
+                        style={{
+                          padding: '8px 14px',
+                          borderTop: '1px solid var(--code-line)',
+                          background: 'var(--code-bg)',
+                          color: '#34d399',
+                          fontFamily: 'var(--mono)',
+                          fontSize: 12,
+                        }}
+                      >
+                        <strong>Output:</strong> {activeJsReactStep.output.join(' | ')}
+                      </div>
+                    )}
                   </div>
                 </aside>
               </div>
