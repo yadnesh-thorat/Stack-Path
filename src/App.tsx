@@ -55,6 +55,7 @@ import { SqlVisualStage } from './components/SqlVisualStage';
 import { GitVisualStage } from './components/GitVisualStage';
 import { JsReactVisualStage } from './components/JsReactVisualStage';
 import { CodePanel } from './components/CodePanel';
+import { SqlCodePanel } from './components/SqlCodePanel';
 import { TestCasesPanel } from './components/TestCasesPanel';
 import { PythonConceptsView, cleanTitle } from './components/PythonConceptsView';
 import { TheoryView } from './components/TheoryView';
@@ -1927,14 +1928,7 @@ export default function App() {
                 </div>
               </section>
 
-              <div className="card code-card" style={{ minHeight: 160 }}>
-                <div className="card-head">
-                  <span style={{ fontSize: 12.5, fontWeight: 700 }}>SQL Query</span>
-                </div>
-                <div className="code" style={{ padding: '12px 14px', whiteSpace: 'pre-wrap' }}>
-                  {activeSqlQ.sql || '-- Concept / Theory Q&A'}
-                </div>
-              </div>
+              <SqlCodePanel question={activeSqlQ} />
             </aside>
           </div>
         )}
