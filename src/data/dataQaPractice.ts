@@ -1,0 +1,293 @@
+export interface DataQaChartBar {
+  label: string;
+  value: number;
+  display: string;
+  tone?: 'accent' | 'ok' | 'warn';
+}
+
+export interface DataQaPracticeQuestion {
+  level: 'Basic' | 'Intermediate' | 'Advanced';
+  question: string;
+  hint: string;
+  starterCode: string;
+  expectedOutput: string;
+}
+
+export interface DataQaTopicExtra {
+  chartTitle: string;
+  chartType: 'bar' | 'trend';
+  chartData: DataQaChartBar[];
+  chartCaption: string;
+  questions: DataQaPracticeQuestion[];
+}
+
+export const DATA_QA_EXTRAS: Record<number, DataQaTopicExtra> = {
+  1: {
+    chartTitle: 'Department Salary & Missing Count (EDA Visual)',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Eng (Avg)', value: 90, display: '$90k', tone: 'accent' },
+      { label: 'Sales (Avg)', value: 60, display: '$60k', tone: 'ok' },
+      { label: 'Missing Sal', value: 33, display: '33% null', tone: 'warn' },
+    ],
+    chartCaption: 'EDA immediately surfaces missing values (33% null in sal) and group differences before modeling.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Inspect shape, column dtypes, and missing value counts for a DataFrame.',
+        hint: 'Use df.shape, df.dtypes, and df.isna().sum().',
+        starterCode: `import pandas as pd
+df = pd.DataFrame({"dept": ["Eng", "Sales", "Eng"], "sal": [90, 60, None]})
+print("Shape:", df.shape)
+print("Nulls:\\n", df.isna().sum())`,
+        expectedOutput: 'Shape: (3, 2)\nNulls:\ndept    0\nsal     1',
+      },
+      {
+        level: 'Intermediate',
+        question: 'Impute missing salary values using the median of each department.',
+        hint: 'Combine df.groupby("dept")["sal"].transform("median") with fillna().',
+        starterCode: `import pandas as pd
+df = pd.DataFrame({"dept": ["Eng", "Sales", "Eng"], "sal": [90, 60, None]})
+df["sal"] = df["sal"].fillna(df.groupby("dept")["sal"].transform("median"))
+print(df)`,
+        expectedOutput: '   dept   sal\n0   Eng  90.0\n1 Sales  60.0\n2   Eng  90.0',
+      },
+      {
+        level: 'Advanced',
+        question: 'Flag outlier rows whose salary exceeds 1.5x IQR above Q3.',
+        hint: 'Compute Q1 = df["sal"].quantile(0.25), Q3 = df["sal"].quantile(0.75), IQR = Q3 - Q1.',
+        starterCode: `import pandas as pd
+s = pd.Series([50, 55, 60, 62, 65, 190])
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+print("Outliers:", s[s > q3 + 1.5 * iqr].tolist())`,
+        expectedOutput: 'Outliers: [190]',
+      },
+    ],
+  },
+  2: {
+    chartTitle: 'Speed Comparison: NumPy Vectorized vs Python Loop (1M items)',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Python for-loop', value: 100, display: '~120 ms', tone: 'warn' },
+      { label: 'List Comp', value: 55, display: '~65 ms', tone: 'accent' },
+      { label: 'NumPy Vector', value: 4, display: '~3 ms', tone: 'ok' },
+    ],
+    chartCaption: 'NumPy C-contiguous SIMD vectorization runs ~40x faster than Python loops.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Create a 1D NumPy array [1..5] and compute its vectorized square and mean.',
+        hint: 'Use np.array(...) ** 2 and arr.mean().',
+        starterCode: `import numpy as np
+a = np.array([1, 2, 3, 4, 5])
+print("Squares:", a ** 2, "| Mean:", a.mean())`,
+        expectedOutput: 'Squares: [ 1  4  9 16 25] | Mean: 3.0',
+      },
+      {
+        level: 'Intermediate',
+        question: 'Normalize an array using z-score: (x - mean) / std.',
+        hint: 'Vectorized broadcasting applies mean() and std() across all elements.',
+        starterCode: `import numpy as np
+x = np.array([10, 20, 30, 40, 50], dtype=float)
+z = (x - x.mean()) / x.std()
+print(np.round(z, 2))`,
+        expectedOutput: '[-1.41 -0.71  0.    0.71  1.41]',
+      },
+      {
+        level: 'Advanced',
+        question: 'Use np.where() to label values >= 30 as "High" else "Low" without loops.',
+        hint: 'np.where(cond, true_val, false_val)',
+        starterCode: `import numpy as np
+x = np.array([12, 35, 28, 44])
+print(np.where(x >= 30, "High", "Low"))`,
+        expectedOutput: "['Low' 'High' 'Low' 'High']",
+      },
+    ],
+  },
+  3: {
+    chartTitle: 'Pandas Indexing: loc (Label) vs iloc (Integer Position)',
+    chartType: 'bar',
+    chartData: [
+      { label: 'df.loc[0:2]', value: 75, display: '3 rows (inclusive)', tone: 'accent' },
+      { label: 'df.iloc[0:2]', value: 50, display: '2 rows (exclusive)', tone: 'ok' },
+      { label: 'Boolean Mask', value: 60, display: 'Fast Filter', tone: 'accent' },
+    ],
+    chartCaption: 'Key difference: .loc includes the stop label, while .iloc excludes the stop index.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Select rows where score >= 80 using boolean indexing.',
+        hint: 'df[df["score"] >= 80]',
+        starterCode: `import pandas as pd
+df = pd.DataFrame({"name": ["Ana", "Bob", "Raj"], "score": [92, 65, 84]})
+print(df[df["score"] >= 80])`,
+        expectedOutput: '  name  score\n0  Ana     92\n2  Raj     84',
+      },
+      {
+        level: 'Intermediate',
+        question: 'Update a filtered slice safely using .loc without SettingWithCopyWarning.',
+        hint: 'df.loc[cond, "col"] = new_val',
+        starterCode: `import pandas as pd
+df = pd.DataFrame({"name": ["Ana", "Bob"], "score": [92, 65]})
+df.loc[df["score"] >= 80, "grade"] = "A"
+print(df.fillna("B"))`,
+        expectedOutput: '  name  score grade\n0  Ana     92     A\n1  Bob     65     B',
+      },
+    ],
+  },
+  11: {
+    chartTitle: 'Bias-Variance Tradeoff Curve (Model Complexity ↑)',
+    chartType: 'trend',
+    chartData: [
+      { label: 'Underfit', value: 88, display: 'High Bias', tone: 'warn' },
+      { label: 'Simple', value: 46, display: 'Balanced-', tone: 'accent' },
+      { label: 'Sweet Spot', value: 18, display: 'Min Error', tone: 'ok' },
+      { label: 'Complex', value: 42, display: 'Rising Var', tone: 'accent' },
+      { label: 'Overfit', value: 78, display: 'High Var', tone: 'warn' },
+    ],
+    chartCaption: 'Sweet Spot minimizes Total Validation Error between High Bias (Underfit) and High Variance (Overfit).',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Diagnose whether 99% Train accuracy & 64% Test accuracy is High Bias or High Variance.',
+        hint: 'Large gap between train and test indicates overfitting (High Variance).',
+        starterCode: `train_acc, test_acc = 0.99, 0.64
+print("Gap:", round(train_acc - test_acc, 2), "-> Overfitting (High Variance)")`,
+        expectedOutput: 'Gap: 0.35 -> Overfitting (High Variance)',
+      },
+      {
+        level: 'Intermediate',
+        question: 'List 3 techniques to reduce High Variance (Overfitting).',
+        hint: 'Regularization (L1/L2), more training data, simpler model/pruning, Dropout.',
+        starterCode: `fixes = ["L1/L2 Regularization", "Cross-Validation + Pruning", "More Training Data"]
+print("Fixes:", fixes)`,
+        expectedOutput: "Fixes: ['L1/L2 Regularization', 'Cross-Validation + Pruning', 'More Training Data']",
+      },
+    ],
+  },
+  16: {
+    chartTitle: 'The Automation Testing Pyramid (Recommended Ratio)',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Unit Tests', value: 70, display: '70% (Fast)', tone: 'ok' },
+      { label: 'API / Integration', value: 20, display: '20% (Medium)', tone: 'accent' },
+      { label: 'E2E / UI Tests', value: 10, display: '10% (Slow)', tone: 'warn' },
+    ],
+    chartCaption: 'Keep most tests at Unit/API layers so CI stays fast and non-flaky.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Write a unit test assertion for a discount calculator function.',
+        hint: 'Use Python assert or pytest style test_... functions.',
+        starterCode: `def apply_discount(price, pct):
+    return round(price * (1 - pct / 100), 2)
+
+assert apply_discount(100, 20) == 80.0
+print("All unit assertions passed!")`,
+        expectedOutput: 'All unit assertions passed!',
+      },
+      {
+        level: 'Intermediate',
+        question: 'Explain why explicit waits (waitFor) beat sleep(5) in Playwright/Selenium.',
+        hint: 'Explicit waits poll until the element/network state is ready without wasting CI time.',
+        starterCode: `print("Explicit wait: finishes in ~120ms as soon as selector is visible (zero flaky sleep).")`,
+        expectedOutput: 'Explicit wait: finishes in ~120ms as soon as selector is visible (zero flaky sleep).',
+      },
+    ],
+  },
+};
+
+export function getDataQaExtra(
+  id: number,
+  track: 'Data Analysis' | 'Data Science & ML' | 'Automation Testing',
+  title: string,
+  code: string
+): DataQaTopicExtra {
+  if (DATA_QA_EXTRAS[id]) return DATA_QA_EXTRAS[id];
+
+  if (track === 'Data Analysis') {
+    return {
+      chartTitle: `${title} · Visual Distribution`,
+      chartType: 'bar',
+      chartData: [
+        { label: 'Raw Input', value: 95, display: '100% rows', tone: 'warn' },
+        { label: 'Cleaned', value: 82, display: '86% valid', tone: 'accent' },
+        { label: 'Aggregated', value: 48, display: 'Insights', tone: 'ok' },
+      ],
+      chartCaption: 'Data Analysis reduces noisy raw records into clean, aggregated business metrics.',
+      questions: [
+        {
+          level: 'Basic',
+          question: `Run the core ${title} snippet and inspect the output shape/values.`,
+          hint: 'Use Try & Run on the right to execute or tweak inputs.',
+          starterCode: code,
+          expectedOutput: 'Executed cleanly — inspect printed DataFrame/stats.',
+        },
+        {
+          level: 'Intermediate',
+          question: 'Handle edge cases (empty groups, NaN values, or duplicate keys) in this workflow.',
+          hint: 'Chain .dropna() / .fillna(0) / how="left" depending on business requirements.',
+          starterCode: code,
+          expectedOutput: 'Verify zero NaN leakage after transformation.',
+        },
+      ],
+    };
+  }
+
+  if (track === 'Data Science & ML') {
+    return {
+      chartTitle: `${title} · Model Pipeline & Metric Impact`,
+      chartType: 'trend',
+      chartData: [
+        { label: 'Baseline', value: 58, display: '0.58 F1', tone: 'warn' },
+        { label: 'Scaled', value: 74, display: '0.74 F1', tone: 'accent' },
+        { label: 'Tuned', value: 89, display: '0.89 F1', tone: 'ok' },
+      ],
+      chartCaption: 'Proper preprocessing, split hygiene, and tuning lift validation performance steadily.',
+      questions: [
+        {
+          level: 'Basic',
+          question: `Explain when to apply ${title} in an ML pipeline.`,
+          hint: 'Always fit scalers/encoders on X_train ONLY, then transform X_test.',
+          starterCode: code,
+          expectedOutput: 'Leak-free fit_transform(train) -> transform(test).',
+        },
+        {
+          level: 'Advanced',
+          question: 'How would you validate this step under class imbalance or noisy features?',
+          hint: 'Use StratifiedKFold, PR-AUC / F1-score, and feature importance.',
+          starterCode: code,
+          expectedOutput: 'Stratified validation metrics logged.',
+        },
+      ],
+    };
+  }
+
+  return {
+    chartTitle: `${title} · QA Execution & Reliability`,
+    chartType: 'bar',
+    chartData: [
+      { label: 'Flaky (sleep)', value: 35, display: '35% pass', tone: 'warn' },
+      { label: 'Auto-Wait', value: 92, display: '92% pass', tone: 'accent' },
+      { label: 'POM + CI', value: 99, display: '99% pass', tone: 'ok' },
+    ],
+    chartCaption: 'Deterministic locators, auto-waiting assertions, and Page Object Model maximize suite stability.',
+    questions: [
+      {
+        level: 'Basic',
+        question: `Write a clean test assertion demonstrating ${title}.`,
+        hint: 'Prefer role/test-id locators and explicit assertions.',
+        starterCode: code,
+        expectedOutput: 'Test assertion passed with zero hard sleeps.',
+      },
+      {
+        level: 'Advanced',
+        question: 'Design a CI-ready retry/reporting strategy for flaky network calls.',
+        hint: 'Intercept API routes cleanly, attach trace/screenshots on retry #1.',
+        starterCode: code,
+        expectedOutput: 'Deterministic mocked/intercepted E2E check.',
+      },
+    ],
+  };
+}
