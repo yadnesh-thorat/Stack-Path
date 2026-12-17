@@ -941,8 +941,8 @@ export default function App() {
           <div className="brand-name">LayerUp</div>
         </div>
 
-        {/* Center Mode Switcher (Desktop & Mobile Row 2) */}
-        {isLanguageTrack && (
+        {/* Center Mode Switcher (for Python / Java / SQL) or Center Search Bar */}
+        {isLanguageTrack ? (
           <nav className="mode-tabs" aria-label="Workspace modes">
             <button
               className={`mode-tab ${mode === 'python' ? 'active' : ''}`}
@@ -972,11 +972,24 @@ export default function App() {
               <span>Theory</span>
             </button>
           </nav>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setGlobalSearchOpen(true)}
+            title="Search across all tracks (Ctrl+K)"
+            className="hidden lg:flex items-center justify-between gap-3 w-72 xl:w-88 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--muted)] text-xs cursor-pointer transition-colors"
+          >
+            <span className="inline-flex items-center gap-2 truncate">
+              <Search size={14} className="text-[var(--accent)] flex-none" />
+              <span className="truncate">Search DSA, SQL, DBMS, Aptitude, Git...</span>
+            </span>
+            <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--muted)]">⌘K</kbd>
+          </button>
         )}
 
         <div className="top-nav flex items-center gap-1.5 sm:gap-2">
           <button
-            className="top-pill search-pill"
+            className={`top-pill search-pill ${!isLanguageTrack ? 'lg:hidden' : ''}`}
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
             style={{ cursor: 'pointer', gap: 6, color: 'var(--muted)', whiteSpace: 'nowrap' }}
