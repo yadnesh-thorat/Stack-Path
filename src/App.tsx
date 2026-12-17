@@ -977,7 +977,7 @@ export default function App() {
             type="button"
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
-            className="hidden lg:flex items-center justify-between gap-3 w-72 xl:w-88 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--muted)] text-xs cursor-pointer transition-colors"
+            className="hidden lg:flex flex-1 max-w-sm xl:max-w-md mx-2 items-center justify-between gap-3 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--muted)] text-xs cursor-pointer transition-colors"
           >
             <span className="inline-flex items-center gap-2 truncate">
               <Search size={14} className="text-[var(--accent)] flex-none" />
