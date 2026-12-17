@@ -13,12 +13,18 @@ export interface DataQaPracticeQuestion {
   expectedOutput: string;
 }
 
+export interface DataQaOneLiner {
+  q: string;
+  a: string;
+}
+
 export interface DataQaTopicExtra {
   chartTitle: string;
   chartType: 'bar' | 'trend';
   chartData: DataQaChartBar[];
   chartCaption: string;
   questions: DataQaPracticeQuestion[];
+  oneLiners?: DataQaOneLiner[];
 }
 
 export const DATA_QA_EXTRAS: Record<number, DataQaTopicExtra> = {
@@ -31,6 +37,12 @@ export const DATA_QA_EXTRAS: Record<number, DataQaTopicExtra> = {
       { label: 'Missing Sal', value: 33, display: '33% null', tone: 'warn' },
     ],
     chartCaption: 'EDA immediately surfaces missing values (33% null in sal) and group differences before modeling.',
+    oneLiners: [
+      { q: 'MCAR vs MAR vs MNAR?', a: 'Missing Completely At Random, Missing At Random (depends on other cols), Missing Not At Random (depends on itself).' },
+      { q: 'Mean vs Median imputation?', a: 'Use Median when data has outliers or is skewed; Mean only for symmetric distributions.' },
+      { q: 'Why check df.info() before df.describe()?', a: 'df.info() catches wrong dtypes (e.g., numbers stored as strings) and null counts immediately.' },
+      { q: '1.5 × IQR rule?', a: 'Values < Q1 - 1.5·IQR or > Q3 + 1.5·IQR are flagged as statistical outliers.' },
+    ],
     questions: [
       {
         level: 'Basic',
@@ -74,6 +86,12 @@ print("Outliers:", s[s > q3 + 1.5 * iqr].tolist())`,
       { label: 'NumPy Vector', value: 4, display: '~3 ms', tone: 'ok' },
     ],
     chartCaption: 'NumPy C-contiguous SIMD vectorization runs ~40x faster than Python loops.',
+    oneLiners: [
+      { q: 'Why is NumPy faster than Python lists?', a: 'Contiguous homogeneous C memory + SIMD vectorized operations (no per-element type-check overhead).' },
+      { q: 'What is Broadcasting?', a: 'NumPy automatically expands smaller array shapes (e.g., scalar or 1D) to match larger arrays without copying.' },
+      { q: 'View vs Copy in NumPy?', a: 'Slicing returns a memory View (mutating it mutates original); .copy() or fancy indexing creates a new array.' },
+      { q: 'np.where() vs Python if/else?', a: 'np.where(cond, a, b) applies element-wise conditions across millions of values in C speed.' },
+    ],
     questions: [
       {
         level: 'Basic',
@@ -114,6 +132,11 @@ print(np.where(x >= 30, "High", "Low"))`,
       { label: 'Boolean Mask', value: 60, display: 'Fast Filter', tone: 'accent' },
     ],
     chartCaption: 'Key difference: .loc includes the stop label, while .iloc excludes the stop index.',
+    oneLiners: [
+      { q: '.loc vs .iloc?', a: '.loc is label-based (stop inclusive); .iloc is 0-based integer position (stop exclusive).' },
+      { q: 'What causes SettingWithCopyWarning?', a: 'Chained indexing like df[cond]["col"] = val; fix it with df.loc[cond, "col"] = val.' },
+      { q: 'Series vs DataFrame?', a: 'Series is a 1D labeled array; DataFrame is a 2D table of aligned Series columns.' },
+    ],
     questions: [
       {
         level: 'Basic',
@@ -147,6 +170,11 @@ print(df.fillna("B"))`,
       { label: 'Overfit', value: 78, display: 'High Var', tone: 'warn' },
     ],
     chartCaption: 'Sweet Spot minimizes Total Validation Error between High Bias (Underfit) and High Variance (Overfit).',
+    oneLiners: [
+      { q: 'High Bias vs High Variance?', a: 'High Bias = underfitting (bad on both train & test); High Variance = overfitting (great train, poor test).' },
+      { q: 'L1 (Lasso) vs L2 (Ridge)?', a: 'L1 adds |w| and zeroes out weak features (feature selection); L2 adds w² and shrinks weights smoothly.' },
+      { q: 'What is Data Leakage?', a: 'Using test-set statistics (e.g., fitting StandardScaler on full dataset) during training.' },
+    ],
     questions: [
       {
         level: 'Basic',
@@ -175,6 +203,11 @@ print("Fixes:", fixes)`,
       { label: 'E2E / UI Tests', value: 10, display: '10% (Slow)', tone: 'warn' },
     ],
     chartCaption: 'Keep most tests at Unit/API layers so CI stays fast and non-flaky.',
+    oneLiners: [
+      { q: 'Smoke vs Sanity vs Regression Testing?', a: 'Smoke checks critical build health; Sanity checks a specific fix; Regression verifies nothing else broke.' },
+      { q: 'Implicit vs Explicit Wait?', a: 'Implicit waits set a global timeout; Explicit waits (waitFor) poll a specific condition cleanly.' },
+      { q: 'Why Page Object Model (POM)?', a: 'Separates UI selectors from test logic so a UI change updates one page class, not 50 tests.' },
+    ],
     questions: [
       {
         level: 'Basic',
@@ -216,6 +249,11 @@ export function getDataQaExtra(
         { label: 'Aggregated', value: 48, display: 'Insights', tone: 'ok' },
       ],
       chartCaption: 'Data Analysis reduces noisy raw records into clean, aggregated business metrics.',
+      oneLiners: [
+        { q: 'groupby().agg() vs transform()?', a: 'agg() collapses each group to 1 row; transform() broadcasts the group stat back to every original row.' },
+        { q: 'pd.merge() vs pd.concat()?', a: 'merge() joins on key columns (SQL-style); concat() stacks DataFrames vertically or horizontally.' },
+        { q: 'p-value < 0.05 in A/B testing?', a: 'Reject the null hypothesis — the observed difference is unlikely due to random chance (<5%).' },
+      ],
       questions: [
         {
           level: 'Basic',
@@ -245,6 +283,11 @@ export function getDataQaExtra(
         { label: 'Tuned', value: 89, display: '0.89 F1', tone: 'ok' },
       ],
       chartCaption: 'Proper preprocessing, split hygiene, and tuning lift validation performance steadily.',
+      oneLiners: [
+        { q: 'Precision vs Recall?', a: 'Precision = TP/(TP+FP) (avoid false alarms); Recall = TP/(TP+FN) (catch all positives, e.g., fraud/disease).' },
+        { q: 'One-Hot vs Label Encoding?', a: 'One-Hot for unordered categories (prevents fake ordering); Ordinal/Label for ranked categories or trees.' },
+        { q: 'Bagging vs Boosting?', a: 'Bagging (Random Forest) trains parallel trees to cut variance; Boosting (XGBoost) trains sequential trees to cut bias.' },
+      ],
       questions: [
         {
           level: 'Basic',
@@ -273,6 +316,11 @@ export function getDataQaExtra(
       { label: 'POM + CI', value: 99, display: '99% pass', tone: 'ok' },
     ],
     chartCaption: 'Deterministic locators, auto-waiting assertions, and Page Object Model maximize suite stability.',
+    oneLiners: [
+      { q: '401 Unauthorized vs 403 Forbidden?', a: '401 = missing/invalid authentication; 403 = authenticated user lacks permission.' },
+      { q: 'Flaky test root causes?', a: 'Hard-coded sleep(), unstable CSS selectors, shared mutable test data, or unmocked async races.' },
+      { q: 'PUT vs PATCH in API testing?', a: 'PUT replaces the entire resource; PATCH applies partial updates.' },
+    ],
     questions: [
       {
         level: 'Basic',

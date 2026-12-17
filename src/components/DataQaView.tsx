@@ -209,10 +209,67 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                 <div style={{ fontSize: 12, color: 'var(--muted)' }}>
                   <strong>Hint:</strong> {q.hint}
                 </div>
+                <div
+                  style={{
+                    fontFamily: 'var(--mono)',
+                    fontSize: 11.5,
+                    color: 'var(--b-ink)',
+                    background: 'var(--surface-2)',
+                    border: '1px solid var(--line)',
+                    borderRadius: 6,
+                    padding: '6px 8px',
+                    whiteSpace: 'pre-wrap',
+                  }}
+                >
+                  <strong>Result:</strong>{'\n'}{q.expectedOutput}
+                </div>
               </div>
             ))}
           </div>
         </div>
+
+        {/* Top Interview One-Liners */}
+        {extra.oneLiners && extra.oneLiners.length > 0 && (
+          <div
+            style={{
+              border: '1px solid var(--line)',
+              borderRadius: 10,
+              background: 'var(--surface)',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                padding: '9px 12px',
+                background: 'var(--surface-2)',
+                borderBottom: '1px solid var(--line)',
+                fontSize: 11.5,
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                color: 'var(--accent)',
+              }}
+            >
+              Interview One-Liners · Frequently Asked ({extra.oneLiners.length})
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {extra.oneLiners.map((item, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: '9px 12px',
+                    borderTop: idx === 0 ? 'none' : '1px solid var(--line)',
+                    fontSize: 12.5,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <div style={{ fontWeight: 700, color: 'var(--ink)' }}>• {item.q}</div>
+                  <div style={{ color: 'var(--ink-2)', marginTop: 2 }}>{item.a}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div
           style={{
