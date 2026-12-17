@@ -10,6 +10,11 @@ interface TestCasesPanelProps {
   javaCode: string;
 }
 
+const toCamelCall = (s: string) =>
+  s.replace(/\b([a-z]+(?:_[a-z0-9]+)+)\s*\(/g, (_, fn: string) =>
+    fn.replace(/_([a-z0-9])/g, (__, ch: string) => ch.toUpperCase()) + '('
+  );
+
 export const TestCasesPanel: React.FC<TestCasesPanelProps> = ({
   lesson,
   language,
@@ -136,7 +141,7 @@ export const TestCasesPanel: React.FC<TestCasesPanelProps> = ({
               INPUT / CALL
             </div>
             <code style={{ fontFamily: 'var(--mono)', fontSize: 12.5, color: 'var(--ink)' }}>
-              {activeCase.input}
+              {language === 'java' ? toCamelCall(activeCase.input) : activeCase.input}
             </code>
           </div>
 

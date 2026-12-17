@@ -15,6 +15,11 @@ interface JsCodingPracticeViewProps {
   onChangeNote?: (val: string) => void;
 }
 
+const toCamelCall = (s: string) =>
+  s.replace(/\b([a-z]+(?:_[a-z0-9]+)+)\s*\(/g, (_, fn: string) =>
+    fn.replace(/_([a-z0-9])/g, (__, ch: string) => ch.toUpperCase()) + '('
+  );
+
 export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
   lesson,
   renderInline,
@@ -136,7 +141,7 @@ export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
                 }}
               >
                 <div style={{ fontWeight: 700, color: 'var(--ink)', marginBottom: 2 }}>{tc.label}</div>
-                <div style={{ color: 'var(--ink-2)' }}>In: {tc.input}</div>
+                <div style={{ color: 'var(--ink-2)' }}>In: {toCamelCall(tc.input)}</div>
                 <div style={{ color: 'var(--b-ink)' }}>Expected: {tc.expected}</div>
               </div>
             ))}

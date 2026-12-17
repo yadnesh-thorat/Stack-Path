@@ -269,7 +269,15 @@ export const TheoryView: React.FC<TheoryViewProps> = ({
           <AlertTriangle size={16} style={{ color: 'var(--c-ink)', flex: 'none', marginTop: 2 }} />
           <div className="py-prose" style={{ fontSize: 13, color: 'var(--c-ink)', lineHeight: 1.5 }}>
             <strong>Watch Out (Common Mistake): </strong>
-            {renderInline(deep.commonMistake)}
+            {renderInline(
+              language === 'java'
+                ? deep.commonMistake
+                    .replace(/`x in my_list`/g, '`list.contains(x)`')
+                    .replace(/my_list/g, 'ArrayList')
+                    .replace(/\bset or dict\b/g, '`HashSet` or `HashMap`')
+                    .replace(/\bdict\b/g, 'HashMap')
+                : deep.commonMistake
+            )}
           </div>
         </div>
 

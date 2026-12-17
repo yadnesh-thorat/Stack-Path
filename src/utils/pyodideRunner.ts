@@ -32,23 +32,25 @@ async function getPyodide() {
 }
 
 export async function runPythonCode(code: string): Promise<{ text: string; isErr: boolean }> {
-  // 1. Try local dev runner first (/api/run-python)
-  try {
-    const res = await fetch('/api/run-python', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code }),
-    });
-    const ct = res.headers.get('content-type') || '';
-    if (res.ok && ct.includes('application/json')) {
-      const data = await res.json();
-      if (data.ok) {
-        return { text: data.stdout || '(No stdout — add print() to inspect)', isErr: false };
+  // 1. Try local dev runner only in Vite dev mode (avoids 405 on static Vercel hosting)
+  if ((import.meta as any).env?.DEV) {
+    try {
+      const res = await fetch('/api/run-python', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        const data = await res.json();
+        if (data.ok) {
+          return { text: data.stdout || '(No stdout — add print() to inspect)', isErr: false };
+        }
+        return { text: data.stderr || 'Execution error', isErr: true };
       }
-      return { text: data.stderr || 'Execution error', isErr: true };
+    } catch {
+      // Fall through to client-side Pyodide
     }
-  } catch {
-    // Fall through to client-side Pyodide
   }
 
   // 2. Client-side Pyodide fallback (works on Vercel & static hosting)

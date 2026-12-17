@@ -123,7 +123,7 @@ export const INTERVIEW_TOPICS: InterviewTopic[] = [
     "id": 10
   },
   {
-    "category": "Operating Systems & Concurrency",
+    "category": "Operating Systems (OS) for Developers",
     "title": "Deadlock, Race Conditions, Mutex & Semaphore",
     "summary": "A **Race Condition** happens when two threads read/write shared state concurrently and the result depends on timing. A **Mutex** (lock) allows only 1 thread into a critical section at a time. A **Semaphore** allows up to `N` threads (like a connection pool of 10). **Deadlock** occurs when Thread A holds Lock 1 waiting for Lock 2, and Thread B holds Lock 2 waiting for Lock 1.",
     "bullets": [
@@ -621,7 +621,7 @@ export const INTERVIEW_TOPICS: InterviewTopic[] = [
   },
   {
     "category": "Behavioral & STAR Method",
-    "title": "\"Do you have any questions for us?\" *(Always ask 2\u20133!)*",
+    "title": "\"Do you have any questions for us?\" (Always ask 2\u20133!)",
     "summary": "Great questions to ask interviewers: ## Bonus: Junior Developer Question Bank \u2014 Computer Networks & Web (21 Q&A)",
     "bullets": [
       "*\"What does a typical first 90 days look like for a junior developer here?\"*",

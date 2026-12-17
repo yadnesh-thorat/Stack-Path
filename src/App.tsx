@@ -1884,7 +1884,7 @@ export default function App() {
                                             >
                                               <Code2 size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
                                               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {p.id}. {p.title}
+                                                {p.id}. {cleanTitle(p.title)}
                                               </span>
                                             </button>
                                           </li>
@@ -2326,7 +2326,15 @@ export default function App() {
                   >
                     Step {stepIdx + 1} · Line {currentStep.line}
                   </div>
-                  {renderInlineCode(currentStep.narrative)}
+                  {renderInlineCode(
+                    language === 'java'
+                      ? currentStep.narrative
+                          .replace(/\bmax_val\b/g, 'maxVal')
+                          .replace(/\bmin_val\b/g, 'minVal')
+                          .replace(/for i, x in enumerate\(nums\):/g, 'for (int x : nums)')
+                          .replace(/len\(nums\)/g, 'nums.length')
+                      : currentStep.narrative
+                  )}
                 </div>
 
                 {lesson.hint && (

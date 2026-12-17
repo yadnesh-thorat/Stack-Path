@@ -58,7 +58,7 @@ export const InterviewPrepView: React.FC<InterviewPrepViewProps> = ({
         </div>
 
         <h1 style={{ margin: 0, fontSize: 23, letterSpacing: '-0.025em', lineHeight: 1.25 }}>
-          {topic.title.replace(/`/g, '')}
+          {renderInline(topic.title)}
         </h1>
 
         <div className="narrative-box" style={{ marginTop: 4, fontSize: 14, lineHeight: 1.6 }}>
