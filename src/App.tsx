@@ -2795,7 +2795,19 @@ export default function App() {
         }}
       />
 
-      <WelcomeGuideModal open={guideOpen} onClose={closeGuide} />
+      <WelcomeGuideModal
+        open={guideOpen}
+        onClose={closeGuide}
+        onSelectTrack={(v) => {
+          setSearchQuery('');
+          if (v === 'python' || v === 'java' || v === 'sql') {
+            setLanguage(v);
+            setMode('python');
+          } else {
+            setMode(v as AppMode);
+          }
+        }}
+      />
       <ProgressDashboardModal
         open={dashboardOpen}
         onClose={() => setDashboardOpen(false)}

@@ -12,32 +12,45 @@ import {
 interface WelcomeGuideModalProps {
   open: boolean;
   onClose: () => void;
+  onSelectTrack?: (track: string) => void;
 }
+
+const TRACK_STARTERS = [
+  { id: 'python', label: 'Python DSA' },
+  { id: 'java', label: 'Java' },
+  { id: 'sql', label: 'SQL' },
+  { id: 'dbms', label: 'DBMS' },
+  { id: 'aptitude', label: 'Aptitude' },
+  { id: 'jsreact', label: 'JS / React' },
+  { id: 'git', label: 'Git & GitHub' },
+  { id: 'dataqa', label: 'DS & QA' },
+  { id: 'interview', label: 'Interview Prep' },
+];
 
 const GUIDE_STEPS = [
   {
     icon: <Compass size={18} />,
-    title: '1. Choose Your Track',
-    desc: 'Switch between Python, Java, SQL, JS/React, Git, OS, DS & QA, or Interview Prep from the top dropdown.',
+    title: '1. Start From Zero in Any Field',
+    desc: 'Pick Python, Java, SQL, DBMS, Aptitude, JS/React, Git, OS, DS & QA, or Interview Prep — each starts with plain-English fundamentals and goes up to interview mastery.',
   },
   {
     icon: <Play size={18} />,
-    title: '2. Visual Demo & Test Cases',
-    desc: 'Step through live variable & data-structure animations, or switch to Test Cases Practice to run your own code.',
+    title: '2. Visual Demos & Try Editors',
+    desc: 'Watch step-by-step animations, graphs, and diagrams, then edit and run SQL, Python, JS, or Test Cases directly.',
   },
   {
     icon: <BookOpen size={18} />,
-    title: '3. Prerequisites & Theory',
-    desc: 'Every problem lists "How to Think" intuition and clickable Prerequisite pills for quick cheat sheets.',
+    title: '3. One-Liners, Formulas & Cheat Sheets',
+    desc: 'Every section includes Beginner Analogies, Cheat Sheets, Concept Q&As, and Interview One-Liners frequently asked in placements.',
   },
   {
     icon: <Timer size={18} />,
-    title: '4. Mock Timer & Global Search',
-    desc: 'Use the 25:00 Mock Timer, Random Picker, or press Ctrl+K / Search to jump to any topic instantly.',
+    title: '4. Mock Timer, Bookmarks & Progress',
+    desc: 'Save tricky questions, take personal notes, time yourself with the 25:00 Mock Timer, and track readiness from the top bar.',
   },
 ];
 
-export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({ open, onClose }) => {
+export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({ open, onClose, onSelectTrack }) => {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -112,6 +125,27 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({ open, onCl
               </div>
             </div>
           ))}
+
+          <div className="flex flex-col gap-2 pt-1">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+              Jump Straight Into Any Field
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {TRACK_STARTERS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectTrack?.(t.id);
+                    onClose();
+                  }}
+                  className="px-2.5 py-1 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-xs font-semibold text-[var(--ink)] cursor-pointer transition-colors"
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--b-soft)] text-[var(--b-ink)] text-xs font-medium">
             <Search size={14} className="flex-none" />
