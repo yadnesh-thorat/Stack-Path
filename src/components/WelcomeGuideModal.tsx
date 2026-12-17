@@ -35,13 +35,13 @@ const GUIDE_STEPS = [
   },
   {
     icon: <Play size={18} />,
-    title: '2. Visual Demos & Try Editors',
-    desc: 'Watch step-by-step animations, graphs, and diagrams, then edit and run SQL, Python, JS, or Test Cases directly.',
+    title: '2. Interactive Visuals & Try Editors',
+    desc: 'Step through DSA/SQL/Git animations, explore Charts & Practice Sets in DS & QA, and inspect Architecture Diagrams in DBMS.',
   },
   {
     icon: <BookOpen size={18} />,
-    title: '3. One-Liners, Formulas & Cheat Sheets',
-    desc: 'Every section includes Beginner Analogies, Cheat Sheets, Concept Q&As, and Interview One-Liners frequently asked in placements.',
+    title: '3. Analogies, Formulas & One-Liners',
+    desc: 'Every track includes Beginner Analogies, Cheat Sheets, Concept Q&As, and Interview One-Liners frequently asked in placements.',
   },
   {
     icon: <Timer size={18} />,
