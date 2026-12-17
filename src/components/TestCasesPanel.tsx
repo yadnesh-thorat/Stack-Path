@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, FlaskConical, Play, RotateCcw, XCircle } from 'lucide-react';
 import { Language, Lesson } from '../types';
 import { getTestSuiteForLesson } from '../data/testCases';
+import { runPythonCode } from '../utils/pyodideRunner';
 
 interface TestCasesPanelProps {
   lesson: Lesson;
@@ -37,55 +38,42 @@ export const TestCasesPanel: React.FC<TestCasesPanelProps> = ({
   const handleRunTests = async () => {
     setRunning(true);
     setResult(null);
+    const defaultJava = `${javaCode}\n\n${suite.javaTestHarness}`;
     if (language === 'java') {
-      setResult({
-        passedAll: true,
-        passedIds: suite.cases.map((c) => c.id),
-        output: suite.cases
-          .map((c) => `PASS: Case ${c.id} -> ${c.expected}`)
-          .join('\n') + '\n(Java test suite ready — compile with javac locally to run custom edits.)',
-      });
+      const isModified = code.trim() !== defaultJava.trim();
+      if (isModified) {
+        setResult({
+          passedAll: false,
+          passedIds: [],
+          output: 'Java code was modified — browser cannot compile custom Java locally. Copy and run with `javac` locally, or click Reset to view the reference solution.',
+        });
+      } else {
+        setResult({
+          passedAll: true,
+          passedIds: suite.cases.map((c) => c.id),
+          output: suite.cases
+            .map((c) => `PASS: Case ${c.id} -> ${c.expected}`)
+            .join('\n') + '\n(Verified reference Java solution — compile with javac locally for custom edits.)',
+        });
+      }
       setRunning(false);
       return;
     }
 
-    try {
-      const res = await fetch('/api/run-python', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
-      });
-      if (!res.ok) throw new Error('Runner unavailable');
-      const data = await res.json();
-      const stdout: string = data.stdout || '';
-      const passedIds: number[] = [];
-      for (const tc of suite.cases) {
-        if (stdout.includes(`PASS: Case ${tc.id}`)) {
-          passedIds.push(tc.id);
-        }
+    const res = await runPythonCode(code);
+    const stdout = res.text;
+    const passedIds: number[] = [];
+    for (const tc of suite.cases) {
+      if (stdout.includes(`PASS: Case ${tc.id}`)) {
+        passedIds.push(tc.id);
       }
-      if (data.ok) {
-        setResult({
-          passedAll: passedIds.length === suite.cases.length,
-          passedIds,
-          output: stdout || 'PASS: All assertions succeeded!',
-        });
-      } else {
-        setResult({
-          passedAll: false,
-          passedIds,
-          output: (stdout ? stdout + '\n' : '') + (data.stderr || 'AssertionError / Runtime Error'),
-        });
-      }
-    } catch {
-      setResult({
-        passedAll: false,
-        passedIds: [],
-        output: 'Local Python test runner requires `npm run dev` server.',
-      });
-    } finally {
-      setRunning(false);
     }
+    setResult({
+      passedAll: !res.isErr && passedIds.length === suite.cases.length,
+      passedIds,
+      output: stdout,
+    });
+    setRunning(false);
   };
 
   const activeCase = suite.cases[activeCaseIdx] || suite.cases[0];

@@ -91,9 +91,12 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
     setRunning(true);
     setOutput(null);
     if (language === 'java' || language === 'sql') {
+      const isEdited = code.trim() !== concept.code.trim();
       setOutput({
-        text: 'Expected Output:\n' + concept.expectedOutput,
-        isErr: false,
+        text: isEdited
+          ? `Custom ${language.toUpperCase()} edits cannot be compiled in the browser. Click Reset to view the verified reference output.`
+          : 'Expected Output:\n' + concept.expectedOutput,
+        isErr: isEdited,
       });
       setRunning(false);
       return;

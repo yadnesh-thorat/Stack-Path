@@ -4,15 +4,24 @@ import { Lesson } from '../types';
 import { getJsCodeForLesson } from '../data/jsSolutions';
 import { getTestSuiteForLesson } from '../data/testCases';
 import { AskChatGptButton } from './AskChatGptButton';
+import { BookmarkNotesBar } from './BookmarkNotesBar';
 
 interface JsCodingPracticeViewProps {
   lesson: Lesson;
   renderInline: (text: string) => React.ReactNode;
+  bookmarked?: boolean;
+  onToggleBookmark?: () => void;
+  note?: string;
+  onChangeNote?: (val: string) => void;
 }
 
 export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
   lesson,
   renderInline,
+  bookmarked = false,
+  onToggleBookmark,
+  note = '',
+  onChangeNote,
 }) => {
   const initialJs = useMemo(() => getJsCodeForLesson(lesson), [lesson]);
   const suite = useMemo(() => getTestSuiteForLesson(lesson), [lesson]);
@@ -83,6 +92,16 @@ export const JsCodingPracticeView: React.FC<JsCodingPracticeViewProps> = ({
           <div className="concept-box" style={{ margin: 0 }}>
             {renderInline(lesson.concept)}
           </div>
+        )}
+
+        {onToggleBookmark && onChangeNote && (
+          <BookmarkNotesBar
+            itemKey={`jscoding:${lesson.id}`}
+            bookmarked={bookmarked}
+            onToggleBookmark={onToggleBookmark}
+            note={note}
+            onChangeNote={onChangeNote}
+          />
         )}
 
         <div className="narrative-box" style={{ marginTop: 2 }}>

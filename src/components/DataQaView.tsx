@@ -116,6 +116,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
 
         {onToggleBookmark && onChangeNote && (
           <BookmarkNotesBar
+            itemKey={`${topic.track}:${topic.id}`}
             bookmarked={bookmarked}
             onToggleBookmark={onToggleBookmark}
             note={note}
@@ -451,9 +452,8 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                 type="button"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-2)] text-[var(--ink-2)] text-xs font-semibold cursor-pointer"
                 onClick={() => {
-                  setDraft(topic.code);
+                  setDraft(activeQIdx !== null ? extra.questions[activeQIdx].starterCode : topic.code);
                   setOutput(null);
-                  setActiveQIdx(null);
                 }}
               >
                 <RotateCcw size={12} /> Reset

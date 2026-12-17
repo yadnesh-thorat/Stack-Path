@@ -323,10 +323,44 @@ print("All unit assertions passed!")`,
 
 export function getDataQaExtra(
   id: number,
-  track: 'Data Analysis' | 'Data Science & ML' | 'Automation Testing',
+  track: 'Data Analysis' | 'Data Science & ML' | 'Automation Testing' | 'Operating Systems & Coding',
   title: string,
   code: string
 ): DataQaTopicExtra {
+  if (track === 'Operating Systems & Coding') {
+    return {
+      chartTitle: `${title} · OS Architecture & Latency`,
+      chartType: 'bar',
+      chartData: [
+        { label: 'L1 / Register', value: 5, display: '~1 ns', tone: 'ok' },
+        { label: 'Context Switch', value: 45, display: '~1–10 µs', tone: 'accent' },
+        { label: 'Page Fault / Disk', value: 98, display: '~1–10 ms', tone: 'warn' },
+      ],
+      chartCaption: 'Understanding OS scheduling, memory hierarchy, and locking prevents latency bottlenecks.',
+      questions: [
+        {
+          level: 'Basic',
+          question: `Explain the core mechanism of ${title} and when it occurs in an OS.`,
+          hint: 'Trace user space vs kernel space, PCB/TCB state, or synchronization primitives.',
+          starterCode: code,
+          expectedOutput: 'Walk through the runnable Python simulation in Try & Run.',
+        },
+        {
+          level: 'Intermediate',
+          question: `Analyze edge cases (starvation, deadlock, or thrashing) related to ${title}.`,
+          hint: 'Explain how modern OS kernels (Linux CFS, mutexes, page tables) mitigate it.',
+          starterCode: code,
+          expectedOutput: 'Verify edge-case behavior in the simulation.',
+        },
+      ],
+      oneLiners: [
+        { q: 'Process vs Thread?', a: 'Process has isolated virtual memory; Threads share heap/code inside a process with separate stacks & registers.' },
+        { q: '4 Coffman Deadlock Conditions?', a: 'Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait — break any one to prevent deadlock.' },
+        { q: 'Paging vs Segmentation?', a: 'Paging splits memory into fixed-size frames (no external fragmentation); Segmentation uses variable logical units.' },
+      ],
+    };
+  }
+
   if (DATA_QA_EXTRAS[id]) return DATA_QA_EXTRAS[id];
 
   if (track === 'Data Analysis') {

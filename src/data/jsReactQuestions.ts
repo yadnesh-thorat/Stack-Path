@@ -30,48 +30,45 @@ export const JS_REACT_QUESTIONS: JsReactQuestion[] = [
     "part": "JS / TS \u00b7 Part 1: JavaScript Core & Scoping (Q1\u2013Q14)",
     "title": "What is the difference between `var`, `let`, and `const`?",
     "answer": "- `var`: Function-scoped, hoisted and initialized as `undefined`, can be redeclared.\n- `let`: Block-scoped (`{}`), hoisted in Temporal Dead Zone (TDZ), can be reassigned.\n- `const`: Block-scoped, TDZ, cannot be reassigned (though object/array properties *can* still be mutated).",
-    "code": "// What is the difference between `var`, `let`, and `const`?\n// - `var`: Function-scoped, hoisted and initialized as `undefined`, can be redeclared.",
+    "code": "console.log(a); // undefined (var hoisted)\nvar a = 10;\n// console.log(b); // ReferenceError (TDZ)\nlet b = 20;\nconst c = { x: 1 };\nc.x = 2; // allowed: property mutated",
     "steps": [
       {
-        "label": "1. Outer Function Executes",
-        "narrative": "`outer()` creates `count = 0` in its lexical scope and returns `inner`.",
+        "label": "1. Creation Phase (Hoisting & TDZ)",
+        "narrative": "`var a` is hoisted and initialized to `undefined`. `let b` and `const c` are hoisted into the Temporal Dead Zone (TDZ) — uninitialized until their line runs.",
         "boxes": [
           {
-            "title": "Global Scope",
+            "title": "Function / Global Scope",
             "items": [
-              "fn = outer()"
+              "var a = undefined (hoisted)"
             ]
           },
           {
-            "title": "Closure Scope (retained!)",
+            "title": "Block Scope (TDZ)",
             "items": [
-              "count = 0"
+              "let b -> <uninitialized (TDZ)>",
+              "const c -> <uninitialized (TDZ)>"
             ]
           }
         ],
         "output": [
-          "fn created"
+          "console.log(a) -> undefined"
         ]
       },
       {
-        "label": "2. Call fn() Later",
-        "narrative": "Even after `outer()` popped off the Call Stack, `inner()` still remembers & updates `count`!",
+        "label": "2. Execution Phase (Binding & Mutation)",
+        "narrative": "`a = 10`, `b = 20`, and `c` binds to `{ x: 1 }`. `const` prevents rebinding `c = {}`, while object properties (`c.x = 2`) can still be mutated.",
         "boxes": [
           {
-            "title": "Call Stack",
+            "title": "Assigned Values",
             "items": [
-              "fn() -> count++"
-            ]
-          },
-          {
-            "title": "Closure Scope (retained!)",
-            "items": [
-              "count = 1"
+              "a = 10 (var)",
+              "b = 20 (let, block-scoped)",
+              "c = { x: 2 } (const ref, mutated prop)"
             ]
           }
         ],
         "output": [
-          "1"
+          "a=10, b=20, c.x=2"
         ]
       }
     ]

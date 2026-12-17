@@ -76,13 +76,16 @@ import { applyPageSeo } from './utils/seo';
 type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude';
 
 function renderInlineCode(text: string) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith('`') && part.endsWith('`')) {
       return <code key={i}>{part.slice(1, -1)}</code>;
     }
     if (part.startsWith('**') && part.endsWith('**')) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
     }
     return <React.Fragment key={i}>{part}</React.Fragment>;
   });
@@ -213,7 +216,7 @@ function buildUrl(
   const base = language === 'java' ? '/java' : language === 'sql' ? '/sql' : '/python';
   if (mode === 'python') return `${base}/concepts/${conceptId}`;
   if (mode === 'theory') return `${base}/theory`;
-  if (mode === 'git') return `${base}/git/${gitId || 1}`;
+  if (mode === 'git') return `/git/${gitId || 1}`;
   if (mode === 'jsreact') return `/js-react/${jsReactId || 1}`;
   if (mode === 'interview') return `/interview-prep/${interviewId || 1}`;
   if (mode === 'dataqa') return `/ds-qa/${dataQaId || 1}`;
@@ -843,6 +846,14 @@ export default function App() {
   const isLanguageTrack = mode === 'dsa' || mode === 'python' || mode === 'theory';
 
   const trackProgress = useMemo(() => {
+    if (mode === 'os') {
+      const idx = Math.max(1, OS_TOPICS.findIndex((o) => o.id === osId) + 1);
+      return { name: 'OS & Coding', done: idx, total: OS_TOPICS.length, label: `${idx}/${OS_TOPICS.length}`, pct: Math.round((idx / OS_TOPICS.length) * 100) };
+    }
+    if (mode === 'interview') {
+      const idx = Math.max(1, INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId) + 1);
+      return { name: 'Interview Prep', done: idx, total: INTERVIEW_TOPICS.length, label: `${idx}/${INTERVIEW_TOPICS.length}`, pct: Math.round((idx / INTERVIEW_TOPICS.length) * 100) };
+    }
     if (mode === 'dataqa') {
       const idx = Math.max(1, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId) + 1);
       return { name: 'DS & QA', done: idx, total: DATA_QA_TOPICS.length, label: `${idx}/${DATA_QA_TOPICS.length}`, pct: Math.round((idx / DATA_QA_TOPICS.length) * 100) };
@@ -868,7 +879,7 @@ export default function App() {
       return { name: 'SQL Lab', done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
     }
     return { name: language === 'java' ? 'Java DSA' : 'Python DSA', done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
-  }, [mode, language, jsReactSubMode, dataQaId, dbmsId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
+  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
 
   const navArrows = useMemo(() => {
     let canPrev = false;
@@ -1217,15 +1228,15 @@ export default function App() {
                 : mode === 'theory'
                   ? 'Search theory & patterns...'
                   : mode === 'jsreact'
-                    ? 'Search 100 JS/TS & React questions...'
+                    ? 'Search JS/TS & React topics...'
                     : mode === 'interview'
                       ? 'Search System Design, CN, OS, Behavioral...'
                       : mode === 'dataqa'
                         ? 'Search DS, ML & QA topics...'
                         : mode === 'os'
-                          ? 'Search OS, Scheduling, Deadlocks, Classic Coding...'
+                          ? 'Search OS & classic coding...'
                           : mode === 'dbms'
-                            ? 'Search DBMS: ACID, Normalization, B+Tree, Locks...'
+                            ? 'Search DBMS topics...'
                             : mode === 'aptitude'
                               ? 'Search Aptitude tricks & formulas...'
                               : mode === 'git'
@@ -1349,7 +1360,11 @@ export default function App() {
                         ) : (
                           <Folder size={15} style={{ color: 'var(--muted)' }} />
                         )}
-                        <span>{w.title.replace(/\s*\(Days.*\)/, '')}</span>
+                        <span>
+                          {(language === 'java' || mode === 'jsreact')
+                            ? w.title.replace(/\s*\(Days.*\)/, '').replace('Python Lists', 'Arrays & Lists')
+                            : w.title.replace(/\s*\(Days.*\)/, '')}
+                        </span>
                         <small>
                           {solvedInWeek}/{totalInWeek}
                         </small>
@@ -1452,9 +1467,10 @@ export default function App() {
                         <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
                           {OS_TOPICS.filter(
                             (o) =>
-                              !searchQuery.trim() ||
-                              o.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              o.summary.toLowerCase().includes(searchQuery.toLowerCase())
+                              (!savedOnly || bookmarks.has(`Operating Systems & Coding:${o.id}`)) &&
+                              (!searchQuery.trim() ||
+                                o.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                o.summary.toLowerCase().includes(searchQuery.toLowerCase()))
                           ).map((o) => (
                             <li key={o.id}>
                               <button
@@ -1616,10 +1632,11 @@ export default function App() {
                               const items = INTERVIEW_TOPICS.filter(
                                 (t) =>
                                   t.category === cat &&
+                                  (!savedOnly || bookmarks.has(`interview:${t.id}`)) &&
                                   (!searchQuery.trim() ||
                                     t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                     t.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                              );
+                              ).sort((a, b) => a.id - b.id);
                               if (items.length === 0) return null;
                               return (
                                 <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
@@ -1839,7 +1856,7 @@ export default function App() {
                                             >
                                               <BookOpen size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
                                               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {t.id}. {t.question}
+                                                {t.id}. {cleanTitle(t.question)}
                                               </span>
                                             </button>
                                           </li>
@@ -1876,6 +1893,11 @@ export default function App() {
                                     </div>
                                   </>
                                 )}
+          {savedOnly && (
+            <div style={{ padding: '8px 10px', fontSize: 11.5, color: 'var(--muted)', textAlign: 'center' }}>
+              Showing saved items ({bookmarks.size} total across tracks). Click <strong>Save</strong> on any topic to pin it here.
+            </div>
+          )}
           </div>
         </aside>
 
@@ -2311,7 +2333,7 @@ export default function App() {
                   <>
                     <button className="hint-toggle" onClick={() => setHintOpen((o) => !o)}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <Lightbulb size={14} /> Python Trick / Hint
+                        <Lightbulb size={14} /> {language === 'java' ? 'Java' : 'Python'} Trick / Hint
                       </span>
                       <span>{hintOpen ? 'Hide' : 'Reveal'}</span>
                     </button>
@@ -2361,6 +2383,10 @@ export default function App() {
               onPrev={() => setOsId(OS_TOPICS[idx - 1].id)}
               onNext={() => setOsId(OS_TOPICS[idx + 1].id)}
               renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`Operating Systems & Coding:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`Operating Systems & Coding:${topic.id}`)}
+              note={notes[`Operating Systems & Coding:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`Operating Systems & Coding:${topic.id}`, val)}
             />
           );
         })()}
@@ -2424,14 +2450,19 @@ export default function App() {
 
         {mode === 'interview' && (() => {
           const idx = Math.max(0, INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId));
+          const topic = INTERVIEW_TOPICS[idx] || INTERVIEW_TOPICS[0];
           return (
             <InterviewPrepView
-              topic={INTERVIEW_TOPICS[idx] || INTERVIEW_TOPICS[0]}
+              topic={topic}
               hasPrev={idx > 0}
               hasNext={idx < INTERVIEW_TOPICS.length - 1}
               onPrev={() => setInterviewId(INTERVIEW_TOPICS[idx - 1].id)}
               onNext={() => setInterviewId(INTERVIEW_TOPICS[idx + 1].id)}
               renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`interview:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`interview:${topic.id}`)}
+              note={notes[`interview:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`interview:${topic.id}`, val)}
             />
           );
         })()}
@@ -2474,7 +2505,14 @@ export default function App() {
             </div>
 
             {jsReactSubMode === 'coding' ? (
-              <JsCodingPracticeView lesson={lesson} renderInline={renderInlineCode} />
+              <JsCodingPracticeView
+                lesson={lesson}
+                renderInline={renderInlineCode}
+                bookmarked={bookmarks.has(`jscoding:${lesson.id}`)}
+                onToggleBookmark={() => toggleBookmark(`jscoding:${lesson.id}`)}
+                note={notes[`jscoding:${lesson.id}`] || ''}
+                onChangeNote={(val) => updateNote(`jscoding:${lesson.id}`, val)}
+              />
             ) : (
               <div className="dsa-split">
                 <main className="center">

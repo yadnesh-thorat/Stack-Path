@@ -2,6 +2,7 @@ import React from 'react';
 import { Briefcase, ChevronLeft, ChevronRight, Lightbulb } from 'lucide-react';
 import { InterviewTopic } from '../data/interviewPrep';
 import { AskChatGptButton } from './AskChatGptButton';
+import { BookmarkNotesBar } from './BookmarkNotesBar';
 
 interface InterviewPrepViewProps {
   topic: InterviewTopic;
@@ -10,6 +11,10 @@ interface InterviewPrepViewProps {
   onPrev: () => void;
   onNext: () => void;
   renderInline: (text: string) => React.ReactNode;
+  bookmarked?: boolean;
+  onToggleBookmark?: () => void;
+  note?: string;
+  onChangeNote?: (val: string) => void;
 }
 
 export const InterviewPrepView: React.FC<InterviewPrepViewProps> = ({
@@ -19,6 +24,10 @@ export const InterviewPrepView: React.FC<InterviewPrepViewProps> = ({
   onPrev,
   onNext,
   renderInline,
+  bookmarked = false,
+  onToggleBookmark,
+  note = '',
+  onChangeNote,
 }) => {
   return (
     <div className="py-view" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
@@ -55,6 +64,16 @@ export const InterviewPrepView: React.FC<InterviewPrepViewProps> = ({
         <div className="narrative-box" style={{ marginTop: 4, fontSize: 14, lineHeight: 1.6 }}>
           {renderInline(topic.summary)}
         </div>
+
+        {onToggleBookmark && onChangeNote && (
+          <BookmarkNotesBar
+            itemKey={`interview:${topic.id}`}
+            bookmarked={bookmarked}
+            onToggleBookmark={onToggleBookmark}
+            note={note}
+            onChangeNote={onChangeNote}
+          />
+        )}
 
         {topic.bullets && topic.bullets.length > 0 && (
           <div

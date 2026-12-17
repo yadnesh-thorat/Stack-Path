@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Bookmark, StickyNote } from 'lucide-react';
 
 interface BookmarkNotesBarProps {
+  itemKey?: string;
   bookmarked: boolean;
   onToggleBookmark: () => void;
   note: string;
@@ -9,6 +10,7 @@ interface BookmarkNotesBarProps {
 }
 
 export const BookmarkNotesBar: React.FC<BookmarkNotesBarProps> = ({
+  itemKey,
   bookmarked,
   onToggleBookmark,
   note,
@@ -16,6 +18,10 @@ export const BookmarkNotesBar: React.FC<BookmarkNotesBarProps> = ({
 }) => {
   const [notesOpen, setNotesOpen] = useState(false);
   const hasNote = note.trim().length > 0;
+
+  useEffect(() => {
+    setNotesOpen(false);
+  }, [itemKey]);
 
   return (
     <div className="mt-2.5 flex flex-col gap-2">
