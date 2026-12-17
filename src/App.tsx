@@ -3,6 +3,7 @@ import {
   Bookmark,
   BookOpen,
   Briefcase,
+  Calculator,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -13,6 +14,7 @@ import {
   Folder,
   FolderOpen,
   GitBranch,
+  HardDrive,
   HelpCircle,
   Layers,
   Lightbulb,
@@ -43,6 +45,8 @@ import { JS_REACT_QUESTIONS } from './data/jsReactQuestions';
 import { INTERVIEW_TOPICS } from './data/interviewPrep';
 import { DATA_QA_TOPICS } from './data/dataAndQa';
 import { OS_TOPICS } from './data/osTopics';
+import { DBMS_TOPICS } from './data/dbmsTopics';
+import { APTITUDE_TOPICS } from './data/aptitudeTopics';
 import { Language } from './types';
 
 const ALL_THEORY_QA = [...THEORY_QA, ...EXTRA_THEORY_QA];
@@ -64,10 +68,11 @@ import { TrackDropdown } from './components/TrackDropdown';
 import { WelcomeGuideModal } from './components/WelcomeGuideModal';
 import { BookmarkNotesBar } from './components/BookmarkNotesBar';
 import { ProgressDashboardModal } from './components/ProgressDashboardModal';
+import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
-type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os';
+type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude';
 
 function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -93,6 +98,8 @@ function parseUrlState(): {
   osId: number;
   dataQaId: number;
   interviewId: number;
+  dbmsId: number;
+  aptitudeId: number;
 } {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
@@ -110,6 +117,8 @@ function parseUrlState(): {
   let osId = 1;
   let dataQaId = 1;
   let interviewId = 1;
+  let dbmsId = 1;
+  let aptitudeId = 1;
 
   const numId = (idx: number) => {
     const n = Number(segments[idx]);
@@ -141,6 +150,12 @@ function parseUrlState(): {
   } else if (segments[1] === 'os' || segments[0] === 'os') {
     mode = 'os';
     osId = numId(segments[0] === 'os' ? 1 : 2);
+  } else if (segments[1] === 'dbms' || segments[0] === 'dbms') {
+    mode = 'dbms';
+    dbmsId = numId(segments[0] === 'dbms' ? 1 : 2);
+  } else if (segments[1] === 'aptitude' || segments[0] === 'aptitude') {
+    mode = 'aptitude';
+    aptitudeId = numId(segments[0] === 'aptitude' ? 1 : 2);
   } else if (language === 'sql') {
     sqlId = numId(2);
   } else {
@@ -151,7 +166,7 @@ function parseUrlState(): {
     }
   }
 
-  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId };
+  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId };
 }
 
 function buildUrl(
@@ -164,7 +179,9 @@ function buildUrl(
   interviewId?: number,
   dataQaId?: number,
   osId?: number,
-  sqlId?: number
+  sqlId?: number,
+  dbmsId?: number,
+  aptitudeId?: number
 ): string {
   const base = language === 'java' ? '/java' : language === 'sql' ? '/sql' : '/python';
   if (mode === 'python') return `${base}/concepts/${conceptId}`;
@@ -174,6 +191,8 @@ function buildUrl(
   if (mode === 'interview') return `/interview-prep/${interviewId || 1}`;
   if (mode === 'dataqa') return `/ds-qa/${dataQaId || 1}`;
   if (mode === 'os') return `/os/${osId || 1}`;
+  if (mode === 'dbms') return `/dbms/${dbmsId || 1}`;
+  if (mode === 'aptitude') return `/aptitude/${aptitudeId || 1}`;
   if (language === 'sql') return `/sql/dsa/${sqlId || 1}`;
   return `${base}/dsa/${lessonId}`;
 }
@@ -358,6 +377,8 @@ export default function App() {
 
   // OS & Classic Interview state
   const [osId, setOsId] = useState<number>(initial.osId);
+  const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
+  const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
 
   // Data Science & Automation QA state
   const [dataQaId, setDataQaId] = useState<number>(initial.dataQaId);
@@ -432,11 +453,11 @@ export default function App() {
       hasNavigatedRef.current = true;
       return;
     }
-    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId);
+    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId);
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId]);
+  }, [language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -512,7 +533,7 @@ export default function App() {
 
   // Dynamic per-page SEO metadata, canonical URL & JSON-LD Schema
   useEffect(() => {
-    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId);
+    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId);
     const langName = language === 'java' ? 'Java' : language === 'sql' ? 'SQL' : 'Python';
 
     if (mode === 'git') {
@@ -541,6 +562,26 @@ export default function App() {
         description: o.summary,
         path,
         section: 'Operating Systems',
+        itemTitle: t,
+      });
+    } else if (mode === 'dbms') {
+      const d = DBMS_TOPICS.find((x) => x.id === dbmsId) || DBMS_TOPICS[0];
+      const t = cleanTitle(d.title);
+      applyPageSeo({
+        title: `${t} · DBMS | LayerUp`,
+        description: d.summary,
+        path,
+        section: 'DBMS',
+        itemTitle: t,
+      });
+    } else if (mode === 'aptitude') {
+      const a = APTITUDE_TOPICS.find((x) => x.id === aptitudeId) || APTITUDE_TOPICS[0];
+      const t = cleanTitle(a.title);
+      applyPageSeo({
+        title: `${t} · Aptitude Tricks & Formulas | LayerUp`,
+        description: a.summary,
+        path,
+        section: 'Aptitude',
         itemTitle: t,
       });
     } else if (mode === 'dataqa') {
@@ -793,6 +834,16 @@ export default function App() {
       canPrev = i > 0; canNext = i < OS_TOPICS.length - 1;
       onPrevItem = () => setOsId(OS_TOPICS[i - 1].id);
       onNextItem = () => setOsId(OS_TOPICS[i + 1].id);
+    } else if (mode === 'dbms') {
+      const i = DBMS_TOPICS.findIndex((d) => d.id === dbmsId);
+      canPrev = i > 0; canNext = i < DBMS_TOPICS.length - 1;
+      onPrevItem = () => setDbmsId(DBMS_TOPICS[i - 1].id);
+      onNextItem = () => setDbmsId(DBMS_TOPICS[i + 1].id);
+    } else if (mode === 'aptitude') {
+      const i = APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId);
+      canPrev = i > 0; canNext = i < APTITUDE_TOPICS.length - 1;
+      onPrevItem = () => setAptitudeId(APTITUDE_TOPICS[i - 1].id);
+      onNextItem = () => setAptitudeId(APTITUDE_TOPICS[i + 1].id);
     } else if (mode === 'dataqa') {
       const i = DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId);
       canPrev = i > 0; canNext = i < DATA_QA_TOPICS.length - 1;
@@ -836,6 +887,12 @@ export default function App() {
     } else if (mode === 'os') {
       const r = OS_TOPICS[Math.floor(Math.random() * OS_TOPICS.length)];
       setOsId(r.id);
+    } else if (mode === 'dbms') {
+      const r = DBMS_TOPICS[Math.floor(Math.random() * DBMS_TOPICS.length)];
+      setDbmsId(r.id);
+    } else if (mode === 'aptitude') {
+      const r = APTITUDE_TOPICS[Math.floor(Math.random() * APTITUDE_TOPICS.length)];
+      setAptitudeId(r.id);
     } else if (mode === 'dataqa') {
       const r = DATA_QA_TOPICS[Math.floor(Math.random() * DATA_QA_TOPICS.length)];
       setDataQaId(r.id);
@@ -1078,6 +1135,10 @@ export default function App() {
                         ? 'Search Data Science, Pandas, Playwright, QA...'
                         : mode === 'os'
                           ? 'Search OS, Scheduling, Deadlocks, Classic Coding...'
+                          : mode === 'dbms'
+                            ? 'Search DBMS: ACID, Normalization, B+Tree, Locks...'
+                            : mode === 'aptitude'
+                              ? 'Search Aptitude tricks & formulas...'
                           : mode === 'git'
                             ? 'Search 50 Git questions...'
                             : language === 'java'
@@ -1336,7 +1397,87 @@ export default function App() {
                         </ul>
                       </div>
                     )
-                    : mode === 'dataqa'
+                    : mode === 'dbms'
+                      ? Array.from(new Set(DBMS_TOPICS.map((d) => d.category))).map((cat) => {
+                        const items = DBMS_TOPICS.filter(
+                          (d) =>
+                            d.category === cat &&
+                            (!savedOnly || bookmarks.has(`dbms:${d.id}`)) &&
+                            (!searchQuery.trim() ||
+                              d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                        );
+                        if (items.length === 0) return null;
+                        return (
+                          <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                            <div className="day-label" style={{ paddingLeft: 6 }}>
+                              {cat}
+                            </div>
+                            <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                              {items.map((d) => (
+                                <li key={d.id}>
+                                  <button
+                                    className={d.id === dbmsId ? 'on' : ''}
+                                    onClick={() => setDbmsId(d.id)}
+                                  >
+                                    <HardDrive
+                                      size={13}
+                                      style={{
+                                        flex: 'none',
+                                        color: d.id === dbmsId ? 'var(--accent)' : 'var(--muted)',
+                                      }}
+                                    />
+                                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                      {d.id}. {cleanTitle(d.title)}
+                                    </span>
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })
+                      : mode === 'aptitude'
+                        ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
+                          const items = APTITUDE_TOPICS.filter(
+                            (a) =>
+                              a.category === cat &&
+                              (!savedOnly || bookmarks.has(`aptitude:${a.id}`)) &&
+                              (!searchQuery.trim() ||
+                                a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                a.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                          );
+                          if (items.length === 0) return null;
+                          return (
+                            <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                              <div className="day-label" style={{ paddingLeft: 6 }}>
+                                {cat}
+                              </div>
+                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                {items.map((a) => (
+                                  <li key={a.id}>
+                                    <button
+                                      className={a.id === aptitudeId ? 'on' : ''}
+                                      onClick={() => setAptitudeId(a.id)}
+                                    >
+                                      <Calculator
+                                        size={13}
+                                        style={{
+                                          flex: 'none',
+                                          color: a.id === aptitudeId ? 'var(--accent)' : 'var(--muted)',
+                                        }}
+                                      />
+                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                        {a.id}. {cleanTitle(a.title)}
+                                      </span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })
+                        : mode === 'dataqa'
                       ? (['Data Analysis', 'Data Science & ML', 'Automation Testing'] as const).map((trk) => {
                         const items = DATA_QA_TOPICS.filter(
                           (d) =>
@@ -2111,6 +2252,44 @@ export default function App() {
               onPrev={() => setOsId(OS_TOPICS[idx - 1].id)}
               onNext={() => setOsId(OS_TOPICS[idx + 1].id)}
               renderInline={renderInlineCode}
+            />
+          );
+        })()}
+
+        {mode === 'dbms' && (() => {
+          const idx = Math.max(0, DBMS_TOPICS.findIndex((d) => d.id === dbmsId));
+          const topic = DBMS_TOPICS[idx] || DBMS_TOPICS[0];
+          return (
+            <DbmsView
+              topic={topic}
+              hasPrev={idx > 0}
+              hasNext={idx < DBMS_TOPICS.length - 1}
+              onPrev={() => setDbmsId(DBMS_TOPICS[idx - 1].id)}
+              onNext={() => setDbmsId(DBMS_TOPICS[idx + 1].id)}
+              renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`dbms:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`dbms:${topic.id}`)}
+              note={notes[`dbms:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`dbms:${topic.id}`, val)}
+            />
+          );
+        })()}
+
+        {mode === 'aptitude' && (() => {
+          const idx = Math.max(0, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId));
+          const topic = APTITUDE_TOPICS[idx] || APTITUDE_TOPICS[0];
+          return (
+            <AptitudeView
+              topic={topic}
+              hasPrev={idx > 0}
+              hasNext={idx < APTITUDE_TOPICS.length - 1}
+              onPrev={() => setAptitudeId(APTITUDE_TOPICS[idx - 1].id)}
+              onNext={() => setAptitudeId(APTITUDE_TOPICS[idx + 1].id)}
+              renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`aptitude:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`aptitude:${topic.id}`)}
+              note={notes[`aptitude:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`aptitude:${topic.id}`, val)}
             />
           );
         })()}
