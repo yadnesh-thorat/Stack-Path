@@ -9,6 +9,8 @@ interface AskChatGptButtonProps {
   compact?: boolean;
 }
 
+const stripMd = (s: string) => s.replace(/\*\*/g, '').replace(/`/g, '');
+
 export function buildChatGptUrl({
   title,
   context,
@@ -16,10 +18,10 @@ export function buildChatGptUrl({
   code,
 }: Omit<AskChatGptButtonProps, 'compact'>): string {
   const parts: string[] = [
-    `I am studying "${title}"${language ? ` in ${language}` : ''}.`,
+    `I am studying "${stripMd(title)}"${language ? ` in ${language}` : ''}.`,
   ];
   if (context) {
-    parts.push(`Concept: ${context}`);
+    parts.push(`Concept: ${stripMd(context)}`);
   }
   if (code) {
     parts.push(`Here is the code/query:\n\`\`\`\n${code.slice(0, 900)}\n\`\`\``);

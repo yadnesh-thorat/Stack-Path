@@ -33,6 +33,7 @@ export const MockTimerPill: React.FC<MockTimerPillProps> = ({ onPickRandom }) =>
         className="icon-btn"
         onClick={onPickRandom}
         title="Pick a random question for mock practice"
+        aria-label="Pick a random question"
       >
         <Shuffle size={14} />
       </button>
@@ -54,6 +55,7 @@ export const MockTimerPill: React.FC<MockTimerPillProps> = ({ onPickRandom }) =>
         <button
           onClick={() => setRunning((r) => !r)}
           title={running ? 'Pause timer' : 'Start 25m mock timer'}
+          aria-label={running ? 'Pause timer' : 'Start 25m mock timer'}
           style={{
             border: 0,
             background: 'transparent',
@@ -72,6 +74,7 @@ export const MockTimerPill: React.FC<MockTimerPillProps> = ({ onPickRandom }) =>
             setSecondsLeft(25 * 60);
           }}
           title="Reset timer to 25:00"
+          aria-label="Reset timer to 25:00"
           style={{
             border: 0,
             background: 'transparent',

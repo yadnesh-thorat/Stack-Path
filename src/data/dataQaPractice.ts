@@ -229,6 +229,96 @@ print("All unit assertions passed!")`,
       },
     ],
   },
+  17: {
+    chartTitle: 'Playwright vs Selenium Execution Architecture',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Playwright (WS)', value: 94, display: 'Auto-Wait + Fast', tone: 'ok' },
+      { label: 'Cypress (In-App)', value: 78, display: 'Same-Origin Loop', tone: 'accent' },
+      { label: 'Selenium (HTTP)', value: 52, display: 'WebDriver Hop', tone: 'warn' },
+    ],
+    chartCaption: 'Playwright uses persistent WebSocket DevTools connections with built-in auto-waiting.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Select a button by accessible role in Playwright TypeScript instead of fragile XPath.',
+        hint: 'Use `page.getByRole("button", { name: "Submit" })`.',
+        starterCode: `await page.getByRole('button', { name: 'Submit' }).click();`,
+        expectedOutput: 'Auto-waits until button is visible, stable, and enabled before clicking.',
+      },
+      {
+        level: 'Intermediate',
+        question: 'Wait for an API response before asserting UI state in Playwright.',
+        hint: 'Use `await Promise.all([page.waitForResponse(...), button.click()])`.',
+        starterCode: `const [res] = await Promise.all([\n  page.waitForResponse('**/api/login'),\n  page.getByRole('button', { name: 'Sign in' }).click()\n]);`,
+        expectedOutput: 'Eliminates race conditions without arbitrary `waitForTimeout` calls.',
+      },
+    ],
+    oneLiners: [
+      { q: 'Why Playwright over Selenium?', a: 'Playwright has native auto-waiting, multi-tab/iframe isolation, and WebSocket speed instead of HTTP WebDriver hops.' },
+      { q: 'Best locator priority?', a: '`getByRole` / `getByLabel` / `getByTestId` before CSS classes or XPath.' },
+    ],
+  },
+  19: {
+    chartTitle: 'Wait Strategy Impact on CI Flakiness',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Hard sleep(5s)', value: 40, display: '40% pass (Flaky)', tone: 'warn' },
+      { label: 'Implicit Wait', value: 72, display: '72% pass', tone: 'accent' },
+      { label: 'Explicit / Auto', value: 99, display: '99% pass (Fast)', tone: 'ok' },
+    ],
+    chartCaption: 'Explicit waits poll only until the target element is ready, avoiding wasted CI seconds.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Replace `time.sleep(5)` with an explicit `WebDriverWait` for clickability.',
+        hint: 'Use `WebDriverWait(driver, 10).until(EC.element_to_be_clickable(...))`.',
+        starterCode: `from selenium.webdriver.support.ui import WebDriverWait\nfrom selenium.webdriver.support import expected_conditions as EC\nprint("Explicit wait configured for 10s max polling")`,
+        expectedOutput: 'Explicit wait configured for 10s max polling',
+      },
+      {
+        level: 'Intermediate',
+        question: 'When should you use a FluentWait in Selenium?',
+        hint: 'When polling frequency (e.g. `250ms`) and ignored exceptions (`NoSuchElementException`) need tuning.',
+        starterCode: `print("FluentWait: timeout=15s, poll_frequency=0.25s, ignoring NoSuchElementException")`,
+        expectedOutput: 'FluentWait: timeout=15s, poll_frequency=0.25s, ignoring NoSuchElementException',
+      },
+    ],
+    oneLiners: [
+      { q: 'Why avoid mixing Implicit and Explicit waits?', a: 'Mixing them can cause unpredictable cumulative wait delays on missing elements.' },
+      { q: 'What is a Fluent Wait?', a: 'An explicit wait with customizable polling interval and ignored exception classes.' },
+    ],
+  },
+  23: {
+    chartTitle: 'CI/CD Pipeline Stage Execution Times',
+    chartType: 'bar',
+    chartData: [
+      { label: 'Lint & Typecheck', value: 20, display: '~20s', tone: 'ok' },
+      { label: 'Unit + API Suite', value: 45, display: '~45s', tone: 'accent' },
+      { label: 'Sharded E2E', value: 90, display: '~90s (4x parallel)', tone: 'ok' },
+    ],
+    chartCaption: 'Sharding E2E tests across matrix runners keeps PR feedback under 2 minutes.',
+    questions: [
+      {
+        level: 'Basic',
+        question: 'Configure GitHub Actions `if: failure()` to upload Playwright traces only on failed runs.',
+        hint: 'Use `actions/upload-artifact@v4` with `if: failure()`.',
+        starterCode: `- uses: actions/upload-artifact@v4\n  if: failure()\n  with:\n    name: playwright-report\n    path: playwright-report/`,
+        expectedOutput: 'Uploads debug traces/screenshots only when tests fail.',
+      },
+      {
+        level: 'Intermediate',
+        question: 'How do you shard Playwright E2E tests across 4 CI workers?',
+        hint: 'Pass `--shard=${{ matrix.shard }}/4` in `npx playwright test`.',
+        starterCode: `npx playwright test --shard=1/4`,
+        expectedOutput: 'Splits spec files evenly across 4 parallel GitHub Actions runners.',
+      },
+    ],
+    oneLiners: [
+      { q: 'Why cache `node_modules` / Playwright browsers in CI?', a: 'Cuts 60–90s of repeated dependency downloads on every pull request.' },
+      { q: 'What is `--retries=2` in CI?', a: 'Automatically retries transient network/UI flakes once or twice on CI while keeping local runs strict (`retries=0`).' },
+    ],
+  },
 };
 
 export function getDataQaExtra(

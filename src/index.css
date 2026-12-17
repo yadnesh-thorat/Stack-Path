@@ -1426,6 +1426,11 @@ textarea:focus-visible {
     overflow-x: auto;
   }
 
+  .viz-panel table th,
+  .viz-panel table td {
+    white-space: nowrap;
+  }
+
   .py-pane pre,
   .py-pane table,
   .center pre,
@@ -1446,6 +1451,11 @@ textarea:focus-visible {
 
   .viz-panel {
     overflow-x: auto;
+  }
+
+  .viz-panel table th,
+  .viz-panel table td {
+    white-space: nowrap;
   }
 
   .theory-grid {

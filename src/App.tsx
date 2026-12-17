@@ -101,9 +101,13 @@ function parseUrlState(): {
   interviewId: number;
   dbmsId: number;
   aptitudeId: number;
+  notFound: boolean;
 } {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
+
+  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude']);
+  let notFound = segments.length > 0 && !KNOWN_ROOTS.has(segments[0]);
 
   const language: Language =
     segments[0] === 'java' ? 'java' : segments[0] === 'sql' ? 'sql' : 'python';
@@ -125,6 +129,12 @@ function parseUrlState(): {
     const n = Number(segments[idx]);
     return Number.isFinite(n) && n >= 1 ? n : 1;
   };
+  const checkBounds = (idx: number, max: number) => {
+    if (segments[idx] !== undefined) {
+      const n = Number(segments[idx]);
+      if (!Number.isFinite(n) || n < 1 || n > max) notFound = true;
+    }
+  };
 
   if (segments[1] === 'concepts') {
     mode = 'python';
@@ -138,36 +148,52 @@ function parseUrlState(): {
     mode = 'theory';
   } else if (segments[1] === 'git' || segments[0] === 'git') {
     mode = 'git';
-    gitId = numId(segments[0] === 'git' ? 1 : 2);
+    const idxPos = segments[0] === 'git' ? 1 : 2;
+    gitId = numId(idxPos);
+    checkBounds(idxPos, GIT_QUESTIONS.length);
   } else if (segments[1] === 'js-react' || segments[0] === 'js-react') {
     mode = 'jsreact';
-    jsReactId = numId(segments[0] === 'js-react' ? 1 : 2);
+    const idxPos = segments[0] === 'js-react' ? 1 : 2;
+    jsReactId = numId(idxPos);
+    checkBounds(idxPos, JS_REACT_QUESTIONS.length);
   } else if (segments[1] === 'interview-prep' || segments[0] === 'interview-prep') {
     mode = 'interview';
-    interviewId = numId(segments[0] === 'interview-prep' ? 1 : 2);
+    const idxPos = segments[0] === 'interview-prep' ? 1 : 2;
+    interviewId = numId(idxPos);
+    checkBounds(idxPos, INTERVIEW_TOPICS.length);
   } else if (segments[1] === 'ds-qa' || segments[0] === 'ds-qa') {
     mode = 'dataqa';
-    dataQaId = numId(segments[0] === 'ds-qa' ? 1 : 2);
+    const idxPos = segments[0] === 'ds-qa' ? 1 : 2;
+    dataQaId = numId(idxPos);
+    checkBounds(idxPos, DATA_QA_TOPICS.length);
   } else if (segments[1] === 'os' || segments[0] === 'os') {
     mode = 'os';
-    osId = numId(segments[0] === 'os' ? 1 : 2);
+    const idxPos = segments[0] === 'os' ? 1 : 2;
+    osId = numId(idxPos);
+    checkBounds(idxPos, OS_TOPICS.length);
   } else if (segments[1] === 'dbms' || segments[0] === 'dbms') {
     mode = 'dbms';
-    dbmsId = numId(segments[0] === 'dbms' ? 1 : 2);
+    const idxPos = segments[0] === 'dbms' ? 1 : 2;
+    dbmsId = numId(idxPos);
+    checkBounds(idxPos, DBMS_TOPICS.length);
   } else if (segments[1] === 'aptitude' || segments[0] === 'aptitude') {
     mode = 'aptitude';
-    aptitudeId = numId(segments[0] === 'aptitude' ? 1 : 2);
+    const idxPos = segments[0] === 'aptitude' ? 1 : 2;
+    aptitudeId = numId(idxPos);
+    checkBounds(idxPos, APTITUDE_TOPICS.length);
   } else if (language === 'sql') {
     sqlId = numId(2);
+    checkBounds(2, SQL_QUESTIONS.length);
   } else {
     const maybeId = segments[2] || segments[1];
     if (maybeId) {
       const found = LESSONS.find((l) => l.id === maybeId);
       if (found) lessonId = found.id;
+      else if (segments[1] !== 'dsa' || segments[2]) notFound = true;
     }
   }
 
-  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId };
+  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, notFound };
 }
 
 function buildUrl(
@@ -380,6 +406,7 @@ export default function App() {
   const [osId, setOsId] = useState<number>(initial.osId);
   const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
+  const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
   const [dataQaId, setDataQaId] = useState<number>(initial.dataQaId);
@@ -450,6 +477,7 @@ export default function App() {
   // Keep URL synced to /python/... or /java/... after user navigates (keep / on initial visit)
   const hasNavigatedRef = useRef(window.location.pathname !== '/');
   useEffect(() => {
+    if (notFound) return;
     if (!hasNavigatedRef.current) {
       hasNavigatedRef.current = true;
       return;
@@ -458,7 +486,7 @@ export default function App() {
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId]);
+  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -1038,6 +1066,7 @@ export default function App() {
           <TrackDropdown
             value={isLanguageTrack ? language : mode}
             onChange={(v) => {
+              setNotFound(false);
               setSearchQuery('');
               if (v === 'python' || v === 'java' || v === 'sql') {
                 setLanguage(v);
@@ -1859,6 +1888,31 @@ export default function App() {
         )}
 
         {/* Active Mode Content */}
+        {notFound ? (
+          <div className="py-view" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+            <section className="py-pane" style={{ maxWidth: 560, margin: '40px auto', textAlign: 'center', alignItems: 'center', gap: 14 }}>
+              <div style={{ fontSize: 40, fontWeight: 800, fontFamily: 'var(--mono)', color: 'var(--accent)' }}>404</div>
+              <h1 style={{ margin: 0, fontSize: 22 }}>Page or Topic Not Found</h1>
+              <p style={{ margin: 0, fontSize: 13.5, color: 'var(--muted)' }}>
+                The path <code>{window.location.pathname}</code> does not match any valid track or topic ID.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setNotFound(false);
+                  setLanguage('python');
+                  setMode('dsa');
+                  selectLesson(LESSONS[0].id);
+                }}
+                className="play-btn"
+                style={{ marginTop: 6, padding: '8px 16px' }}
+              >
+                Go to Home
+              </button>
+            </section>
+          </div>
+        ) : (
+        <>
         {mode === 'dsa' && language === 'sql' && (
           <div className="dsa-split">
             <main className="center">
@@ -1875,6 +1929,7 @@ export default function App() {
                       setSqlStepIdx(0);
                     }}
                     title="Reset SQL animation"
+                    aria-label="Reset SQL animation"
                   >
                     <RotateCcw size={14} />
                   </button>
@@ -1886,6 +1941,7 @@ export default function App() {
                       setSqlStepIdx((p) => Math.max(0, p - 1));
                     }}
                     title="Previous step"
+                    aria-label="Previous step"
                   >
                     <SkipBack size={14} />
                   </button>
@@ -1907,6 +1963,7 @@ export default function App() {
                       setSqlStepIdx((p) => Math.min(activeSqlQ.steps.length - 1, p + 1));
                     }}
                     title="Next step"
+                    aria-label="Next step"
                   >
                     <SkipForward size={14} />
                   </button>
@@ -2774,22 +2831,27 @@ export default function App() {
             />
           );
         })()}
+        </>
+        )}
       </div>
 
       <GlobalSearchModal
         open={globalSearchOpen}
         onClose={() => setGlobalSearchOpen(false)}
         onJumpDsa={(id) => {
+          setNotFound(false);
           if (language === 'sql') setLanguage('python');
           selectLesson(id);
           setMode('dsa');
         }}
         onJumpConcept={(lang, id) => {
+          setNotFound(false);
           setLanguage(lang);
           setConceptId(id);
           setMode('python');
         }}
         onJumpSql={(id) => {
+          setNotFound(false);
           setLanguage('sql');
           setSqlQId(id);
           setSqlStepIdx(0);
@@ -2797,12 +2859,14 @@ export default function App() {
           setMode('dsa');
         }}
         onJumpGit={(id) => {
+          setNotFound(false);
           setGitQId(id);
           setGitStepIdx(0);
           setGitPlaying(false);
           setMode('git');
         }}
         onJumpJsReact={(id) => {
+          setNotFound(false);
           setJsReactQId(id);
           setJsReactStepIdx(0);
           setJsReactPlaying(false);
@@ -2810,18 +2874,32 @@ export default function App() {
           setMode('jsreact');
         }}
         onJumpOs={(id) => {
+          setNotFound(false);
           setOsId(id);
           setMode('os');
         }}
         onJumpDsQa={(id) => {
+          setNotFound(false);
           setDataQaId(id);
           setMode('dataqa');
         }}
         onJumpInterview={(id) => {
+          setNotFound(false);
           setInterviewId(id);
           setMode('interview');
         }}
+        onJumpDbms={(id) => {
+          setNotFound(false);
+          setDbmsId(id);
+          setMode('dbms');
+        }}
+        onJumpAptitude={(id) => {
+          setNotFound(false);
+          setAptitudeId(id);
+          setMode('aptitude');
+        }}
         onJumpTheory={(lang, id) => {
+          setNotFound(false);
           setLanguage(lang);
           setTheoryTab('theory');
           setSelectedTheoryId(id);

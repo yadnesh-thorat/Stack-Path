@@ -123,8 +123,8 @@ outliers = df[(df["sal"] < q1 - 1.5*iqr) | (df["sal"] > q3 + 1.5*iqr)]`,
     title: 'A/B Testing, Hypothesis Testing & p-value',
     summary: 'A/B testing splits users randomly into Control (A) and Treatment (B) to measure if a change causes a statistically significant improvement.',
     keyPoints: [
-      'Null Hypothesis ($H_0$): No difference between A and B.',
-      '**p-value < 0.05**: Less than 5% chance the observed difference is random noise -> reject $H_0$.',
+      'Null Hypothesis (H₀): No difference between A and B.',
+      '**p-value < 0.05**: Less than 5% chance the observed difference is random noise -> reject H₀.',
       'Statistical significance != practical business significance (check lift & sample size).',
     ],
     code: `from scipy import stats

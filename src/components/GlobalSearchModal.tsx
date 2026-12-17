@@ -13,6 +13,8 @@ import { INTERVIEW_TOPICS } from '../data/interviewPrep';
 import { EXTRA_THEORY_QA } from '../data/theoryExtras';
 import { JAVA_OOP_THEORY } from '../data/javaTheory';
 import { SQL_THEORY } from '../data/sqlTheory';
+import { DBMS_TOPICS } from '../data/dbmsTopics';
+import { APTITUDE_TOPICS } from '../data/aptitudeTopics';
 
 export interface SearchHit {
   key: string;
@@ -33,6 +35,8 @@ interface GlobalSearchModalProps {
   onJumpOs: (id: number) => void;
   onJumpDsQa: (id: number) => void;
   onJumpInterview: (id: number) => void;
+  onJumpDbms: (id: number) => void;
+  onJumpAptitude: (id: number) => void;
   onJumpTheory: (lang: 'python' | 'java' | 'sql', id: number) => void;
 }
 
@@ -47,17 +51,25 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onJumpOs,
   onJumpDsQa,
   onJumpInterview,
+  onJumpDbms,
+  onJumpAptitude,
   onJumpTheory,
 }) => {
   const [query, setQuery] = useState('');
+  const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open) {
       setQuery('');
+      setSelectedIdx(0);
       setTimeout(() => inputRef.current?.focus(), 30);
     }
   }, [open]);
+
+  useEffect(() => {
+    setSelectedIdx(0);
+  }, [query]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -133,6 +145,28 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
         });
       }
     }
+    for (const d of DBMS_TOPICS) {
+      if (d.title.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q)) {
+        push({
+          key: `dbms-${d.id}`,
+          track: 'DBMS',
+          title: d.title.replace(/`/g, ''),
+          subtitle: d.category,
+          onSelect: () => onJumpDbms(d.id),
+        });
+      }
+    }
+    for (const a of APTITUDE_TOPICS) {
+      if (a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q)) {
+        push({
+          key: `apti-${a.id}`,
+          track: 'Aptitude',
+          title: a.title.replace(/`/g, ''),
+          subtitle: a.category,
+          onSelect: () => onJumpAptitude(a.id),
+        });
+      }
+    }
     for (const it of INTERVIEW_TOPICS) {
       if (it.title.toLowerCase().includes(q) || it.summary.toLowerCase().includes(q)) {
         push({
@@ -205,6 +239,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     onJumpOs,
     onJumpDsQa,
     onJumpInterview,
+    onJumpDbms,
+    onJumpAptitude,
     onJumpConcept,
     onJumpTheory,
   ]);
@@ -252,7 +288,25 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search anything: Two Sum, Deadlock, JOIN, Rebase, useEffect, RESTful, Pandas..."
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                e.stopPropagation();
+                onClose();
+              } else if (e.key === 'ArrowDown' && results.length > 0) {
+                e.preventDefault();
+                setSelectedIdx((i) => (i + 1) % results.length);
+              } else if (e.key === 'ArrowUp' && results.length > 0) {
+                e.preventDefault();
+                setSelectedIdx((i) => (i - 1 + results.length) % results.length);
+              } else if (e.key === 'Enter' && results[selectedIdx]) {
+                e.preventDefault();
+                results[selectedIdx].onSelect();
+                onClose();
+              }
+            }}
+            aria-label="Search topics across all tracks"
+            placeholder="Search anything: Two Sum, DBMS, Aptitude, JOIN, Rebase, Pandas..."
             style={{
               flex: 1,
               border: 0,
@@ -263,7 +317,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               outline: 'none',
             }}
           />
-          <button className="icon-btn" onClick={onClose} style={{ width: 28, height: 28 }}>
+          <button
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="Close search"
+            title="Close (Esc)"
+            style={{ width: 28, height: 28 }}
+          >
             <X size={15} />
           </button>
         </div>
@@ -278,9 +338,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               No matching topics found for "{query}".
             </div>
           ) : (
-            results.map((hit) => (
+            results.map((hit, idx) => {
+              const active = idx === selectedIdx;
+              return (
               <button
                 key={hit.key}
+                onMouseEnter={() => setSelectedIdx(idx)}
                 onClick={() => {
                   hit.onSelect();
                   onClose();
@@ -292,8 +355,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                   gap: 10,
                   padding: '9px 12px',
                   borderRadius: 9,
-                  border: '1px solid var(--line)',
-                  background: 'var(--surface-2)',
+                  border: `1px solid ${active ? 'var(--accent)' : 'var(--line)'}`,
+                  background: active ? 'var(--accent-soft)' : 'var(--surface-2)',
                   cursor: 'pointer',
                   textAlign: 'left',
                 }}
@@ -329,7 +392,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 </div>
                 <ArrowRight size={14} style={{ color: 'var(--accent)', flex: 'none' }} />
               </button>
-            ))
+              );
+            })
           )}
         </div>
       </div>

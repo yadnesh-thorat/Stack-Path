@@ -35,6 +35,8 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
   onChangeNote,
 }) => {
   const extra = getDataQaExtra(topic.id, topic.track, topic.title, topic.code);
+  const isPythonSnippet =
+    !/\b(import\s+\{.*\}\s+from|await\s+page\.|cy\.|runs-on:|npx\s+playwright)\b/i.test(topic.code);
   const [tab, setTab] = useState<'code' | 'try'>('code');
   const [draft, setDraft] = useState(topic.code);
   const [copied, setCopied] = useState(false);
@@ -44,6 +46,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
   const editorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setTab('code');
     setDraft(topic.code);
     setOutput(null);
     setActiveQIdx(null);
@@ -208,27 +211,29 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                   >
                     {q.level}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveQIdx(idx);
-                      setDraft(q.starterCode);
-                      setTab('try');
-                      setOutput(null);
-                      setTimeout(() => {
-                        editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }, 40);
-                    }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--line-2)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-[11.5px] font-semibold cursor-pointer transition-colors"
-                  >
-                    Load in Try Editor →
-                  </button>
+                  {isPythonSnippet && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveQIdx(idx);
+                        setDraft(q.starterCode);
+                        setTab('try');
+                        setOutput(null);
+                        setTimeout(() => {
+                          editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 40);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--line-2)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-[11.5px] font-semibold cursor-pointer transition-colors"
+                    >
+                      Load in Try Editor →
+                    </button>
+                  )}
                 </div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink)' }}>
-                  Q{idx + 1}. {q.question}
+                  Q{idx + 1}. {renderInline(q.question)}
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--muted)' }}>
-                  <strong>Hint:</strong> {q.hint}
+                  <strong>Hint:</strong> {renderInline(q.hint)}
                 </div>
                 <div
                   style={{
@@ -283,8 +288,8 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                     lineHeight: 1.5,
                   }}
                 >
-                  <div style={{ fontWeight: 700, color: 'var(--ink)' }}>• {item.q}</div>
-                  <div style={{ color: 'var(--ink-2)', marginTop: 2 }}>{item.a}</div>
+                  <div style={{ fontWeight: 700, color: 'var(--ink)' }}>• {renderInline(item.q)}</div>
+                  <div style={{ color: 'var(--ink-2)', marginTop: 2 }}>{renderInline(item.a)}</div>
                 </div>
               ))}
             </div>
@@ -403,24 +408,27 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
             >
               Code Example
             </button>
-            <button
-              className={`tab-btn ${tab === 'try' ? 'active' : ''}`}
-              onClick={() => setTab('try')}
-            >
-              Try &amp; Run
-            </button>
+            {isPythonSnippet && (
+              <button
+                className={`tab-btn ${tab === 'try' ? 'active' : ''}`}
+                onClick={() => setTab('try')}
+              >
+                Try &amp; Run
+              </button>
+            )}
           </div>
           <button
             className="icon-btn"
             onClick={handleCopy}
             title="Copy code"
+            aria-label="Copy code"
             style={{ width: 28, height: 28 }}
           >
             {copied ? <Check size={14} style={{ color: 'var(--ok)' }} /> : <Copy size={14} />}
           </button>
         </div>
 
-        {tab === 'code' ? (
+        {tab === 'code' || !isPythonSnippet ? (
           <div className="code" style={{ padding: '10px 0', overflowY: 'auto' }}>
             {topic.code.split('\n').map((line, i) => (
               <div key={i + 1} className="code-line">
@@ -436,6 +444,8 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               spellCheck={false}
+              aria-label="Python code editor"
+              placeholder="Write or edit Python code here..."
               style={{ flex: 'none', height: 190, maxHeight: 240 }}
             />
             <div className="run-bar">

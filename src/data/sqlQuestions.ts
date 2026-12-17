@@ -79,7 +79,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -147,7 +147,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -203,7 +203,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -273,7 +273,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -341,7 +341,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -437,7 +437,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -505,7 +505,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -589,7 +589,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -657,7 +657,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -722,7 +722,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -806,7 +806,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -874,7 +874,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -939,7 +939,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1027,7 +1027,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1095,7 +1095,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1160,7 +1160,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1248,7 +1248,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1316,7 +1316,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1381,7 +1381,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1459,7 +1459,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1527,7 +1527,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1592,7 +1592,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1670,7 +1670,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1738,7 +1738,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1834,7 +1834,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1902,7 +1902,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -1998,7 +1998,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2066,7 +2066,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2148,7 +2148,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2216,7 +2216,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2300,7 +2300,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2368,7 +2368,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2436,7 +2436,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2528,7 +2528,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2596,7 +2596,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2664,7 +2664,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2739,7 +2739,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2807,7 +2807,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2875,7 +2875,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -2955,7 +2955,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3023,7 +3023,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3125,7 +3125,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3193,7 +3193,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3261,7 +3261,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3353,7 +3353,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3421,7 +3421,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3517,7 +3517,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3585,7 +3585,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3651,7 +3651,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -3984,7 +3984,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4052,7 +4052,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4118,7 +4118,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4324,7 +4324,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4392,7 +4392,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4458,7 +4458,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4523,7 +4523,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4907,7 +4907,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -4975,7 +4975,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5068,7 +5068,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5136,7 +5136,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5202,7 +5202,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5280,7 +5280,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5348,7 +5348,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5413,7 +5413,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5497,7 +5497,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5565,7 +5565,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5630,7 +5630,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5708,7 +5708,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5776,7 +5776,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5842,7 +5842,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5907,7 +5907,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -5975,7 +5975,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6313,7 +6313,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6381,7 +6381,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6449,7 +6449,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6529,7 +6529,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6597,7 +6597,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6662,7 +6662,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6755,7 +6755,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6823,7 +6823,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -6891,7 +6891,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7005,7 +7005,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7073,7 +7073,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7138,7 +7138,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7206,7 +7206,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7284,7 +7284,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7352,7 +7352,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7417,7 +7417,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -7485,7 +7485,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -8950,7 +8950,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9018,7 +9018,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9083,7 +9083,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9151,7 +9151,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9442,7 +9442,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9510,7 +9510,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9578,7 +9578,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9656,7 +9656,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9724,7 +9724,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9789,7 +9789,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9857,7 +9857,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -9873,7 +9873,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 1,
+    "id": 51,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a database?",
     "concept": "",
@@ -9932,7 +9932,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10000,7 +10000,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10013,7 +10013,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 2,
+    "id": 52,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between SQL and NoSQL?",
     "concept": "",
@@ -10072,7 +10072,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10140,7 +10140,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10153,7 +10153,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 3,
+    "id": 53,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is PostgreSQL?",
     "concept": "",
@@ -10212,7 +10212,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10280,7 +10280,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10293,7 +10293,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 4,
+    "id": 54,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is MongoDB?",
     "concept": "",
@@ -10352,7 +10352,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10420,7 +10420,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10433,7 +10433,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 5,
+    "id": 55,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a primary key?",
     "concept": "",
@@ -10492,7 +10492,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10560,7 +10560,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10573,7 +10573,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 6,
+    "id": 56,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a foreign key?",
     "concept": "",
@@ -10632,7 +10632,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10700,7 +10700,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10713,7 +10713,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 7,
+    "id": 57,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between DELETE, TRUNCATE and DROP?",
     "concept": "",
@@ -10772,7 +10772,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10840,7 +10840,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10853,7 +10853,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 8,
+    "id": 58,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between WHERE and HAVING?",
     "concept": "",
@@ -10912,7 +10912,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10980,7 +10980,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -10993,7 +10993,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 9,
+    "id": 59,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What are aggregate functions?",
     "concept": "",
@@ -11052,7 +11052,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11120,7 +11120,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11133,7 +11133,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 10,
+    "id": 60,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is GROUP BY?",
     "concept": "",
@@ -11192,7 +11192,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11260,7 +11260,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11273,7 +11273,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 11,
+    "id": 61,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What are SQL joins?",
     "concept": "",
@@ -11332,7 +11332,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11400,7 +11400,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11413,7 +11413,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 12,
+    "id": 62,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between INNER JOIN and LEFT JOIN?",
     "concept": "",
@@ -11472,7 +11472,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11540,7 +11540,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11553,7 +11553,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 13,
+    "id": 63,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between RIGHT JOIN and FULL OUTER JOIN?",
     "concept": "",
@@ -11612,7 +11612,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11680,7 +11680,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11693,7 +11693,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 14,
+    "id": 64,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a subquery?",
     "concept": "",
@@ -11752,7 +11752,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11820,7 +11820,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11833,7 +11833,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 15,
+    "id": 65,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a correlated subquery?",
     "concept": "",
@@ -11892,7 +11892,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11960,7 +11960,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -11973,7 +11973,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 16,
+    "id": 66,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is an index in SQL?",
     "concept": "",
@@ -12032,7 +12032,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12100,7 +12100,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12113,7 +12113,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 17,
+    "id": 67,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "How does indexing improve query performance?",
     "concept": "",
@@ -12172,7 +12172,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12240,7 +12240,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12253,7 +12253,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 18,
+    "id": 68,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is normalization?",
     "concept": "",
@@ -12312,7 +12312,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12380,7 +12380,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12393,7 +12393,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 19,
+    "id": 69,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What are 1NF, 2NF and 3NF?",
     "concept": "",
@@ -12452,7 +12452,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12520,7 +12520,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12533,7 +12533,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 20,
+    "id": 70,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What are ACID properties?",
     "concept": "",
@@ -12592,7 +12592,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12660,7 +12660,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12673,7 +12673,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 21,
+    "id": 71,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a database transaction?",
     "concept": "",
@@ -12732,7 +12732,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12800,7 +12800,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12813,7 +12813,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 22,
+    "id": 72,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between UNION and UNION ALL?",
     "concept": "",
@@ -12872,7 +12872,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12940,7 +12940,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -12953,7 +12953,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 23,
+    "id": 73,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is the difference between CHAR and VARCHAR?",
     "concept": "",
@@ -13012,7 +13012,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13080,7 +13080,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13093,7 +13093,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 24,
+    "id": 74,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a composite key?",
     "concept": "",
@@ -13152,7 +13152,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13220,7 +13220,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13233,7 +13233,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 25,
+    "id": 75,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What is a Common Table Expression (CTE)?",
     "concept": "",
@@ -13292,7 +13292,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13360,7 +13360,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13373,7 +13373,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 26,
+    "id": 76,
     "part": "Part 6: Real-World & Advanced Patterns (Q45\u2013Q50)",
     "title": "What are SQL window functions?",
     "concept": "",
@@ -13432,7 +13432,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13500,7 +13500,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13566,7 +13566,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13585,7 +13585,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 51,
+    "id": 77,
     "part": "Part 8: Real-World & Postgres/Supabase (Q51\u2013Q55)",
     "title": "Upsert with ON CONFLICT (PostgreSQL / Supabase)",
     "concept": "`INSERT ... ON CONFLICT DO UPDATE` inserts a new row or updates it if the unique key already exists\u2014preventing duplicate errors.",
@@ -13644,7 +13644,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13712,7 +13712,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13777,7 +13777,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13805,7 +13805,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 52,
+    "id": 78,
     "part": "Part 8: Real-World & Postgres/Supabase (Q51\u2013Q55)",
     "title": "JSONB / Semi-Structured Query Pattern",
     "concept": "Modern databases like Postgres store flexible attributes in `JSONB` columns, queried with `->` and `->>`.",
@@ -13864,7 +13864,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13932,7 +13932,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -13965,7 +13965,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 53,
+    "id": 79,
     "part": "Part 8: Real-World & Postgres/Supabase (Q51\u2013Q55)",
     "title": "Pagination with LIMIT & OFFSET vs Keyset",
     "concept": "Keyset pagination (`WHERE id > last_id LIMIT 2`) stays `O(log n)` even on page 10,000, unlike `OFFSET`.",
@@ -14024,7 +14024,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14092,7 +14092,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14157,7 +14157,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14185,7 +14185,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 54,
+    "id": 80,
     "part": "Part 8: Real-World & Postgres/Supabase (Q51\u2013Q55)",
     "title": "Top Customer by Total Spend",
     "concept": "Join `Customers` and `Orders`, `GROUP BY` customer, and `ORDER BY SUM(amount) DESC LIMIT 1`.",
@@ -14311,7 +14311,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 55,
+    "id": 81,
     "part": "Part 8: Real-World & Postgres/Supabase (Q51\u2013Q55)",
     "title": "Find Products Never Ordered",
     "concept": "`LEFT JOIN Orders` and filter `WHERE o.id IS NULL` to find products with zero sales.",
@@ -14430,7 +14430,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 56,
+    "id": 82,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Cursor / Keyset Pagination (Fast Infinite Scroll)",
     "concept": "Dev POV: `OFFSET 10000` forces Postgres to scan & discard 10,000 rows. Keyset pagination (`WHERE id > last_seen_id`) stays O(log n) for any page.",
@@ -14489,7 +14489,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14557,7 +14557,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14622,7 +14622,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14650,7 +14650,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 57,
+    "id": 83,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Soft Delete Filtering (`deleted_at IS NULL`)",
     "concept": "Dev POV: Production apps rarely `DELETE` users/orders permanently; they set `deleted_at` and filter active records with `IS NULL`.",
@@ -14709,7 +14709,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14777,7 +14777,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14842,7 +14842,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -14880,7 +14880,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 58,
+    "id": 84,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Idempotent API Writes (`INSERT ... ON CONFLICT DO NOTHING`)",
     "concept": "Dev POV: Retried webhook or payment requests shouldn't crash with unique violations\u2014upsert or ignore duplicates safely.",
@@ -14939,7 +14939,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15007,7 +15007,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15072,7 +15072,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15100,7 +15100,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 59,
+    "id": 85,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Conditional Aggregation (`COUNT` with `CASE WHEN`)",
     "concept": "Dev POV: Build dashboard KPIs (active vs inactive, paid vs pending) in ONE table scan instead of 3 separate API queries.",
@@ -15159,7 +15159,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15227,7 +15227,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15248,7 +15248,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 60,
+    "id": 86,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Fallback Defaults with `COALESCE`",
     "concept": "Dev POV: Replace `NULL` values with clean API defaults (`0`, `'Unassigned'`) right in SQL so frontend code never crashes on `null`.",
@@ -15307,7 +15307,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15375,7 +15375,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15412,7 +15412,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 61,
+    "id": 87,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Check Existence Fast (`EXISTS` vs `COUNT(*) > 0`)",
     "concept": "Dev POV: `EXISTS` short-circuits on the very first matching row\u2014much faster than counting every row when checking permissions or ownership.",
@@ -15510,7 +15510,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 62,
+    "id": 88,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Safe Division Avoiding Zero-Divide (`NULLIF`)",
     "concept": "Dev POV: `total / NULLIF(count, 0)` prevents 500 Internal Server Errors when computing conversion rates on zero-traffic days.",
@@ -15569,7 +15569,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15637,7 +15637,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15705,7 +15705,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15734,7 +15734,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 63,
+    "id": 89,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Case-Insensitive Search (`LOWER` / `ILIKE`)",
     "concept": "Dev POV: Search bars must match `'alice'`, `'Alice'`, and `'ALICE'` uniformly\u2014use `ILIKE` in Postgres or `LOWER(col)` with an expression index.",
@@ -15793,7 +15793,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15861,7 +15861,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15926,7 +15926,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -15949,7 +15949,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 64,
+    "id": 90,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Bulk Fetching to Fix N+1 Queries (`WHERE id IN (...)`)",
     "concept": "Dev POV: Never run `SELECT * FROM Orders WHERE customer_id = ?` inside a `for` loop! Batch IDs into one `IN (...)` query or `JOIN`.",
@@ -16121,7 +16121,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 65,
+    "id": 91,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Return Inserted/Updated Row Immediately (`RETURNING *`)",
     "concept": "Dev POV: Postgres `INSERT ... RETURNING id, created_at` saves an extra round-trip `SELECT` after creating a record.",
@@ -16180,7 +16180,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16248,7 +16248,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16313,7 +16313,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16336,7 +16336,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 66,
+    "id": 92,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Multi-Tenant Data Isolation (`tenant_id` / `dept_id` Filter)",
     "concept": "Dev POV: In SaaS apps, every query MUST scope by `tenant_id` (and enforce Row-Level Security) so Customer A never sees Customer B's data.",
@@ -16395,7 +16395,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16463,7 +16463,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16528,7 +16528,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16556,7 +16556,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 67,
+    "id": 93,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Optimistic Locking (`WHERE id = ? AND version = ?`)",
     "concept": "Dev POV: Prevent lost updates when two users edit the same record simultaneously by checking & incrementing a `version` column.",
@@ -16615,7 +16615,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16683,7 +16683,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16748,7 +16748,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -16771,7 +16771,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 68,
+    "id": 94,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Queue / Job Worker Claim (`FOR UPDATE SKIP LOCKED`)",
     "concept": "Dev POV: Multiple background workers can safely claim pending jobs in Postgres without locking each other using `SKIP LOCKED`.",
@@ -16887,7 +16887,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 69,
+    "id": 95,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Find Orphaned Records (Data Integrity Audit)",
     "concept": "Dev POV: Detect broken foreign-key references or orders missing a valid product using `LEFT JOIN ... WHERE target.id IS NULL`.",
@@ -17084,7 +17084,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 70,
+    "id": 96,
     "part": "Part 9: Developer Backend & API Patterns",
     "title": "Inspect Query Plan (`EXPLAIN ANALYZE`)",
     "concept": "Dev POV: Before blaming the database for slow APIs, run `EXPLAIN ANALYZE` to see if Postgres is doing a `Seq Scan` instead of an `Index Scan`.",
@@ -17143,7 +17143,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17211,7 +17211,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17276,7 +17276,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17301,7 +17301,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 71,
+    "id": 97,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Top-N Per Category (`DENSE_RANK() OVER (PARTITION BY ...)`)",
     "concept": "Dev POV: Classic product/analytics query\u2014show the top 2 highest-paid employees per department or top 3 products per category.",
@@ -17360,7 +17360,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17428,7 +17428,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17496,7 +17496,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -17545,7 +17545,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 72,
+    "id": 98,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Running Total Revenue (`SUM(amount) OVER (ORDER BY ...)`) ",
     "concept": "Dev POV: Powers cumulative revenue charts in admin dashboards without looping in backend JS/Python.",
@@ -17724,7 +17724,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 73,
+    "id": 99,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Compare With Previous Order (`LAG()`) ",
     "concept": "Dev POV: Calculate day-over-day growth or time between user actions using `LAG(amount) OVER (ORDER BY order_date)`.",
@@ -17903,7 +17903,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 74,
+    "id": 100,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Average Order Value (AOV) & Total Orders",
     "concept": "Dev POV: Core e-commerce KPI\u2014aggregate order count, sum, and average in one query.",
@@ -18014,7 +18014,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 75,
+    "id": 101,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Repeat Customers (`HAVING COUNT(*) > 1`)",
     "concept": "Dev POV: Segment loyal repeat buyers from one-time shoppers for retention campaigns.",
@@ -18178,7 +18178,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 76,
+    "id": 102,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Customers With Zero Orders (Re-Engagement Target)",
     "concept": "Dev POV: Find signed-up users who never converted (`LEFT JOIN` + `IS NULL`) to trigger onboarding emails.",
@@ -18303,7 +18303,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 77,
+    "id": 103,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Most Popular Product by Order Count",
     "concept": "Dev POV: Rank catalog items by purchase volume for 'Trending Now' sections.",
@@ -18437,7 +18437,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 78,
+    "id": 104,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Monthly Revenue Breakdown (`SUBSTR` / `DATE_TRUNC`)",
     "concept": "Dev POV: Group transactions by month (`DATE_TRUNC('month', order_date)` in Postgres) for billing charts.",
@@ -18598,7 +18598,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 79,
+    "id": 105,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Detect Duplicate Emails Before Adding Unique Index",
     "concept": "Dev POV: Always check for legacy duplicates before running `CREATE UNIQUE INDEX` in production migrations!",
@@ -18657,7 +18657,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -18725,7 +18725,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -18793,7 +18793,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -18814,7 +18814,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 80,
+    "id": 106,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "First Login Date Per User (Cohort Base)",
     "concept": "Dev POV: `MIN(login_date) GROUP BY user_id` establishes each user's signup/activation cohort.",
@@ -18933,7 +18933,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 81,
+    "id": 107,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Department Salary Share (% of Company Payroll)",
     "concept": "Dev POV: Combine `GROUP BY` with `SUM(SUM(salary)) OVER ()` to compute percentage contribution in SQL.",
@@ -18992,7 +18992,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19060,7 +19060,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19128,7 +19128,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19157,7 +19157,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 82,
+    "id": 108,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Median / Percentile Salary Approximation",
     "concept": "Dev POV: Averages get skewed by outliers (CEO salary); percentiles (`PERCENTILE_CONT(0.5)`) give true typical values.",
@@ -19216,7 +19216,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19284,7 +19284,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19305,7 +19305,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 83,
+    "id": 109,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "All Product Size \u00d7 Color Variants (`CROSS JOIN`)",
     "concept": "Dev POV: Generate SKU matrices automatically when seeding e-commerce inventory.",
@@ -19411,7 +19411,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 84,
+    "id": 110,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Employees Earning Above Their Department Average",
     "concept": "Dev POV: Classic correlated/CTE pattern used in compensation and anomaly-detection tools.",
@@ -19470,7 +19470,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19538,7 +19538,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19604,7 +19604,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19669,7 +19669,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19737,7 +19737,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19765,7 +19765,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 85,
+    "id": 111,
     "part": "Part 10: SaaS, E-Commerce & Analytics",
     "title": "Manager Hierarchy (Self Join Employee -> Manager)",
     "concept": "Dev POV: Org charts, comment reply trees, and referral chains all store `parent_id` pointing to the same table.",
@@ -19824,7 +19824,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19892,7 +19892,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19958,7 +19958,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -19995,7 +19995,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 86,
+    "id": 112,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Composite Index Column Order (`(dept_id, salary)`)",
     "concept": "Dev POV: Put equality columns (`dept_id = 1`) FIRST and range/sort columns (`salary > 50000`) SECOND in composite indexes.",
@@ -20054,7 +20054,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20122,7 +20122,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20187,7 +20187,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20212,7 +20212,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 87,
+    "id": 113,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Partial Index for Active Rows Only",
     "concept": "Dev POV: `CREATE INDEX ... WHERE deleted_at IS NULL` keeps index size tiny and fast when 90% of rows are archived.",
@@ -20271,7 +20271,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20339,7 +20339,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20404,7 +20404,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20437,7 +20437,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 88,
+    "id": 114,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Covering Index (`INCLUDE`) for Index-Only Scans",
     "concept": "Dev POV: Including frequently selected columns in the index lets Postgres answer queries without touching the heap table.",
@@ -20496,7 +20496,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20564,7 +20564,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20629,7 +20629,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -20654,7 +20654,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 89,
+    "id": 115,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "`CHECK` Constraints for Domain Validation",
     "concept": "Dev POV: Enforce `CHECK (amount > 0)` at the DB level so no buggy script or microservice can ever insert negative prices.",
@@ -20821,7 +20821,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 90,
+    "id": 116,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "`UNIQUE` Composite Constraint (One Like Per User Per Post)",
     "concept": "Dev POV: Prevent double-likes or duplicate memberships via `UNIQUE(user_id, post_id)` rather than race-prone app checks.",
@@ -20942,7 +20942,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 91,
+    "id": 117,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "`ON DELETE CASCADE` vs `ON DELETE RESTRICT`",
     "concept": "Dev POV: Use `CASCADE` for owned child items (post -> comments), and `RESTRICT` for financial records (customer -> invoices).",
@@ -21110,7 +21110,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 92,
+    "id": 118,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "`TIMESTAMPTZ` vs `TIMESTAMP` (Always Store UTC!)",
     "concept": "Dev POV: Always use `TIMESTAMPTZ` in Postgres so timestamps convert accurately across user timezones.",
@@ -21231,7 +21231,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 93,
+    "id": 119,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "UUID vs Auto-Increment `BIGINT` Primary Keys",
     "concept": "Dev POV: `BIGINT` is compact and fast for B-Trees; `UUIDv7` (time-ordered) prevents ID enumeration in public URLs without index fragmentation.",
@@ -21309,7 +21309,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 94,
+    "id": 120,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Many-to-Many Junction Table (`Orders` / `Tags`)",
     "concept": "Dev POV: Model N:M relationships (`Users <-> Roles`, `Posts <-> Tags`) with a middle table holding two foreign keys.",
@@ -21477,7 +21477,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 95,
+    "id": 121,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Materialized Views for Heavy Dashboard Reports",
     "concept": "Dev POV: Cache expensive multi-table aggregations in a Materialized View and refresh periodically instead of recomputing on every page load.",
@@ -21536,7 +21536,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21604,7 +21604,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21672,7 +21672,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21705,7 +21705,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 96,
+    "id": 122,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Database Views to Simplify Complex Joins",
     "concept": "Dev POV: Create a `VIEW` for clean read-only projections (e.g. hiding `password_hash` or joining `Employees + Departments`).",
@@ -21764,7 +21764,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21832,7 +21832,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21898,7 +21898,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -21941,7 +21941,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 97,
+    "id": 123,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Avoiding `SELECT *` in Production APIs",
     "concept": "Dev POV: Explicit columns reduce network payload, enable index-only scans, and prevent breaking changes when new columns are added.",
@@ -22000,7 +22000,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22068,7 +22068,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22104,14 +22104,14 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io"
+            "evan@co.io"
           ]
         ]
       }
     ]
   },
   {
-    "id": 98,
+    "id": 124,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Fixing Leading Wildcard `LIKE '%foo'` Slow Scans",
     "concept": "Dev POV: `LIKE '%foo'` cannot use a standard B-Tree index; use `pg_trgm` GIN index or Full-Text Search (`tsvector`) for substring search.",
@@ -22170,7 +22170,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22238,7 +22238,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22303,7 +22303,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22324,7 +22324,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 99,
+    "id": 125,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Zero-Downtime Migrations (Expand-Contract Pattern)",
     "concept": "Dev POV: Never rename a column in place while old app servers are running\u2014add new column, backfill, switch code, then drop old column.",
@@ -22383,7 +22383,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22451,7 +22451,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22484,7 +22484,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 100,
+    "id": 126,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Row-Level Security (RLS) in Supabase / Postgres",
     "concept": "Dev POV: RLS attaches `auth.uid() = user_id` policies directly on the table so even direct client queries can't leak other users' rows.",
@@ -22581,7 +22581,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 101,
+    "id": 127,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Connection Pooling (PgBouncer / Supavisor)",
     "concept": "Dev POV: Serverless functions (Vercel/Lambda) open many short-lived connections\u2014use a connection pooler so Postgres doesn't hit `max_connections`.",
@@ -22640,7 +22640,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22708,7 +22708,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22727,7 +22727,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 102,
+    "id": 128,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Read Replicas for Heavy Read Traffic",
     "concept": "Dev POV: Route writes (`INSERT`/`UPDATE`) to the Primary DB and heavy analytics/list queries to Read Replicas.",
@@ -22786,7 +22786,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22854,7 +22854,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22922,7 +22922,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -22951,7 +22951,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 103,
+    "id": 129,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Table Partitioning for Billion-Row Logs",
     "concept": "Dev POV: Partition `logs` or `events` by month (`RANGE (created_at)`) so dropping old logs is an instant `DROP PARTITION`.",
@@ -23069,7 +23069,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 104,
+    "id": 130,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Why `UNION ALL` Beats `UNION` by Default",
     "concept": "Dev POV: `UNION` runs an expensive deduplication sort across both sets; use `UNION ALL` whenever rows are already disjoint.",
@@ -23128,7 +23128,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -23196,7 +23196,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -23261,7 +23261,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
           [
             5,
             "Evan",
-            "alice@co.io",
+            "evan@co.io",
             3,
             55000,
             3,
@@ -23286,7 +23286,7 @@ export const SQL_QUESTIONS: SqlQuestion[] = [
     ]
   },
   {
-    "id": 105,
+    "id": 131,
     "part": "Part 11: Schema Design, Indexes & Production",
     "title": "Atomic Transactions (`BEGIN ... COMMIT / ROLLBACK`)",
     "concept": "Dev POV: Wrap multi-step money transfers or order+inventory updates in one transaction so partial failures never corrupt state.",
