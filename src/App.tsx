@@ -845,29 +845,29 @@ export default function App() {
   const trackProgress = useMemo(() => {
     if (mode === 'dataqa') {
       const idx = Math.max(1, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId) + 1);
-      return { done: idx, total: DATA_QA_TOPICS.length, label: `${idx}/${DATA_QA_TOPICS.length}`, pct: Math.round((idx / DATA_QA_TOPICS.length) * 100) };
+      return { name: 'DS & QA', done: idx, total: DATA_QA_TOPICS.length, label: `${idx}/${DATA_QA_TOPICS.length}`, pct: Math.round((idx / DATA_QA_TOPICS.length) * 100) };
     }
     if (mode === 'dbms') {
       const idx = Math.max(1, DBMS_TOPICS.findIndex((d) => d.id === dbmsId) + 1);
-      return { done: idx, total: DBMS_TOPICS.length, label: `${idx}/${DBMS_TOPICS.length}`, pct: Math.round((idx / DBMS_TOPICS.length) * 100) };
+      return { name: 'DBMS', done: idx, total: DBMS_TOPICS.length, label: `${idx}/${DBMS_TOPICS.length}`, pct: Math.round((idx / DBMS_TOPICS.length) * 100) };
     }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
-      return { done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
+      return { name: 'Aptitude', done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
     }
     if (mode === 'git') {
       const idx = Math.max(1, GIT_QUESTIONS.findIndex((g) => g.id === gitQId) + 1);
-      return { done: idx, total: GIT_QUESTIONS.length, label: `${idx}/${GIT_QUESTIONS.length}`, pct: Math.round((idx / GIT_QUESTIONS.length) * 100) };
+      return { name: 'Git & GitHub', done: idx, total: GIT_QUESTIONS.length, label: `${idx}/${GIT_QUESTIONS.length}`, pct: Math.round((idx / GIT_QUESTIONS.length) * 100) };
     }
     if (mode === 'jsreact' && jsReactSubMode === 'concepts') {
       const idx = Math.max(1, JS_REACT_QUESTIONS.findIndex((j) => j.id === jsReactQId) + 1);
-      return { done: idx, total: JS_REACT_QUESTIONS.length, label: `${idx}/${JS_REACT_QUESTIONS.length}`, pct: Math.round((idx / JS_REACT_QUESTIONS.length) * 100) };
+      return { name: 'JS / React', done: idx, total: JS_REACT_QUESTIONS.length, label: `${idx}/${JS_REACT_QUESTIONS.length}`, pct: Math.round((idx / JS_REACT_QUESTIONS.length) * 100) };
     }
     if (mode === 'dsa' && language === 'sql') {
       const idx = Math.max(1, SQL_QUESTIONS.findIndex((s) => s.id === sqlQId) + 1);
-      return { done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
+      return { name: 'SQL Lab', done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
     }
-    return { done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
+    return { name: language === 'java' ? 'Java DSA' : 'Python DSA', done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
   }, [mode, language, jsReactSubMode, dataQaId, dbmsId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
 
   const navArrows = useMemo(() => {
@@ -1037,11 +1037,11 @@ export default function App() {
             type="button"
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
-            className="hidden lg:flex flex-1 max-w-sm xl:max-w-md mx-3 items-center justify-between gap-3 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--line-2)] hover:bg-[var(--surface)] text-[var(--muted)] text-[12.5px] cursor-pointer transition-colors"
+            className="hidden md:flex flex-1 max-w-xs lg:max-w-sm mx-2 items-center justify-between gap-2 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--line-2)] hover:bg-[var(--surface)] text-[var(--muted)] text-[12.5px] cursor-pointer transition-colors"
           >
-            <span className="inline-flex items-center gap-2 truncate">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
               <Search size={13.5} className="text-[var(--muted)] flex-none" />
-              <span className="truncate">Search topics, SQL, DBMS, Git...</span>
+              <span>Search topics...</span>
             </span>
             <kbd className="text-[10.5px] font-mono px-1.5 py-0.5 rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] leading-none">
               ⌘K
@@ -1077,8 +1077,8 @@ export default function App() {
             }}
           />
 
-          {/* Desktop-only Timer, Progress & Segmented Arrows */}
-          <div className="hidden lg:flex items-center gap-1.5">
+          {/* Tablet/Desktop Timer, Progress & Segmented Arrows */}
+          <div className="hidden md:flex items-center gap-1.5">
             <MockTimerPill onPickRandom={handlePickRandom} />
 
             <span className="h-4 w-px bg-[var(--line)] mx-0.5" aria-hidden="true" />
@@ -2928,6 +2928,9 @@ export default function App() {
         bookmarksCount={bookmarks.size}
         notesCount={Object.keys(notes).length}
         streakCount={streak.count}
+        activeTrackName={trackProgress.name}
+        activeTrackDone={trackProgress.done}
+        activeTrackTotal={trackProgress.total}
         onJumpNextUnsolved={handleJumpNextUnsolved}
         onExportProgress={handleExportProgress}
         onImportProgress={handleImportProgress}

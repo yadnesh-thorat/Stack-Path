@@ -12,6 +12,7 @@ import { PythonConcept } from '../data/pythonConcepts';
 import { CONCEPT_EXTRAS } from '../data/conceptExtras';
 import { CONCEPT_QA } from '../data/conceptQa';
 import { getConceptTutorial } from '../data/conceptTutorials';
+import { runPythonCode } from '../utils/pyodideRunner';
 import { Language, Lesson } from '../types';
 import { AskChatGptButton } from './AskChatGptButton';
 
@@ -97,26 +98,9 @@ export const PythonConceptsView: React.FC<PythonConceptsViewProps> = ({
       setRunning(false);
       return;
     }
-    try {
-      const res = await fetch('/api/run-python', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
-      });
-      if (!res.ok) throw new Error('Runner unavailable');
-      const data = await res.json();
-      setOutput({
-        text: data.ok ? data.stdout || '(No output)' : data.stderr || 'Error',
-        isErr: !data.ok,
-      });
-    } catch {
-      setOutput({
-        text: 'Local Python runner requires `npm run dev`. Expected output:\n' + concept.expectedOutput,
-        isErr: false,
-      });
-    } finally {
-      setRunning(false);
-    }
+    const res = await runPythonCode(code);
+    setOutput(res);
+    setRunning(false);
   };
 
   const levelClass =

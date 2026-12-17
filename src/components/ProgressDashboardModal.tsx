@@ -19,6 +19,9 @@ interface ProgressDashboardModalProps {
   bookmarksCount: number;
   notesCount: number;
   streakCount: number;
+  activeTrackName?: string;
+  activeTrackDone?: number;
+  activeTrackTotal?: number;
   onJumpNextUnsolved: () => void;
   onExportProgress: () => void;
   onImportProgress: (jsonText: string) => void;
@@ -32,6 +35,9 @@ export const ProgressDashboardModal: React.FC<ProgressDashboardModalProps> = ({
   bookmarksCount,
   notesCount,
   streakCount,
+  activeTrackName,
+  activeTrackDone,
+  activeTrackTotal,
   onJumpNextUnsolved,
   onExportProgress,
   onImportProgress,
@@ -98,6 +104,22 @@ export const ProgressDashboardModal: React.FC<ProgressDashboardModalProps> = ({
         </div>
 
         <div className="p-5 flex flex-col gap-4 max-h-[75vh] overflow-y-auto">
+          {activeTrackName && typeof activeTrackDone === 'number' && typeof activeTrackTotal === 'number' && (
+            <div className="rounded-xl border border-[var(--a-side)] bg-[var(--accent-soft)] p-3 flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                  Active Track · {activeTrackName}
+                </div>
+                <div className="text-xs text-[var(--ink-2)] mt-0.5">
+                  Viewing topic {activeTrackDone} of {activeTrackTotal}
+                </div>
+              </div>
+              <div className="text-base font-bold font-mono text-[var(--accent)]">
+                {activeTrackDone}/{activeTrackTotal}
+              </div>
+            </div>
+          )}
+
           {/* Top Stats */}
           <div className="grid grid-cols-3 gap-2.5">
             <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3">

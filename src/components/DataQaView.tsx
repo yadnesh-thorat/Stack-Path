@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DataQaTopic } from '../data/dataAndQa';
 import { getDataQaExtra } from '../data/dataQaPractice';
+import { runPythonCode } from '../utils/pyodideRunner';
 import { AskChatGptButton } from './AskChatGptButton';
 import { BookmarkNotesBar } from './BookmarkNotesBar';
 
@@ -68,34 +69,9 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
   const handleRun = async () => {
     setRunning(true);
     setOutput(null);
-    try {
-      const res = await fetch('/api/run-python', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: draft }),
-      });
-      const ct = res.headers.get('content-type') || '';
-      if (!res.ok || !ct.includes('application/json')) {
-        setOutput({
-          text: `Python execution endpoint unavailable (HTTP ${res.status}). Run locally with \`npm run dev\` for live Python stdout.`,
-          isErr: true,
-        });
-        return;
-      }
-      const data = await res.json();
-      if (data.ok) {
-        setOutput({ text: data.stdout || '(No stdout — add print() to inspect)', isErr: false });
-      } else {
-        setOutput({ text: data.stderr || 'Execution error', isErr: true });
-      }
-    } catch {
-      setOutput({
-        text: 'Python execution requires the local dev server (`npm run dev`).',
-        isErr: true,
-      });
-    } finally {
-      setRunning(false);
-    }
+    const res = await runPythonCode(draft);
+    setOutput(res);
+    setRunning(false);
   };
 
   const maxChartVal = Math.max(...extra.chartData.map((d) => d.value), 1);
@@ -439,15 +415,37 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <textarea
-              className="code-editor"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              spellCheck={false}
-              aria-label="Python code editor"
-              placeholder="Write or edit Python code here..."
-              style={{ flex: 'none', height: 190, maxHeight: 240 }}
-            />
+            <div style={{ display: 'flex', background: 'var(--code-bg)', height: 190, maxHeight: 240, overflow: 'hidden' }}>
+              <div
+                aria-hidden="true"
+                style={{
+                  padding: '12px 0',
+                  minWidth: 34,
+                  textAlign: 'right',
+                  userSelect: 'none',
+                  fontFamily: 'var(--mono)',
+                  fontSize: 12,
+                  lineHeight: 1.6,
+                  color: '#636366',
+                  borderRight: '1px solid var(--code-line)',
+                  paddingRight: 8,
+                  overflow: 'hidden',
+                }}
+              >
+                {draft.split('\n').map((_, idx) => (
+                  <div key={idx}>{idx + 1}</div>
+                ))}
+              </div>
+              <textarea
+                className="code-editor"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                spellCheck={false}
+                aria-label="Python code editor"
+                placeholder="Write or edit Python code here..."
+                style={{ flex: 1, height: '100%', paddingLeft: 10, lineHeight: 1.6 }}
+              />
+            </div>
             <div className="run-bar">
               <button
                 type="button"

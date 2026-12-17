@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Check, Copy, MessageSquareText, Play, RotateCcw } from 'lucide-react';
 import { Language } from '../types';
 import { explainCodeLine } from '../utils/lineExplain';
+import { runPythonCode } from '../utils/pyodideRunner';
 
 interface CodePanelProps {
   code: string;
@@ -50,29 +51,9 @@ export const CodePanel: React.FC<CodePanelProps> = ({
       setRunning(false);
       return;
     }
-    try {
-      const res = await fetch('/api/run-python', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: draft }),
-      });
-      if (!res.ok) {
-        throw new Error('Python runner endpoint unavailable in static preview');
-      }
-      const data = await res.json();
-      if (data.ok) {
-        setOutput({ text: data.stdout || '(No stdout — add print() to inspect)', isErr: false });
-      } else {
-        setOutput({ text: data.stderr || 'Execution error', isErr: true });
-      }
-    } catch {
-      setOutput({
-        text: 'Local Python runner requires `npm run dev` server. Use Trace mode to step through!',
-        isErr: true,
-      });
-    } finally {
-      setRunning(false);
-    }
+    const res = await runPythonCode(draft);
+    setOutput(res);
+    setRunning(false);
   };
 
   const lines = activeSource.split('\n');
