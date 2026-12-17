@@ -52,9 +52,9 @@ export const AskChatGptButton: React.FC<AskChatGptButtonProps> = ({
         gap: 6,
         padding: compact ? '4px 9px' : '5px 11px',
         borderRadius: 8,
-        border: '1px solid var(--b-side)',
-        background: 'var(--b-soft)',
-        color: 'var(--b-ink)',
+        border: '1px solid var(--line-2)',
+        background: 'var(--surface)',
+        color: 'var(--ink)',
         fontSize: 12,
         fontWeight: 600,
         textDecoration: 'none',
@@ -62,7 +62,7 @@ export const AskChatGptButton: React.FC<AskChatGptButtonProps> = ({
         whiteSpace: 'nowrap',
       }}
     >
-      <Sparkles size={13} />
+      <Sparkles size={13} style={{ color: 'var(--accent)' }} />
       <span>Ask ChatGPT</span>
     </a>
   );

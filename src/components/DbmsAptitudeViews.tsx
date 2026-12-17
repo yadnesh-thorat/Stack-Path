@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calculator, ChevronLeft, ChevronRight, Database, Lightbulb, Sparkles } from 'lucide-react';
+import { Calculator, Database, Lightbulb, Sparkles } from 'lucide-react';
 import { DbmsTopic } from '../data/dbmsTopics';
 import { AptitudeTopic } from '../data/aptitudeTopics';
 import { AskChatGptButton } from './AskChatGptButton';
@@ -293,15 +293,6 @@ export const DbmsView: React.FC<DbmsViewProps> = ({
             {renderInline(topic.interviewTip)}
           </div>
         </div>
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 6 }}>
-          <button className="speed-btn" disabled={!hasPrev} onClick={onPrev} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <ChevronLeft size={14} /> Previous
-          </button>
-          <button className="speed-btn" disabled={!hasNext} onClick={onNext} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            Next <ChevronRight size={14} />
-          </button>
-        </div>
       </section>
 
       <section className="py-pane" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -456,15 +447,6 @@ export const AptitudeView: React.FC<AptitudeViewProps> = ({
               </li>
             ))}
           </ul>
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 6 }}>
-          <button className="speed-btn" disabled={!hasPrev} onClick={onPrev} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <ChevronLeft size={14} /> Previous
-          </button>
-          <button className="speed-btn" disabled={!hasNext} onClick={onNext} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            Next <ChevronRight size={14} />
-          </button>
         </div>
       </section>
 

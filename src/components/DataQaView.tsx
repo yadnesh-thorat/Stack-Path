@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   BarChart3,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   FlaskConical,
   Lightbulb,
@@ -13,23 +11,28 @@ import {
 import { DataQaTopic } from '../data/dataAndQa';
 import { getDataQaExtra } from '../data/dataQaPractice';
 import { AskChatGptButton } from './AskChatGptButton';
+import { BookmarkNotesBar } from './BookmarkNotesBar';
 
 interface DataQaViewProps {
   topic: DataQaTopic;
-  hasPrev: boolean;
-  hasNext: boolean;
-  onPrev: () => void;
-  onNext: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  onPrev?: () => void;
+  onNext?: () => void;
   renderInline: (text: string) => React.ReactNode;
+  bookmarked?: boolean;
+  onToggleBookmark?: () => void;
+  note?: string;
+  onChangeNote?: (val: string) => void;
 }
 
 export const DataQaView: React.FC<DataQaViewProps> = ({
   topic,
-  hasPrev,
-  hasNext,
-  onPrev,
-  onNext,
   renderInline,
+  bookmarked = false,
+  onToggleBookmark,
+  note = '',
+  onChangeNote,
 }) => {
   const extra = getDataQaExtra(topic.id, topic.track, topic.title, topic.code);
   const [tab, setTab] = useState<'code' | 'try'>('code');
@@ -37,12 +40,13 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
   const [copied, setCopied] = useState(false);
   const [running, setRunning] = useState(false);
   const [output, setOutput] = useState<{ text: string; isErr: boolean } | null>(null);
-  const [activeQIdx, setActiveQIdx] = useState<number>(0);
+  const [activeQIdx, setActiveQIdx] = useState<number | null>(null);
+  const editorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setDraft(topic.code);
     setOutput(null);
-    setActiveQIdx(0);
+    setActiveQIdx(null);
   }, [topic.id, topic.code]);
 
   const levelClass =
@@ -61,24 +65,30 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
   const handleRun = async () => {
     setRunning(true);
     setOutput(null);
-    const activeQ = extra.questions[activeQIdx];
     try {
       const res = await fetch('/api/run-python', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: draft }),
       });
-      if (!res.ok) throw new Error('Static preview');
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) {
+        setOutput({
+          text: `Python execution endpoint unavailable (HTTP ${res.status}). Run locally with \`npm run dev\` for live Python stdout.`,
+          isErr: true,
+        });
+        return;
+      }
       const data = await res.json();
       if (data.ok) {
-        setOutput({ text: data.stdout || '(No stdout — add print())', isErr: false });
+        setOutput({ text: data.stdout || '(No stdout — add print() to inspect)', isErr: false });
       } else {
         setOutput({ text: data.stderr || 'Execution error', isErr: true });
       }
     } catch {
       setOutput({
-        text: activeQ?.expectedOutput || 'Executed in preview mode. Use local `npm run dev` with Python/pandas installed for live stdout.',
-        isErr: false,
+        text: 'Python execution requires the local dev server (`npm run dev`).',
+        isErr: true,
       });
     } finally {
       setRunning(false);
@@ -89,7 +99,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
 
   return (
     <div className="py-view">
-      {/* Left: Theory + Predefined Question Set (Basic -> Advanced) */}
+      {/* Left: Core Concepts + Practice Question Set + Interview One-Liners */}
       <section className="py-pane">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
@@ -121,9 +131,18 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
           {topic.title.replace(/`/g, '')}
         </h1>
 
-        <div className="narrative-box" style={{ marginTop: 4, fontSize: 14, lineHeight: 1.6 }}>
+        <p className="py-prose" style={{ margin: 0, fontSize: 14, color: 'var(--ink-2)', lineHeight: 1.6 }}>
           {renderInline(topic.summary)}
-        </div>
+        </p>
+
+        {onToggleBookmark && onChangeNote && (
+          <BookmarkNotesBar
+            bookmarked={bookmarked}
+            onToggleBookmark={onToggleBookmark}
+            note={note}
+            onChangeNote={onChangeNote}
+          />
+        )}
 
         <div
           style={{
@@ -134,7 +153,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
           }}
         >
           <div style={{ fontSize: 12, fontWeight: 700, marginBottom: 8, color: 'var(--ink)' }}>
-            Key Points (Basic → Advanced)
+            Core Concepts
           </div>
           <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 7 }}>
             {topic.keyPoints.map((pt, i) => (
@@ -145,7 +164,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
           </ul>
         </div>
 
-        {/* Predefined Practice Question Set */}
+        {/* Practice Questions (Basic -> Advanced) */}
         <div
           style={{
             border: '1px solid var(--line)',
@@ -166,14 +185,14 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
               color: 'var(--accent)',
             }}
           >
-            Practice Question Set · Basic → Advanced ({extra.questions.length})
+            Practice Questions · Basic → Advanced ({extra.questions.length})
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {extra.questions.map((q, idx) => (
               <div
                 key={idx}
                 style={{
-                  padding: '10px 12px',
+                  padding: '11px 13px',
                   borderTop: idx === 0 ? 'none' : '1px solid var(--line)',
                   background: activeQIdx === idx ? 'var(--accent-soft)' : 'transparent',
                   display: 'flex',
@@ -196,9 +215,11 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                       setDraft(q.starterCode);
                       setTab('try');
                       setOutput(null);
+                      setTimeout(() => {
+                        editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 40);
                     }}
-                    className="speed-btn"
-                    style={{ fontSize: 11, padding: '3px 8px', cursor: 'pointer' }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--line-2)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] text-[11.5px] font-semibold cursor-pointer transition-colors"
                   >
                     Load in Try Editor →
                   </button>
@@ -215,13 +236,12 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
                     fontSize: 11.5,
                     color: 'var(--b-ink)',
                     background: 'var(--surface-2)',
-                    border: '1px solid var(--line)',
                     borderRadius: 6,
                     padding: '6px 8px',
                     whiteSpace: 'pre-wrap',
                   }}
                 >
-                  <strong>Result:</strong>{'\n'}{q.expectedOutput}
+                  <strong>Expected Result:</strong>{'\n'}{q.expectedOutput}
                 </div>
               </div>
             ))}
@@ -288,37 +308,10 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
             {renderInline(topic.tip)}
           </div>
         </div>
-
-        <div
-          style={{
-            marginTop: 'auto',
-            paddingTop: 12,
-            borderTop: '1px solid var(--line)',
-            display: 'flex',
-            justifyContent: 'space-between',
-          }}
-        >
-          <button
-            className="top-pill"
-            disabled={!hasPrev}
-            onClick={onPrev}
-            style={{ cursor: hasPrev ? 'pointer' : 'not-allowed', opacity: hasPrev ? 1 : 0.4 }}
-          >
-            <ChevronLeft size={15} /> Previous
-          </button>
-          <button
-            className="top-pill"
-            disabled={!hasNext}
-            onClick={onNext}
-            style={{ cursor: hasNext ? 'pointer' : 'not-allowed', opacity: hasNext ? 1 : 0.4 }}
-          >
-            Next <ChevronRight size={15} />
-          </button>
-        </div>
       </section>
 
       {/* Right: Graph Visual + Interactive Try & Run Editor */}
-      <section className="card code-card" style={{ minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+      <section ref={editorRef} className="card code-card" style={{ minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         {/* Graph / Chart Visual */}
         <div
           style={{
@@ -349,7 +342,7 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
               {extra.chartData.map((d, idx) => {
                 const barColor =
                   d.tone === 'ok' ? 'var(--b)' : d.tone === 'warn' ? 'var(--c)' : 'var(--accent)';
-                const widthPct = Math.max(8, Math.round((d.value / maxChartVal) * 100));
+                const widthPct = Math.max(2, Math.round((d.value / maxChartVal) * 100));
                 return (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12 }}>
                     <span style={{ width: 115, flex: 'none', fontWeight: 600, color: 'var(--ink-2)' }}>
@@ -428,30 +421,37 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
         </div>
 
         {tab === 'code' ? (
-          <div className="code" style={{ flex: 1, padding: '14px 16px', whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
-            {topic.code}
+          <div className="code" style={{ padding: '10px 0', overflowY: 'auto' }}>
+            {topic.code.split('\n').map((line, i) => (
+              <div key={i + 1} className="code-line">
+                <span className="cnum">{i + 1}</span>
+                <span style={{ whiteSpace: 'pre-wrap' }}>{line || ' '}</span>
+              </div>
+            ))}
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
             <textarea
               className="code-editor"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               spellCheck={false}
-              style={{ minHeight: 140 }}
+              style={{ flex: 'none', height: 190, maxHeight: 240 }}
             />
             <div className="run-bar">
               <button
-                className="speed-btn"
+                type="button"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--line-2)] text-[var(--ink-2)] text-xs font-semibold cursor-pointer"
                 onClick={() => {
                   setDraft(topic.code);
                   setOutput(null);
+                  setActiveQIdx(null);
                 }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
               >
                 <RotateCcw size={12} /> Reset
               </button>
               <button
+                type="button"
                 className="play-btn"
                 onClick={handleRun}
                 disabled={running}
@@ -461,8 +461,13 @@ export const DataQaView: React.FC<DataQaViewProps> = ({
               </button>
             </div>
             {output && (
-              <div className={`run-output ${output.isErr ? 'err' : ''}`}>
-                {output.text}
+              <div style={{ borderTop: '1px solid var(--line)', background: 'var(--code-bg)', padding: '10px 14px' }}>
+                <div style={{ fontSize: 10.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: output.isErr ? '#fca5a5' : '#86efac', marginBottom: 4 }}>
+                  {output.isErr ? 'Runner Notice' : 'Output'}
+                </div>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: output.isErr ? '#fecaca' : '#34d399', whiteSpace: 'pre-wrap' }}>
+                  {output.text}
+                </div>
               </div>
             )}
           </div>

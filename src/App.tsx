@@ -814,6 +814,34 @@ export default function App() {
   const isSolved = solvedIds.has(lesson.id);
   const isLanguageTrack = mode === 'dsa' || mode === 'python' || mode === 'theory';
 
+  const trackProgress = useMemo(() => {
+    if (mode === 'dataqa') {
+      const idx = Math.max(1, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId) + 1);
+      return { done: idx, total: DATA_QA_TOPICS.length, label: `${idx}/${DATA_QA_TOPICS.length}`, pct: Math.round((idx / DATA_QA_TOPICS.length) * 100) };
+    }
+    if (mode === 'dbms') {
+      const idx = Math.max(1, DBMS_TOPICS.findIndex((d) => d.id === dbmsId) + 1);
+      return { done: idx, total: DBMS_TOPICS.length, label: `${idx}/${DBMS_TOPICS.length}`, pct: Math.round((idx / DBMS_TOPICS.length) * 100) };
+    }
+    if (mode === 'aptitude') {
+      const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
+      return { done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
+    }
+    if (mode === 'git') {
+      const idx = Math.max(1, GIT_QUESTIONS.findIndex((g) => g.id === gitQId) + 1);
+      return { done: idx, total: GIT_QUESTIONS.length, label: `${idx}/${GIT_QUESTIONS.length}`, pct: Math.round((idx / GIT_QUESTIONS.length) * 100) };
+    }
+    if (mode === 'jsreact' && jsReactSubMode === 'concepts') {
+      const idx = Math.max(1, JS_REACT_QUESTIONS.findIndex((j) => j.id === jsReactQId) + 1);
+      return { done: idx, total: JS_REACT_QUESTIONS.length, label: `${idx}/${JS_REACT_QUESTIONS.length}`, pct: Math.round((idx / JS_REACT_QUESTIONS.length) * 100) };
+    }
+    if (mode === 'dsa' && language === 'sql') {
+      const idx = Math.max(1, SQL_QUESTIONS.findIndex((s) => s.id === sqlQId) + 1);
+      return { done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
+    }
+    return { done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
+  }, [mode, language, jsReactSubMode, dataQaId, dbmsId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
+
   const navArrows = useMemo(() => {
     let canPrev = false;
     let canNext = false;
@@ -985,7 +1013,7 @@ export default function App() {
           >
             <span className="inline-flex items-center gap-2 truncate">
               <Search size={13.5} className="text-[var(--muted)] flex-none" />
-              <span className="truncate">Search topics, SQL, DBMS, Aptitude, Git...</span>
+              <span className="truncate">Search topics, SQL, DBMS, Git...</span>
             </span>
             <kbd className="text-[10.5px] font-mono px-1.5 py-0.5 rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] leading-none">
               ⌘K
@@ -1030,13 +1058,13 @@ export default function App() {
               type="button"
               onClick={() => setDashboardOpen(true)}
               className="top-pill progress-pill cursor-pointer hover:border-[var(--line-2)] transition-colors"
-              title={`${pct}% of ${LESSONS.length} DSA problems solved — click for Progress Dashboard`}
+              title={`Progress: ${trackProgress.label} (${trackProgress.pct}%) — click for Progress Dashboard`}
             >
               <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600 }}>
-                {solvedIds.size}/{LESSONS.length}
+                {trackProgress.label}
               </span>
               <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${pct}%` }} />
+                <div className="progress-fill" style={{ width: `${trackProgress.pct}%` }} />
               </div>
             </button>
 
@@ -1095,9 +1123,9 @@ export default function App() {
               onClick={() => setDashboardOpen(true)}
               className="top-pill text-xs font-semibold cursor-pointer hover:border-[var(--accent)]"
               style={{ fontFamily: 'var(--mono)', height: 30, padding: '0 8px' }}
-              title={`${pct}% of ${LESSONS.length} DSA problems solved — click for Progress Dashboard`}
+              title={`Progress: ${trackProgress.label} (${trackProgress.pct}%) — click for Progress Dashboard`}
             >
-              {solvedIds.size}/{LESSONS.length}
+              {trackProgress.label}
             </button>
             <button
               className="icon-btn"
@@ -1164,7 +1192,7 @@ export default function App() {
                     : mode === 'interview'
                       ? 'Search System Design, CN, OS, Behavioral...'
                       : mode === 'dataqa'
-                        ? 'Search Data Science, Pandas, Playwright, QA...'
+                        ? 'Search DS, ML & QA topics...'
                         : mode === 'os'
                           ? 'Search OS, Scheduling, Deadlocks, Classic Coding...'
                           : mode === 'dbms'
@@ -1512,6 +1540,7 @@ export default function App() {
                             const items = DATA_QA_TOPICS.filter(
                               (d) =>
                                 d.track === trk &&
+                                (!savedOnly || bookmarks.has(`dataqa:${d.id}`)) &&
                                 (!searchQuery.trim() ||
                                   d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                   d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -2319,14 +2348,19 @@ export default function App() {
 
         {mode === 'dataqa' && (() => {
           const idx = Math.max(0, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId));
+          const topic = DATA_QA_TOPICS[idx] || DATA_QA_TOPICS[0];
           return (
             <DataQaView
-              topic={DATA_QA_TOPICS[idx] || DATA_QA_TOPICS[0]}
+              topic={topic}
               hasPrev={idx > 0}
               hasNext={idx < DATA_QA_TOPICS.length - 1}
               onPrev={() => setDataQaId(DATA_QA_TOPICS[idx - 1].id)}
               onNext={() => setDataQaId(DATA_QA_TOPICS[idx + 1].id)}
               renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`dataqa:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`dataqa:${topic.id}`)}
+              note={notes[`dataqa:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`dataqa:${topic.id}`, val)}
             />
           );
         })()}

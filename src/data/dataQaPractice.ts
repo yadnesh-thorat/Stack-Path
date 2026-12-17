@@ -82,8 +82,8 @@ print("Outliers:", s[s > q3 + 1.5 * iqr].tolist())`,
     chartType: 'bar',
     chartData: [
       { label: 'Python for-loop', value: 100, display: '~120 ms', tone: 'warn' },
-      { label: 'List Comp', value: 55, display: '~65 ms', tone: 'accent' },
-      { label: 'NumPy Vector', value: 4, display: '~3 ms', tone: 'ok' },
+      { label: 'List Comp', value: 54, display: '~65 ms', tone: 'accent' },
+      { label: 'NumPy Vector', value: 2.5, display: '~3 ms', tone: 'ok' },
     ],
     chartCaption: 'NumPy C-contiguous SIMD vectorization runs ~40x faster than Python loops.',
     oneLiners: [
