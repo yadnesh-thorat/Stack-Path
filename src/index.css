@@ -128,7 +128,7 @@ button {
 }
 
 .topbar {
-  height: 54px;
+  height: 52px;
   flex: none;
   background: var(--glass);
   backdrop-filter: saturate(180%) blur(20px);
@@ -138,10 +138,16 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 16px;
+  padding: 0 14px;
   position: sticky;
   top: 0;
   z-index: 20;
+}
+
+@media (min-width: 1024px) {
+  .search-pill.hide-desktop-search {
+    display: none;
+  }
 }
 
 button:focus-visible,
@@ -291,6 +297,29 @@ textarea:focus-visible {
   cursor: pointer;
   color: var(--ink-2);
   transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.icon-btn-ghost {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.icon-btn-ghost:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.icon-btn-ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -1350,6 +1379,28 @@ textarea:focus-visible {
     width: 100% !important;
     overflow-x: hidden;
     overflow-wrap: anywhere;
+  }
+
+  .py-pane pre,
+  .py-pane table,
+  .center pre,
+  .right pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .narrative-box,
+  .py-prose,
+  .card,
+  .step-card,
+  .viz-panel {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .viz-panel {
+    overflow-x: auto;
   }
 
   .py-pane pre,

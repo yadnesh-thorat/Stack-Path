@@ -916,32 +916,36 @@ export default function App() {
     <div className="studio-shell">
       {/* Top Bar */}
       <header className="topbar">
+        {/* Left: Sidebar Toggle + LayerUp Brand */}
         <div className="brand">
           <button
-            className="icon-btn sidebar-toggle-btn"
+            className="icon-btn-ghost sidebar-toggle-btn"
             onClick={() => setSidebarOpen((o) => !o)}
             title={sidebarOpen ? 'Close menu / sidebar' : 'Open menu / sidebar'}
             aria-label={sidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={sidebarOpen}
           >
             <span className="mobile-only-icon">
-              {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
+              {sidebarOpen ? <X size={17} /> : <Menu size={17} />}
             </span>
             <span className="desktop-only-icon">
               <PanelLeft size={16} />
             </span>
           </button>
-          <img
-            src="/logo.png"
-            alt="LayerUp logo"
-            width={32}
-            height={32}
-            style={{ borderRadius: 7, flex: 'none', display: 'block', objectFit: 'contain' }}
-          />
-          <div className="brand-name">LayerUp</div>
+          <span className="hidden lg:block h-4 w-px bg-[var(--line)]" aria-hidden="true" />
+          <div className="flex items-center gap-2">
+            <img
+              src="/logo.png"
+              alt="LayerUp logo"
+              width={26}
+              height={26}
+              className="rounded-md flex-none block object-contain"
+            />
+            <div className="brand-name text-[14.5px] font-bold tracking-tight">LayerUp</div>
+          </div>
         </div>
 
-        {/* Center Mode Switcher (for Python / Java / SQL) or Center Search Bar */}
+        {/* Center: Mode Switcher (Language Tracks) or Sleek Command Search Bar */}
         {isLanguageTrack ? (
           <nav className="mode-tabs" aria-label="Workspace modes">
             <button
@@ -977,29 +981,32 @@ export default function App() {
             type="button"
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
-            className="hidden lg:flex flex-1 max-w-sm xl:max-w-md mx-2 items-center justify-between gap-3 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--muted)] text-xs cursor-pointer transition-colors"
+            className="hidden lg:flex flex-1 max-w-sm xl:max-w-md mx-3 items-center justify-between gap-3 h-8 px-3 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] hover:border-[var(--line-2)] hover:bg-[var(--surface)] text-[var(--muted)] text-[12.5px] cursor-pointer transition-colors"
           >
             <span className="inline-flex items-center gap-2 truncate">
-              <Search size={14} className="text-[var(--accent)] flex-none" />
-              <span className="truncate">Search DSA, SQL, DBMS, Aptitude, Git...</span>
+              <Search size={13.5} className="text-[var(--muted)] flex-none" />
+              <span className="truncate">Search topics, SQL, DBMS, Aptitude, Git...</span>
             </span>
-            <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--muted)]">⌘K</kbd>
+            <kbd className="text-[10.5px] font-mono px-1.5 py-0.5 rounded border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] leading-none">
+              ⌘K
+            </kbd>
           </button>
         )}
 
-        <div className="top-nav flex items-center gap-1.5 sm:gap-2">
+        {/* Right: Logically Grouped Workspace Controls */}
+        <div className="top-nav flex items-center gap-1.5">
           <button
-            className={`top-pill search-pill ${!isLanguageTrack ? 'lg:hidden' : ''}`}
+            className={`top-pill search-pill ${!isLanguageTrack ? 'hide-desktop-search' : ''}`}
             onClick={() => setGlobalSearchOpen(true)}
             title="Search across all tracks (Ctrl+K)"
             style={{ cursor: 'pointer', gap: 6, color: 'var(--muted)', whiteSpace: 'nowrap' }}
           >
-            <Search size={14} style={{ color: 'var(--accent)' }} />
-            <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden md:inline">⌘K</kbd>
+            <Search size={13.5} style={{ color: 'var(--accent)' }} />
+            <span className="hidden sm:inline text-[12.5px]">Search</span>
+            <kbd className="hidden md:inline text-[10.5px] font-mono">⌘K</kbd>
           </button>
 
-          {/* Clean Custom Track Selector */}
+          {/* Track Selector */}
           <TrackDropdown
             value={isLanguageTrack ? language : mode}
             onChange={(v) => {
@@ -1013,14 +1020,16 @@ export default function App() {
             }}
           />
 
-          {/* Desktop-only Timer, Progress & Arrows */}
-          <div className="hidden lg:flex items-center gap-2">
+          {/* Desktop-only Timer, Progress & Segmented Arrows */}
+          <div className="hidden lg:flex items-center gap-1.5">
             <MockTimerPill onPickRandom={handlePickRandom} />
+
+            <span className="h-4 w-px bg-[var(--line)] mx-0.5" aria-hidden="true" />
 
             <button
               type="button"
               onClick={() => setDashboardOpen(true)}
-              className="top-pill progress-pill cursor-pointer hover:border-[var(--accent)] transition-colors"
+              className="top-pill progress-pill cursor-pointer hover:border-[var(--line-2)] transition-colors"
               title={`${pct}% of ${LESSONS.length} DSA problems solved — click for Progress Dashboard`}
             >
               <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600 }}>
@@ -1031,26 +1040,35 @@ export default function App() {
               </div>
             </button>
 
-            <button
-              className="icon-btn"
-              disabled={!navArrows.canPrev}
-              onClick={navArrows.onPrevItem}
-              title="Previous question / topic"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              className="icon-btn"
-              disabled={!navArrows.canNext}
-              onClick={navArrows.onNextItem}
-              title="Next question / topic"
-            >
-              <ChevronRight size={16} />
-            </button>
+            <div className="inline-flex items-center h-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
+              <button
+                type="button"
+                className="w-7 h-full grid place-items-center text-[var(--ink-2)] hover:bg-[var(--surface-2)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer border-0 bg-transparent transition-colors"
+                disabled={!navArrows.canPrev}
+                onClick={navArrows.onPrevItem}
+                title="Previous question / topic"
+                aria-label="Previous question or topic"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <span className="w-px h-4 bg-[var(--line)]" aria-hidden="true" />
+              <button
+                type="button"
+                className="w-7 h-full grid place-items-center text-[var(--ink-2)] hover:bg-[var(--surface-2)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer border-0 bg-transparent transition-colors"
+                disabled={!navArrows.canNext}
+                onClick={navArrows.onNextItem}
+                title="Next question / topic"
+                aria-label="Next question or topic"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
           </div>
 
+          <span className="hidden lg:block h-4 w-px bg-[var(--line)] mx-0.5" aria-hidden="true" />
+
           <button
-            className="icon-btn"
+            className="icon-btn-ghost"
             onClick={() => setGuideOpen(true)}
             title="How LayerUp works"
             aria-label="How LayerUp works"
@@ -1059,7 +1077,7 @@ export default function App() {
           </button>
 
           <button
-            className="icon-btn"
+            className="icon-btn-ghost"
             onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
             title="Toggle light/dark theme"
             aria-label="Toggle light or dark theme"
@@ -1153,13 +1171,13 @@ export default function App() {
                             ? 'Search DBMS: ACID, Normalization, B+Tree, Locks...'
                             : mode === 'aptitude'
                               ? 'Search Aptitude tricks & formulas...'
-                          : mode === 'git'
-                            ? 'Search 50 Git questions...'
-                            : language === 'java'
-                              ? 'Search Java concepts...'
-                              : language === 'sql'
-                                ? 'Search SQL concepts...'
-                                : 'Search Python concepts...'
+                              : mode === 'git'
+                                ? 'Search 50 Git questions...'
+                                : language === 'java'
+                                  ? 'Search Java concepts...'
+                                  : language === 'sql'
+                                    ? 'Search SQL concepts...'
+                                    : 'Search Python concepts...'
             }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1169,22 +1187,20 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSavedOnly(false)}
-              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors ${
-                !savedOnly
-                  ? 'bg-[var(--accent-soft)] border-[var(--a-side)] text-[var(--a-ink)]'
-                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
-              }`}
+              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer transition-colors ${!savedOnly
+                ? 'bg-[var(--accent-soft)] border-[var(--a-side)] text-[var(--a-ink)]'
+                : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
+                }`}
             >
               All Topics
             </button>
             <button
               type="button"
               onClick={() => setSavedOnly(true)}
-              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer inline-flex items-center justify-center gap-1 transition-colors ${
-                savedOnly
-                  ? 'bg-[var(--c-soft)] border-[var(--c)] text-[var(--c-ink)]'
-                  : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
-              }`}
+              className={`flex-1 py-1 px-2 rounded-md text-[11px] font-semibold border cursor-pointer inline-flex items-center justify-center gap-1 transition-colors ${savedOnly
+                ? 'bg-[var(--c-soft)] border-[var(--c)] text-[var(--c-ink)]'
+                : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--muted)]'
+                }`}
             >
               <Bookmark size={11} fill={savedOnly ? 'currentColor' : 'none'} />
               <span>Saved ({bookmarks.size})</span>
@@ -1492,129 +1508,32 @@ export default function App() {
                           );
                         })
                         : mode === 'dataqa'
-                      ? (['Data Analysis', 'Data Science & ML', 'Automation Testing'] as const).map((trk) => {
-                        const items = DATA_QA_TOPICS.filter(
-                          (d) =>
-                            d.track === trk &&
-                            (!searchQuery.trim() ||
-                              d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                        );
-                        if (items.length === 0) return null;
-                        return (
-                          <div key={trk} className="chap open" style={{ marginBottom: 6 }}>
-                            <div className="day-label" style={{ paddingLeft: 6 }}>
-                              {trk} ({items.length})
-                            </div>
-                            <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                              {items.map((d) => (
-                                <li key={d.id}>
-                                  <button
-                                    className={d.id === dataQaId ? 'on' : ''}
-                                    onClick={() => setDataQaId(d.id)}
-                                  >
-                                    <FlaskConical
-                                      size={13}
-                                      style={{
-                                        flex: 'none',
-                                        color: d.id === dataQaId ? 'var(--accent)' : 'var(--muted)',
-                                      }}
-                                    />
-                                    <span
-                                      style={{
-                                        flex: 1,
-                                        overflow: 'hidden',
-                                        textOverflow: 'ellipsis',
-                                        whiteSpace: 'nowrap',
-                                      }}
-                                    >
-                                      {d.id}. {cleanTitle(d.title)}
-                                    </span>
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        );
-                      })
-                      : mode === 'interview'
-                        ? Array.from(new Set(INTERVIEW_TOPICS.map((t) => t.category))).map((cat) => {
-                          const items = INTERVIEW_TOPICS.filter(
-                            (t) =>
-                              t.category === cat &&
-                              (!searchQuery.trim() ||
-                                t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                t.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                          );
-                          if (items.length === 0) return null;
-                          return (
-                            <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
-                              <div className="day-label" style={{ paddingLeft: 6 }}>
-                                {cat}
-                              </div>
-                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                {items.map((t) => (
-                                  <li key={t.id}>
-                                    <button
-                                      className={t.id === interviewId ? 'on' : ''}
-                                      onClick={() => setInterviewId(t.id)}
-                                    >
-                                      <Briefcase
-                                        size={13}
-                                        style={{
-                                          flex: 'none',
-                                          color: t.id === interviewId ? 'var(--accent)' : 'var(--muted)',
-                                        }}
-                                      />
-                                      <span
-                                        style={{
-                                          flex: 1,
-                                          overflow: 'hidden',
-                                          textOverflow: 'ellipsis',
-                                          whiteSpace: 'nowrap',
-                                        }}
-                                      >
-                                        {t.id}. {cleanTitle(t.title)}
-                                      </span>
-                                    </button>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          );
-                        })
-                        : mode === 'jsreact'
-                          ? Array.from(new Set(JS_REACT_QUESTIONS.map((j) => j.part))).map((partName) => {
-                            const items = JS_REACT_QUESTIONS.filter(
-                              (j) =>
-                                j.part === partName &&
-                                (!savedOnly || bookmarks.has(`jsreact:${j.id}`)) &&
+                          ? (['Data Analysis', 'Data Science & ML', 'Automation Testing'] as const).map((trk) => {
+                            const items = DATA_QA_TOPICS.filter(
+                              (d) =>
+                                d.track === trk &&
                                 (!searchQuery.trim() ||
-                                  j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                  j.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                  d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
                             );
                             if (items.length === 0) return null;
                             return (
-                              <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                              <div key={trk} className="chap open" style={{ marginBottom: 6 }}>
                                 <div className="day-label" style={{ paddingLeft: 6 }}>
-                                  {partName}
+                                  {trk} ({items.length})
                                 </div>
                                 <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                  {items.map((j) => (
-                                    <li key={j.id}>
+                                  {items.map((d) => (
+                                    <li key={d.id}>
                                       <button
-                                        className={j.id === activeJsReactQ.id ? 'on' : ''}
-                                        onClick={() => {
-                                          setJsReactQId(j.id);
-                                          setJsReactStepIdx(0);
-                                          setJsReactPlaying(false);
-                                        }}
+                                        className={d.id === dataQaId ? 'on' : ''}
+                                        onClick={() => setDataQaId(d.id)}
                                       >
-                                        <Code2
+                                        <FlaskConical
                                           size={13}
                                           style={{
                                             flex: 'none',
-                                            color: j.id === activeJsReactQ.id ? 'var(--accent)' : 'var(--muted)',
+                                            color: d.id === dataQaId ? 'var(--accent)' : 'var(--muted)',
                                           }}
                                         />
                                         <span
@@ -1625,7 +1544,7 @@ export default function App() {
                                             whiteSpace: 'nowrap',
                                           }}
                                         >
-                                          {j.id}. {cleanTitle(j.title)}
+                                          {d.id}. {cleanTitle(d.title)}
                                         </span>
                                       </button>
                                     </li>
@@ -1634,38 +1553,33 @@ export default function App() {
                               </div>
                             );
                           })
-                          : mode === 'git'
-                            ? Array.from(new Set(GIT_QUESTIONS.map((g) => g.part))).map((partName) => {
-                              const items = GIT_QUESTIONS.filter(
-                                (g) =>
-                                  g.part === partName &&
-                                  (!savedOnly || bookmarks.has(`git:${g.id}`)) &&
+                          : mode === 'interview'
+                            ? Array.from(new Set(INTERVIEW_TOPICS.map((t) => t.category))).map((cat) => {
+                              const items = INTERVIEW_TOPICS.filter(
+                                (t) =>
+                                  t.category === cat &&
                                   (!searchQuery.trim() ||
-                                    g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                    g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                    t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    t.summary.toLowerCase().includes(searchQuery.toLowerCase()))
                               );
                               if (items.length === 0) return null;
                               return (
-                                <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
                                   <div className="day-label" style={{ paddingLeft: 6 }}>
-                                    {partName}
+                                    {cat}
                                   </div>
                                   <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                    {items.map((g) => (
-                                      <li key={g.id}>
+                                    {items.map((t) => (
+                                      <li key={t.id}>
                                         <button
-                                          className={g.id === activeGitQ.id ? 'on' : ''}
-                                          onClick={() => {
-                                            setGitQId(g.id);
-                                            setGitStepIdx(0);
-                                            setGitPlaying(false);
-                                          }}
+                                          className={t.id === interviewId ? 'on' : ''}
+                                          onClick={() => setInterviewId(t.id)}
                                         >
-                                          <GitBranch
+                                          <Briefcase
                                             size={13}
                                             style={{
                                               flex: 'none',
-                                              color: g.id === activeGitQ.id ? 'var(--accent)' : 'var(--muted)',
+                                              color: t.id === interviewId ? 'var(--accent)' : 'var(--muted)',
                                             }}
                                           />
                                           <span
@@ -1676,7 +1590,7 @@ export default function App() {
                                               whiteSpace: 'nowrap',
                                             }}
                                           >
-                                            {g.id}. {cleanTitle(g.title)}
+                                            {t.id}. {cleanTitle(t.title)}
                                           </span>
                                         </button>
                                       </li>
@@ -1685,123 +1599,225 @@ export default function App() {
                                 </div>
                               );
                             })
-                            : language === 'sql' ? (
-                            <div className="chap open" style={{ marginBottom: 8 }}>
-                              <div className="day-label" style={{ paddingLeft: 6 }}>
-                                SQL Theory ({SQL_THEORY.length})
-                              </div>
-                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                {SQL_THEORY.filter(
-                                  (t) =>
-                                    !searchQuery.trim() ||
-                                    t.question.toLowerCase().includes(searchQuery.toLowerCase())
-                                ).map((t) => (
-                                  <li key={t.id}>
-                                    <button
-                                      className={selectedTheoryId === t.id ? 'on' : ''}
-                                      onClick={() => {
-                                        setTheoryTab('theory');
-                                        setSelectedTheoryId(t.id);
-                                      }}
-                                    >
-                                      <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
-                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                        {t.id - 200}. {cleanTitle(t.question)}
-                                      </span>
-                                    </button>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ) : (
-                            <>
-                              {language === 'java' && (
-                                <div className="chap open" style={{ marginBottom: 8 }}>
-                                  <div className="day-label" style={{ paddingLeft: 6 }}>
-                                    Java &amp; OOP Theory ({JAVA_OOP_THEORY.length})
+                            : mode === 'jsreact'
+                              ? Array.from(new Set(JS_REACT_QUESTIONS.map((j) => j.part))).map((partName) => {
+                                const items = JS_REACT_QUESTIONS.filter(
+                                  (j) =>
+                                    j.part === partName &&
+                                    (!savedOnly || bookmarks.has(`jsreact:${j.id}`)) &&
+                                    (!searchQuery.trim() ||
+                                      j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      j.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                );
+                                if (items.length === 0) return null;
+                                return (
+                                  <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                    <div className="day-label" style={{ paddingLeft: 6 }}>
+                                      {partName}
+                                    </div>
+                                    <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                      {items.map((j) => (
+                                        <li key={j.id}>
+                                          <button
+                                            className={j.id === activeJsReactQ.id ? 'on' : ''}
+                                            onClick={() => {
+                                              setJsReactQId(j.id);
+                                              setJsReactStepIdx(0);
+                                              setJsReactPlaying(false);
+                                            }}
+                                          >
+                                            <Code2
+                                              size={13}
+                                              style={{
+                                                flex: 'none',
+                                                color: j.id === activeJsReactQ.id ? 'var(--accent)' : 'var(--muted)',
+                                              }}
+                                            />
+                                            <span
+                                              style={{
+                                                flex: 1,
+                                                overflow: 'hidden',
+                                                textOverflow: 'ellipsis',
+                                                whiteSpace: 'nowrap',
+                                              }}
+                                            >
+                                              {j.id}. {cleanTitle(j.title)}
+                                            </span>
+                                          </button>
+                                        </li>
+                                      ))}
+                                    </ul>
                                   </div>
-                                  <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                    {JAVA_OOP_THEORY.filter(
-                                      (t) =>
-                                        !searchQuery.trim() ||
-                                        t.question.toLowerCase().includes(searchQuery.toLowerCase())
-                                    ).map((t) => (
-                                      <li key={t.id}>
-                                        <button
-                                          className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
-                                          onClick={() => {
-                                            setTheoryTab('theory');
-                                            setSelectedTheoryId(t.id);
-                                          }}
-                                        >
-                                          <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
-                                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                            {t.id - 100}. {cleanTitle(t.question)}
-                                          </span>
-                                        </button>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              )}
+                                );
+                              })
+                              : mode === 'git'
+                                ? Array.from(new Set(GIT_QUESTIONS.map((g) => g.part))).map((partName) => {
+                                  const items = GIT_QUESTIONS.filter(
+                                    (g) =>
+                                      g.part === partName &&
+                                      (!savedOnly || bookmarks.has(`git:${g.id}`)) &&
+                                      (!searchQuery.trim() ||
+                                        g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                        g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                  );
+                                  if (items.length === 0) return null;
+                                  return (
+                                    <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                      <div className="day-label" style={{ paddingLeft: 6 }}>
+                                        {partName}
+                                      </div>
+                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                        {items.map((g) => (
+                                          <li key={g.id}>
+                                            <button
+                                              className={g.id === activeGitQ.id ? 'on' : ''}
+                                              onClick={() => {
+                                                setGitQId(g.id);
+                                                setGitStepIdx(0);
+                                                setGitPlaying(false);
+                                              }}
+                                            >
+                                              <GitBranch
+                                                size={13}
+                                                style={{
+                                                  flex: 'none',
+                                                  color: g.id === activeGitQ.id ? 'var(--accent)' : 'var(--muted)',
+                                                }}
+                                              />
+                                              <span
+                                                style={{
+                                                  flex: 1,
+                                                  overflow: 'hidden',
+                                                  textOverflow: 'ellipsis',
+                                                  whiteSpace: 'nowrap',
+                                                }}
+                                              >
+                                                {g.id}. {cleanTitle(g.title)}
+                                              </span>
+                                            </button>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  );
+                                })
+                                : language === 'sql' ? (
+                                  <div className="chap open" style={{ marginBottom: 8 }}>
+                                    <div className="day-label" style={{ paddingLeft: 6 }}>
+                                      SQL Theory ({SQL_THEORY.length})
+                                    </div>
+                                    <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                      {SQL_THEORY.filter(
+                                        (t) =>
+                                          !searchQuery.trim() ||
+                                          t.question.toLowerCase().includes(searchQuery.toLowerCase())
+                                      ).map((t) => (
+                                        <li key={t.id}>
+                                          <button
+                                            className={selectedTheoryId === t.id ? 'on' : ''}
+                                            onClick={() => {
+                                              setTheoryTab('theory');
+                                              setSelectedTheoryId(t.id);
+                                            }}
+                                          >
+                                            <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
+                                            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                              {t.id - 200}. {cleanTitle(t.question)}
+                                            </span>
+                                          </button>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ) : (
+                                  <>
+                                    {language === 'java' && (
+                                      <div className="chap open" style={{ marginBottom: 8 }}>
+                                        <div className="day-label" style={{ paddingLeft: 6 }}>
+                                          Java &amp; OOP Theory ({JAVA_OOP_THEORY.length})
+                                        </div>
+                                        <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                          {JAVA_OOP_THEORY.filter(
+                                            (t) =>
+                                              !searchQuery.trim() ||
+                                              t.question.toLowerCase().includes(searchQuery.toLowerCase())
+                                          ).map((t) => (
+                                            <li key={t.id}>
+                                              <button
+                                                className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
+                                                onClick={() => {
+                                                  setTheoryTab('theory');
+                                                  setSelectedTheoryId(t.id);
+                                                }}
+                                              >
+                                                <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
+                                                <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                  {t.id - 100}. {cleanTitle(t.question)}
+                                                </span>
+                                              </button>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    )}
 
-                              <div className="chap open" style={{ marginBottom: 8 }}>
-                                <div className="day-label" style={{ paddingLeft: 6 }}>
-                                  Core &amp; DSA Theory ({ALL_THEORY_QA.length})
-                                </div>
-                                <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                  {ALL_THEORY_QA.filter(
-                                    (t) =>
-                                      !searchQuery.trim() ||
-                                      t.question.toLowerCase().includes(searchQuery.toLowerCase())
-                                  ).map((t) => (
-                                    <li key={t.id}>
-                                      <button
-                                        className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
-                                        onClick={() => {
-                                          setTheoryTab('theory');
-                                          setSelectedTheoryId(t.id);
-                                        }}
-                                      >
-                                        <BookOpen size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
-                                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                          {t.id}. {t.question}
-                                        </span>
-                                      </button>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
+                                    <div className="chap open" style={{ marginBottom: 8 }}>
+                                      <div className="day-label" style={{ paddingLeft: 6 }}>
+                                        Core &amp; DSA Theory ({ALL_THEORY_QA.length})
+                                      </div>
+                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                        {ALL_THEORY_QA.filter(
+                                          (t) =>
+                                            !searchQuery.trim() ||
+                                            t.question.toLowerCase().includes(searchQuery.toLowerCase())
+                                        ).map((t) => (
+                                          <li key={t.id}>
+                                            <button
+                                              className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
+                                              onClick={() => {
+                                                setTheoryTab('theory');
+                                                setSelectedTheoryId(t.id);
+                                              }}
+                                            >
+                                              <BookOpen size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
+                                              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                {t.id}. {t.question}
+                                              </span>
+                                            </button>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
 
-                              <div className="chap open">
-                                <div className="day-label" style={{ paddingLeft: 6 }}>
-                                  Practical Patterns ({PRACTICAL_SOLUTIONS.length})
-                                </div>
-                                <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                  {PRACTICAL_SOLUTIONS.filter(
-                                    (p) =>
-                                      !searchQuery.trim() ||
-                                      p.title.toLowerCase().includes(searchQuery.toLowerCase())
-                                  ).map((p) => (
-                                    <li key={p.id}>
-                                      <button
-                                        className={theoryTab === 'practical' && selectedPracticalId === p.id ? 'on' : ''}
-                                        onClick={() => {
-                                          setTheoryTab('practical');
-                                          setSelectedPracticalId(p.id);
-                                        }}
-                                      >
-                                        <Code2 size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
-                                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                          {p.id}. {p.title}
-                                        </span>
-                                      </button>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </>
-                          )}
+                                    <div className="chap open">
+                                      <div className="day-label" style={{ paddingLeft: 6 }}>
+                                        Practical Patterns ({PRACTICAL_SOLUTIONS.length})
+                                      </div>
+                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                        {PRACTICAL_SOLUTIONS.filter(
+                                          (p) =>
+                                            !searchQuery.trim() ||
+                                            p.title.toLowerCase().includes(searchQuery.toLowerCase())
+                                        ).map((p) => (
+                                          <li key={p.id}>
+                                            <button
+                                              className={theoryTab === 'practical' && selectedPracticalId === p.id ? 'on' : ''}
+                                              onClick={() => {
+                                                setTheoryTab('practical');
+                                                setSelectedPracticalId(p.id);
+                                              }}
+                                            >
+                                              <Code2 size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
+                                              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                {p.id}. {p.title}
+                                              </span>
+                                            </button>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  </>
+                                )}
           </div>
         </aside>
 
