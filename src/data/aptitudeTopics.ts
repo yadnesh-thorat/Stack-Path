@@ -1,3 +1,5 @@
+import extraQuestions from './aptitudeQuestions.json';
+
 export interface AptitudeFormula {
   name: string;
   formula: string;
@@ -20,7 +22,7 @@ export interface AptitudeTopic {
   examples: AptitudeExample[];
 }
 
-export const APTITUDE_TOPICS: AptitudeTopic[] = [
+const BASE_APTITUDE_TOPICS: AptitudeTopic[] = [
   {
     id: 1,
     category: '1. Numbers & Percentages',
@@ -329,3 +331,11 @@ export const APTITUDE_TOPICS: AptitudeTopic[] = [
     ],
   },
 ];
+
+export const APTITUDE_TOPICS: AptitudeTopic[] = BASE_APTITUDE_TOPICS.map((topic) => {
+  const extra = (extraQuestions as Record<string, AptitudeExample[]>)[String(topic.id)] || [];
+  return {
+    ...topic,
+    examples: [...topic.examples, ...extra],
+  };
+});
