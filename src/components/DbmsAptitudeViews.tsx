@@ -18,6 +18,132 @@ interface DbmsViewProps {
   onChangeNote: (val: string) => void;
 }
 
+interface DbmsVisualNode {
+  label: string;
+  sub?: string;
+  tone?: 'accent' | 'ok' | 'warn' | 'muted';
+}
+
+interface DbmsVisualConfig {
+  title: string;
+  flow: DbmsVisualNode[];
+  caption: string;
+}
+
+const DBMS_VISUALS: Record<number, DbmsVisualConfig> = {
+  1: {
+    title: 'Three-Schema Architecture',
+    flow: [
+      { label: 'External Level', sub: 'User Views / APIs', tone: 'accent' },
+      { label: 'Conceptual Level', sub: 'Tables & Constraints', tone: 'ok' },
+      { label: 'Internal Level', sub: 'B+Tree Pages on Disk', tone: 'muted' },
+    ],
+    caption: 'Logical & physical data independence decouple app queries from disk storage.',
+  },
+  2: {
+    title: 'Key Hierarchy & PK → FK Link',
+    flow: [
+      { label: 'Super Key', sub: '{id, email, name}', tone: 'muted' },
+      { label: 'Candidate Key', sub: 'Minimal: {id}, {email}', tone: 'accent' },
+      { label: 'Primary Key', sub: 'Chosen: id (NOT NULL)', tone: 'ok' },
+      { label: 'Foreign Key', sub: 'employees.dept_id → dept.id', tone: 'warn' },
+    ],
+    caption: 'Every Primary Key is a Candidate Key, and every Candidate Key is a Super Key.',
+  },
+  3: {
+    title: 'M:N Resolution via Junction Table',
+    flow: [
+      { label: 'Students', sub: 'student_id (PK)', tone: 'accent' },
+      { label: 'Enrollments', sub: '(student_id, course_id) PK', tone: 'ok' },
+      { label: 'Courses', sub: 'course_id (PK)', tone: 'accent' },
+    ],
+    caption: 'M:N relationships always decompose into two 1:N links through a bridge table.',
+  },
+  4: {
+    title: 'Normalization Pipeline',
+    flow: [
+      { label: '1NF', sub: 'Atomic cell values', tone: 'muted' },
+      { label: '2NF', sub: 'No partial key dep', tone: 'accent' },
+      { label: '3NF', sub: 'No transitive dep', tone: 'ok' },
+    ],
+    caption: 'Splitting emp_id → dept_id → dept_name into 2 tables removes update anomalies.',
+  },
+  5: {
+    title: 'BCNF vs Denormalization Trade-off',
+    flow: [
+      { label: 'OLTP (BCNF)', sub: 'Zero redundancy · Fast writes', tone: 'ok' },
+      { label: 'OLAP (Denormalized)', sub: 'Cached counts · Fast reads', tone: 'accent' },
+    ],
+    caption: 'Normalize for transactional integrity; denormalize selectively for read-heavy feeds.',
+  },
+  6: {
+    title: 'ACID Storage Engine Mechanisms',
+    flow: [
+      { label: 'Atomicity', sub: 'Undo Log (ROLLBACK)', tone: 'accent' },
+      { label: 'Consistency', sub: 'PK / FK / CHECK rules', tone: 'ok' },
+      { label: 'Isolation', sub: 'Locks & MVCC snapshots', tone: 'warn' },
+      { label: 'Durability', sub: 'WAL (Redo Log on disk)', tone: 'ok' },
+    ],
+    caption: 'Write-Ahead Logging (WAL) guarantees committed data survives power loss.',
+  },
+  7: {
+    title: 'Isolation Levels (Strictness ↑)',
+    flow: [
+      { label: 'Read Uncommitted', sub: 'Dirty / Non-Rep / Phantom', tone: 'warn' },
+      { label: 'Read Committed', sub: 'Prevents Dirty Reads', tone: 'muted' },
+      { label: 'Repeatable Read', sub: 'MVCC Snapshot (MySQL)', tone: 'accent' },
+      { label: 'Serializable', sub: 'Prevents all 3 anomalies', tone: 'ok' },
+    ],
+    caption: 'Higher isolation prevents more anomalies at the cost of lower concurrency.',
+  },
+  8: {
+    title: 'Deadlock Wait-For Cycle',
+    flow: [
+      { label: 'Txn T1', sub: 'Holds A · Waits for B', tone: 'warn' },
+      { label: '⇄ Cycle', sub: 'Circular Wait!', tone: 'warn' },
+      { label: 'Txn T2', sub: 'Holds B · Waits for A', tone: 'warn' },
+      { label: 'Fix: Lock Order', sub: 'Always lock lower ID first', tone: 'ok' },
+    ],
+    caption: 'Acquiring row locks in consistent order (ORDER BY id) prevents circular wait.',
+  },
+  9: {
+    title: 'B+Tree Index Structure (O(log N))',
+    flow: [
+      { label: 'Root Node', sub: 'Routing keys [30 | 60]', tone: 'accent' },
+      { label: 'Internal Nodes', sub: 'Keys only (high fanout)', tone: 'muted' },
+      { label: 'Leaf Chain', sub: '[10]⇄[20]⇄[30]⇄[40] (Range)', tone: 'ok' },
+    ],
+    caption: 'Doubly-linked leaf pages make BETWEEN, <, >, and ORDER BY scans super fast.',
+  },
+  10: {
+    title: 'Clustered vs Non-Clustered Lookup',
+    flow: [
+      { label: 'Clustered (PK)', sub: 'Tree → Row directly (1 hop)', tone: 'ok' },
+      { label: 'Non-Clustered', sub: 'Index → PK → Table Heap (2 hops)', tone: 'accent' },
+      { label: 'Covering Index', sub: 'INCLUDE cols → Index-Only Scan', tone: 'ok' },
+    ],
+    caption: 'Covering indexes satisfy SELECT + WHERE purely from index pages.',
+  },
+  11: {
+    title: 'CAP Theorem Under Partition (P)',
+    flow: [
+      { label: 'Network Partition (P)', sub: 'Always possible in networks', tone: 'warn' },
+      { label: 'Choose CP', sub: 'Strict Consistency (Mongo/ZK)', tone: 'accent' },
+      { label: 'OR Choose AP', sub: 'High Availability (Cassandra)', tone: 'ok' },
+    ],
+    caption: 'When a network partition occurs, distributed DBs must trade C vs A.',
+  },
+  12: {
+    title: 'Replication & Horizontal Sharding',
+    flow: [
+      { label: 'Writes → Leader', sub: 'Async copy to Replicas', tone: 'accent' },
+      { label: 'Reads → Replicas', sub: 'Scales read traffic', tone: 'ok' },
+      { label: 'Shard Router', sub: 'hash(user_id) % N → Shard 1..N', tone: 'muted' },
+    ],
+    caption: 'Replication scales reads & HA; Sharding scales write throughput & storage.',
+  },
+};
+
 export const DbmsView: React.FC<DbmsViewProps> = ({
   topic,
   hasPrev,
@@ -92,7 +218,60 @@ export const DbmsView: React.FC<DbmsViewProps> = ({
         </div>
       </section>
 
-      <section className="py-pane" style={{ padding: 0, overflow: 'hidden' }}>
+      <section className="py-pane" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        {DBMS_VISUALS[topic.id] && (
+          <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', background: 'var(--surface-2)' }}>
+            <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent)', marginBottom: 10 }}>
+              Visual Concept · {DBMS_VISUALS[topic.id].title}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+              {DBMS_VISUALS[topic.id].flow.map((node, idx, arr) => {
+                const borderCol =
+                  node.tone === 'ok'
+                    ? 'var(--b)'
+                    : node.tone === 'warn'
+                      ? 'var(--c)'
+                      : node.tone === 'accent'
+                        ? 'var(--accent)'
+                        : 'var(--line-2)';
+                const bgCol =
+                  node.tone === 'ok'
+                    ? 'var(--b-soft)'
+                    : node.tone === 'warn'
+                      ? 'var(--c-soft)'
+                      : node.tone === 'accent'
+                        ? 'var(--accent-soft)'
+                        : 'var(--surface)';
+                return (
+                  <React.Fragment key={idx}>
+                    <div
+                      style={{
+                        flex: '1 1 130px',
+                        padding: '9px 11px',
+                        borderRadius: 10,
+                        border: `1.5px solid ${borderCol}`,
+                        background: bgCol,
+                      }}
+                    >
+                      <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink)' }}>{node.label}</div>
+                      {node.sub && (
+                        <div style={{ fontSize: 11, fontFamily: 'var(--mono)', color: 'var(--muted)', marginTop: 2 }}>
+                          {node.sub}
+                        </div>
+                      )}
+                    </div>
+                    {idx < arr.length - 1 && (
+                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--muted)' }}>→</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+            <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 9 }}>
+              {DBMS_VISUALS[topic.id].caption}
+            </div>
+          </div>
+        )}
         <div className="card-head">
           <span style={{ fontSize: 12.5, fontWeight: 700 }}>SQL / Schema Reference</span>
           <span style={{ fontFamily: 'var(--mono)', fontSize: 11.5, color: 'var(--muted)' }}>DBMS</span>
