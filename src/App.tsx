@@ -571,7 +571,7 @@ export default function App() {
     if (mode === 'git') {
       const t = cleanTitle(activeGitQ.title);
       applyPageSeo({
-        title: `${t} · Git & GitHub Visual Guide | LayerUp`,
+        title: `${t} · Git & GitHub Visual Guide | Stack Up`,
         description: activeGitQ.answer,
         path,
         section: 'Git & GitHub',
@@ -580,7 +580,7 @@ export default function App() {
     } else if (mode === 'jsreact') {
       const t = jsReactSubMode === 'coding' ? `${lesson.title} in JavaScript` : cleanTitle(activeJsReactQ.title);
       applyPageSeo({
-        title: `${t} · JS & React Studio | LayerUp`,
+        title: `${t} · JS & React Studio | Stack Up`,
         description: jsReactSubMode === 'coding' ? lesson.concept : activeJsReactQ.answer,
         path,
         section: 'JS & React',
@@ -590,7 +590,7 @@ export default function App() {
       const o = OS_TOPICS.find((x) => x.id === osId) || OS_TOPICS[0];
       const t = cleanTitle(o.title);
       applyPageSeo({
-        title: `${t} · Operating Systems | LayerUp`,
+        title: `${t} · Operating Systems | Stack Up`,
         description: o.summary,
         path,
         section: 'Operating Systems',
@@ -600,7 +600,7 @@ export default function App() {
       const d = DBMS_TOPICS.find((x) => x.id === dbmsId) || DBMS_TOPICS[0];
       const t = cleanTitle(d.title);
       applyPageSeo({
-        title: `${t} · DBMS | LayerUp`,
+        title: `${t} · DBMS | Stack Up`,
         description: d.summary,
         path,
         section: 'DBMS',
@@ -610,7 +610,7 @@ export default function App() {
       const a = APTITUDE_TOPICS.find((x) => x.id === aptitudeId) || APTITUDE_TOPICS[0];
       const t = cleanTitle(a.title);
       applyPageSeo({
-        title: `${t} · Aptitude Tricks & Formulas | LayerUp`,
+        title: `${t} · Aptitude Tricks & Formulas | Stack Up`,
         description: a.summary,
         path,
         section: 'Aptitude',
@@ -620,7 +620,7 @@ export default function App() {
       const d = DATA_QA_TOPICS.find((x) => x.id === dataQaId) || DATA_QA_TOPICS[0];
       const t = cleanTitle(d.title);
       applyPageSeo({
-        title: `${t} · ${d.track} | LayerUp`,
+        title: `${t} · ${d.track} | Stack Up`,
         description: d.summary,
         path,
         section: d.track,
@@ -630,7 +630,7 @@ export default function App() {
       const it = INTERVIEW_TOPICS.find((x) => x.id === interviewId) || INTERVIEW_TOPICS[0];
       const t = cleanTitle(it.title);
       applyPageSeo({
-        title: `${t} · Interview Prep | LayerUp`,
+        title: `${t} · Interview Prep | Stack Up`,
         description: it.summary,
         path,
         section: it.category,
@@ -639,7 +639,7 @@ export default function App() {
     } else if (mode === 'python') {
       const t = cleanTitle(currentConcept.title);
       applyPageSeo({
-        title: `${t} · ${langName} Concepts | LayerUp`,
+        title: `${t} · ${langName} Concepts | Stack Up`,
         description: currentConcept.summary,
         path,
         section: `${langName} Concepts`,
@@ -649,7 +649,7 @@ export default function App() {
       const allT = language === 'sql' ? SQL_THEORY : language === 'java' ? [...JAVA_OOP_THEORY, ...ALL_THEORY_QA] : ALL_THEORY_QA;
       const th = allT.find((x) => x.id === selectedTheoryId) || allT[0];
       applyPageSeo({
-        title: `${th.question} · ${langName} Theory | LayerUp`,
+        title: `${th.question} · ${langName} Theory | Stack Up`,
         description: th.answer,
         path,
         section: `${langName} Theory`,
@@ -658,7 +658,7 @@ export default function App() {
     } else if (language === 'sql') {
       const t = cleanTitle(activeSqlQ.title);
       applyPageSeo({
-        title: `${t} · SQL Query Practice | LayerUp`,
+        title: `${t} · SQL Query Practice | Stack Up`,
         description: activeSqlQ.concept || `Interactive SQL query visualization for ${t}`,
         path,
         section: 'SQL Lab',
@@ -666,7 +666,7 @@ export default function App() {
       });
     } else {
       applyPageSeo({
-        title: `${lesson.title} (${langName}) · Day ${lesson.day} DSA | LayerUp`,
+        title: `${lesson.title} (${langName}) · Day ${lesson.day} DSA | Stack Up`,
         description: `${lesson.concept} Solved step-by-step in ${langName} with ${lesson.howToThink.complexity}.`,
         path,
         section: `${langName} DSA`,
@@ -766,7 +766,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'LayerUp-progress.json';
+    a.download = 'StackUp-progress.json';
     a.click();
     URL.revokeObjectURL(url);
   }, [solvedIds, bookmarks, notes, streak]);
@@ -983,7 +983,7 @@ export default function App() {
     <div className="studio-shell">
       {/* Top Bar */}
       <header className="topbar">
-        {/* Left: Sidebar Toggle + LayerUp Brand */}
+        {/* Left: Sidebar Toggle + Stack Up Brand */}
         <div className="brand">
           <button
             className="icon-btn-ghost sidebar-toggle-btn"
@@ -1003,12 +1003,12 @@ export default function App() {
           <div className="flex items-center gap-2">
             <img
               src="/logo.png"
-              alt="LayerUp logo"
+              alt="Stack Up logo"
               width={26}
               height={26}
               className="rounded-md flex-none block object-contain"
             />
-            <div className="brand-name text-[14.5px] font-bold tracking-tight">LayerUp</div>
+            <div className="brand-name text-[14.5px] font-bold tracking-tight">Stack Up</div>
           </div>
         </div>
 
@@ -1138,8 +1138,8 @@ export default function App() {
           <button
             className="icon-btn-ghost"
             onClick={() => setGuideOpen(true)}
-            title="How LayerUp works"
-            aria-label="How LayerUp works"
+            title="How Stack Up works"
+            aria-label="How Stack Up works"
           >
             <HelpCircle size={15} />
           </button>
@@ -1205,7 +1205,7 @@ export default function App() {
         >
           <div className="mobile-drawer-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14 }}>
-              <img src="/logo.png" alt="LayerUp" width={22} height={22} style={{ borderRadius: 5 }} />
+              <img src="/logo.png" alt="Stack Up" width={22} height={22} style={{ borderRadius: 5 }} />
               <span>Curriculum &amp; Topics</span>
             </div>
             <button
