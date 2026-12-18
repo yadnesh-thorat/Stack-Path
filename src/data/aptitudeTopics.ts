@@ -330,6 +330,303 @@ const BASE_APTITUDE_TOPICS: AptitudeTopic[] = [
       },
     ],
   },
+  {
+    id: 12,
+    category: '7. English & Verbal Ability',
+    level: 'Beginner',
+    title: 'Grammar & Error Spotting Rules',
+    summary:
+      'High-frequency grammar rules tested in TCS NQT, Infosys, Wipro, Accenture, and banking exams: Subject-Verb Agreement, Tenses, Prepositions, and Pronouns.',
+    formulas: [
+      { name: 'Either...or / Neither...nor', formula: 'Verb agrees with the NEARER subject' },
+      { name: 'Along with / As well as', formula: 'Verb agrees with the FIRST subject' },
+      { name: 'Each / Everyone / Either', formula: 'Always takes a SINGULAR verb' },
+      { name: 'Since vs For', formula: 'Since = point in time (2020) | For = duration (3 yrs)' },
+    ],
+    tricks: [
+      'Always strip prepositional phrases (`of the students`, `with his friends`) to find the real subject.',
+      'After `did / do / does`, always use the base verb (`V1`): "She did not *go*", never "went".',
+      'Watch parallel structure in lists: "He likes reading, swimming, and *running*."',
+    ],
+    examples: [
+      {
+        question: 'Spot the error: "Neither the manager nor the employees was present at the meeting."',
+        shortcut: 'With `Neither...nor`, verb agrees with nearer subject (`employees` = plural) -> use `were`.',
+        answer: 'Replace "was" with "were"',
+      },
+    ],
+  },
+  {
+    id: 13,
+    category: '7. English & Verbal Ability',
+    level: 'Beginner',
+    title: 'Synonyms, Antonyms, Idioms & One-Word Substitution',
+    summary:
+      'Learn root words (`bene-` good, `mal-` bad, `omni-` all, `chron-` time) and high-frequency placement vocabulary, idioms, and one-word substitutions.',
+    formulas: [
+      { name: 'bene- / mal-', formula: 'bene = good (benevolent) | mal = bad (malicious)' },
+      { name: 'phil- / mis-', formula: 'phil = love (philanthropist) | mis = hate (misanthrope)' },
+      { name: 'omni- / pan-', formula: 'omni = all (omniscient) | pan = all (panacea)' },
+      { name: 'a- / anti-', formula: 'a = without (apathy) | anti = against (antipathy)' },
+    ],
+    tricks: [
+      'Use tone elimination: if the word sounds negative (prefix `mal-`, `mis-`, `dys-`), eliminate positive synonyms immediately.',
+      'For idioms, avoid the literal meaning — pick the figurative everyday sense.',
+    ],
+    examples: [
+      {
+        question: 'Choose the synonym of "ABUNDANT": (A) Scarce (B) Plentiful (C) Fragile (D) Brief',
+        shortcut: 'Abundant = existing in large quantities -> Plentiful (Scarce is the antonym).',
+        answer: '(B) Plentiful',
+      },
+    ],
+  },
+  {
+    id: 14,
+    category: '7. English & Verbal Ability',
+    level: 'Intermediate',
+    title: 'Sentence Correction, Voice & Direct/Indirect Speech',
+    summary:
+      'Master Active-to-Passive Voice tense conversions, Direct-to-Indirect Speech backshifts, Articles (`a`, `an`, `the`), and Conditionals.',
+    formulas: [
+      { name: 'Active → Passive (Simple Present)', formula: 'Obj + is/am/are + V3 + by + Subj' },
+      { name: 'Active → Passive (Simple Past)', formula: 'Obj + was/were + V3 + by + Subj' },
+      { name: 'Speech Backshift', formula: 'Present → Past | Will → Would | Today → That day' },
+      { name: '2nd Conditional (Hypothetical)', formula: 'If + Subject + were/V2, Subject + would + V1' },
+    ],
+    tricks: [
+      'In Passive Voice, ALWAYS look for the `be` verb + `V3` (past participle) — eliminate options missing `V3`.',
+      'Use `an` before vowel SOUNDS, not just vowel letters: "an hour", "an MBA", "a university".',
+    ],
+    examples: [
+      {
+        question: 'Change to Passive: "The team completed the project yesterday."',
+        shortcut: 'Simple Past -> Obj ("The project") + was + V3 ("completed") + by the team yesterday.',
+        answer: 'The project was completed by the team yesterday.',
+      },
+    ],
+  },
+  {
+    id: 15,
+    category: '7. English & Verbal Ability',
+    level: 'Intermediate',
+    title: 'Reading Comprehension & Para Jumbles',
+    summary:
+      'Solve sentence rearrangement (PQRS) and reading comprehension passages rapidly using pronoun links, connectors, and topic-sentence anchors.',
+    formulas: [
+      { name: 'Opening Sentence Rule', formula: 'Independent noun/definition; never starts with He/This/Therefore' },
+      { name: 'Mandatory Pair', formula: 'Noun introduced (A) → Pronoun referring to it (B)' },
+      { name: 'Connector Flow', formula: 'Cause → Effect (Therefore/Hence) | Contrast (However/But)' },
+      { name: 'Chronology', formula: 'Past → Present → Future (Full Name → Last Name)' },
+    ],
+    tricks: [
+      'In Para Jumbles, find **one mandatory pair** (e.g., `Q-R`) first and eliminate 2–3 wrong options instantly.',
+      'In RC, read the **question stem first**, then scan for keywords — avoid memorizing every example in the passage.',
+    ],
+    examples: [
+      {
+        question: 'Arrange: (P) It saves hours of manual testing. (Q) Automation is vital in CI/CD. (R) Therefore, teams adopt Playwright early.',
+        shortcut: 'Q introduces "Automation" -> P uses pronoun "It" -> R concludes with "Therefore".',
+        answer: 'Q - P - R',
+      },
+    ],
+  },
+  {
+    id: 16,
+    category: '8. Logical & Verbal Reasoning',
+    level: 'Beginner',
+    title: 'Syllogisms & Venn Diagrams',
+    summary:
+      'Draw the **minimum overlapping Venn diagram** for every premise and check whether a conclusion holds in ALL possible diagrams.',
+    formulas: [
+      { name: 'All A are B', formula: 'Circle A completely inside Circle B' },
+      { name: 'Some A are B', formula: 'A and B overlap (at least 1 common element)' },
+      { name: 'No A is B', formula: 'A and B completely disjoint (never touch)' },
+      { name: 'Either-Or Pair', formula: 'Both false individually + Same terms + Some/No or All/Some Not' },
+    ],
+    tricks: [
+      'A definite conclusion from two **positive** statements can NEVER be negative (`No` / `Some not`).',
+      'From two **negative** statements (`No A is B`, `No B is C`), NO definite conclusion follows between A and C.',
+    ],
+    examples: [
+      {
+        question: 'Statements: All cats are dogs. All dogs are birds. Conclusion: All cats are birds.',
+        shortcut: 'Cats ⊂ Dogs ⊂ Birds => Cats ⊂ Birds is ALWAYS true.',
+        answer: 'Conclusion follows',
+      },
+    ],
+  },
+  {
+    id: 17,
+    category: '8. Logical & Verbal Reasoning',
+    level: 'Beginner',
+    title: 'Blood Relations & Direction Sense',
+    summary:
+      'Decode complex family trees and compass/shadow movement questions with standard notation and Pythagoras shortcuts.',
+    formulas: [
+      { name: 'Shortest Distance', formula: '√((Net East-West)² + (Net North-South)²)' },
+      { name: 'Right / Left Turn', formula: 'Right = +90° Clockwise | Left = -90° Anticlockwise' },
+      { name: 'Morning Shadow', formula: 'Sun in East → Shadow always falls WEST' },
+      { name: 'Evening Shadow', formula: 'Sun in West → Shadow always falls EAST' },
+    ],
+    tricks: [
+      'For Blood Relations: use `+` for male, `-` for female, `=` for married couple, vertical line for parent→child.',
+      'In Direction Sense, cancel opposite moves first: `N 10, S 4 => N 6`; `E 8, W 0 => E 8`; then `√(6²+8²) = 10`.',
+    ],
+    examples: [
+      {
+        question: 'A person walks 6 km North, then turns right and walks 8 km East. Distance from start?',
+        shortcut: 'Right angle triangle (6, 8, 10) -> √(36 + 64) = 10 km.',
+        answer: '10 km (North-East)',
+      },
+    ],
+  },
+  {
+    id: 18,
+    category: '8. Logical & Verbal Reasoning',
+    level: 'Beginner',
+    title: 'Coding-Decoding, Letter Series & Analogies',
+    summary:
+      'Use the **EJOTY** alphabet position trick (`5, 10, 15, 20, 25`) and opposite-letter pairs (`sum = 27`) to crack letter codes in seconds.',
+    formulas: [
+      { name: 'EJOTY Anchor Positions', formula: 'E=5, J=10, O=15, T=20, Y=25' },
+      { name: 'Opposite Letter Pair', formula: 'Position(A) + Position(Z) = 1 + 26 = 27' },
+      { name: 'Common Shifts', formula: '+k, -k, alternating +1/-1, reverse word then shift' },
+    ],
+    tricks: [
+      'Memorize opposite pairs with mnemonics: `AZ` (Azad), `BY` (Boy), `CX` (Crux), `DW` (Dew), `EV` (Evening), `FU` (Fun), `GT` (GT Road), `HS` (High School), `IR` (Indian Rail), `JQ` (Jungle Queen), `KP` (Keep), `LO` (Love), `MN` (Man).',
+    ],
+    examples: [
+      {
+        question: 'If CAT = 24 and DOG = 26, find BAT.',
+        shortcut: 'Sum of positions: C(3)+A(1)+T(20)=24. So B(2)+A(1)+T(20)=23.',
+        answer: '23',
+      },
+    ],
+  },
+  {
+    id: 19,
+    category: '8. Logical & Verbal Reasoning',
+    level: 'Intermediate',
+    title: 'Seating Arrangement, Rankings & Data Sufficiency',
+    summary:
+      'Solve circular/linear seating puzzles, row ranking counts, and Data Sufficiency ("Is I alone enough? II alone? Both?") systematically.',
+    formulas: [
+      { name: 'Total People in Row', formula: 'Total = Left Rank + Right Rank - 1' },
+      { name: 'Circular Facing Center', formula: 'Left = Clockwise | Right = Anticlockwise' },
+      { name: 'Circular Facing Outward', formula: 'Left = Anticlockwise | Right = Clockwise' },
+      { name: 'People Between (No Overlap)', formula: 'Total - (Left + Right)' },
+    ],
+    tricks: [
+      'In Data Sufficiency, **never waste time computing the exact number** — stop as soon as you know whether a UNIQUE answer exists.',
+      'Start seating puzzles with the **most definite clue** ("A sits 2nd to the right of B"), not negative clues ("C is not next to D").',
+    ],
+    examples: [
+      {
+        question: 'Ravi is 14th from the left and 17th from the right in a row. How many total people are in the row?',
+        shortcut: 'Total = 14 + 17 - 1 = 30.',
+        answer: '30',
+      },
+    ],
+  },
+  {
+    id: 20,
+    category: '9. Remaining Quantitative & DI',
+    level: 'Beginner',
+    title: 'Ratio, Proportion, Partnership & Mixtures',
+    summary:
+      'Combine multi-part ratios (`A:B` and `B:C`), split partnership profits by `Capital × Time`, and solve fourth/mean proportion questions cleanly.',
+    formulas: [
+      { name: 'Partnership Profit Ratio', formula: 'Profit₁ : Profit₂ = (C₁ × T₁) : (C₂ × T₂)' },
+      { name: 'Mean Proportional', formula: '√(a × b)' },
+      { name: 'Fourth Proportional', formula: 'd = (b × c) / a  (where a:b :: c:d)' },
+      { name: 'Third Proportional', formula: 'c = b² / a  (where a:b :: b:c)' },
+    ],
+    tricks: [
+      'To merge `A:B = 2:3` and `B:C = 4:5`, multiply so the common term `B` matches (`LCM(3,4)=12`) -> `A:B:C = 8:12:15`.',
+    ],
+    examples: [
+      {
+        question: 'A invests ₹4000 for 6 months and B invests ₹6000 for 4 months. Find profit share ratio.',
+        shortcut: '(4000×6) : (6000×4) = 24000 : 24000 = 1 : 1.',
+        answer: '1 : 1',
+      },
+    ],
+  },
+  {
+    id: 21,
+    category: '9. Remaining Quantitative & DI',
+    level: 'Beginner',
+    title: 'LCM, HCF, Surds & Indices',
+    summary:
+      'High-yield number-theory formulas for bells ringing together, fraction LCM/HCF, and exponent/surd simplification.',
+    formulas: [
+      { name: 'Product Rule (2 numbers)', formula: 'LCM(a, b) × HCF(a, b) = a × b' },
+      { name: 'LCM of Fractions', formula: 'LCM(numerators) / HCF(denominators)' },
+      { name: 'HCF of Fractions', formula: 'HCF(numerators) / LCM(denominators)' },
+      { name: 'Index Laws', formula: 'a^m · a^n = a^(m+n) | (a^m)^n = a^(mn) | a^(-n) = 1/a^n' },
+    ],
+    tricks: [
+      '"Least number divisible by x, y, z leaving remainder r" = `LCM(x, y, z) + r`.',
+      'For bells ringing at intervals `t₁, t₂, t₃`, they toll together again every `LCM(t₁, t₂, t₃)` seconds.',
+    ],
+    examples: [
+      {
+        question: 'HCF and LCM of two numbers are 6 and 72. If one number is 18, find the other.',
+        shortcut: 'Other = (LCM × HCF) / 18 = (72 × 6) / 18 = 24.',
+        answer: '24',
+      },
+    ],
+  },
+  {
+    id: 22,
+    category: '9. Remaining Quantitative & DI',
+    level: 'Intermediate',
+    title: 'Quadratic Equations & Inequalities',
+    summary:
+      'Use Vieta\'s sum/product formulas and the sign-comparison trick to compare roots of two quadratics in under 15 seconds.',
+    formulas: [
+      { name: 'Quadratic Formula', formula: 'x = (-b ± √(b² - 4ac)) / 2a' },
+      { name: 'Sum & Product of Roots', formula: 'α + β = -b / a   |   α × β = c / a' },
+      { name: 'Discriminant (D = b² - 4ac)', formula: 'D>0 real distinct | D=0 equal | D<0 complex' },
+      { name: 'Sign Shortcut (+, +) / (-, +)', formula: 'ax²+bx+c=0: (+,+) → both roots (-,-) | (-,+) → (+,+)' },
+    ],
+    tricks: [
+      'When both equations have constant term `c < 0` (`(±, -)`), each equation has 1 positive & 1 negative root -> answer is almost always **No relation (x = y or can\'t be determined)**!',
+    ],
+    examples: [
+      {
+        question: 'Solve x² - 7x + 12 = 0.',
+        shortcut: 'Signs (-, +) -> both positive roots. Factors of 12 summing to 7: 3 & 4.',
+        answer: 'x = 3, 4',
+      },
+    ],
+  },
+  {
+    id: 23,
+    category: '9. Remaining Quantitative & DI',
+    level: 'Intermediate',
+    title: 'Data Interpretation (Tables, Bar, Pie & Line Charts)',
+    summary:
+      'Crack DI sets rapidly by converting pie-chart degrees to percentages, approximating ratios, and spotting growth trends without exact long division.',
+    formulas: [
+      { name: 'Degrees ↔ Percent (Pie)', formula: '1% = 3.6°   |   % = (Degrees / 360) × 100' },
+      { name: '% Growth Rate', formula: '((Current - Previous) / Previous) × 100' },
+      { name: 'CAGR (Approx)', formula: '((Final / Initial)^(1/n) - 1) × 100' },
+      { name: 'Share of Total', formula: '(Part / Total) × 100' },
+    ],
+    tricks: [
+      'Round numbers to 2–3 significant digits when options are spaced >5% apart (e.g., `487 / 1992 ≈ 490 / 2000 = 24.5%`).',
+      'Compare fractions `a/b` vs `c/d` by cross-multiplying (`a×d` vs `c×b`) instead of dividing.',
+    ],
+    examples: [
+      {
+        question: 'In a pie chart of total budget ₹72,000, R&D occupies 90°. Find the R&D budget.',
+        shortcut: '90° / 360° = 1/4 of total -> 72,000 / 4 = ₹18,000.',
+        answer: '₹18,000',
+      },
+    ],
+  },
 ];
 
 export const APTITUDE_TOPICS: AptitudeTopic[] = BASE_APTITUDE_TOPICS.map((topic) => {

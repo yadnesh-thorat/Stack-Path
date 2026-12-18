@@ -1560,5 +1560,1109 @@
       "shortcut": "Pythagorean triplet (12, 35, 37); Area = ½ × 12 × 35 = 210 cm².",
       "answer": "Hypotenuse = 37 cm, Area = 210 cm²"
     }
+  ],
+  "12": [
+    {
+      "question": "Spot the error: \"Each of the boys have submitted their assignment on time.\"",
+      "shortcut": "'Each' is always singular -> takes singular verb 'has' and singular pronoun 'his'.",
+      "answer": "Replace \"have\" with \"has\" and \"their\" with \"his\""
+    },
+    {
+      "question": "Spot the error: \"The captain, along with his players, are arriving at the stadium.\"",
+      "shortcut": "With 'along with', the verb agrees with the FIRST subject ('The captain' = singular).",
+      "answer": "Replace \"are\" with \"is\""
+    },
+    {
+      "question": "Spot the error: \"Either Rohan or his friends is responsible for the error.\"",
+      "shortcut": "With 'Either...or', the verb agrees with the NEARER subject ('friends' = plural).",
+      "answer": "Replace \"is\" with \"are\""
+    },
+    {
+      "question": "Spot the error: \"She has been working in this company since five years.\"",
+      "shortcut": "'Five years' is a duration, not a starting point -> use 'for', not 'since'.",
+      "answer": "Replace \"since\" with \"for\""
+    },
+    {
+      "question": "Spot the error: \"He did not went to the office yesterday due to fever.\"",
+      "shortcut": "After 'did / do / does', always use the base verb (V1).",
+      "answer": "Replace \"went\" with \"go\""
+    },
+    {
+      "question": "Spot the error: \"One of my friend is moving to Bengaluru next month.\"",
+      "shortcut": "'One of' is followed by a PLURAL noun ('friends') and a SINGULAR verb ('is').",
+      "answer": "Replace \"friend\" with \"friends\""
+    },
+    {
+      "question": "Spot the error: \"The news are too good to be true.\"",
+      "shortcut": "'News', 'physics', 'mathematics', 'politics' look plural but take a singular verb.",
+      "answer": "Replace \"are\" with \"is\""
+    },
+    {
+      "question": "Spot the error: \"I am looking forward to meet you at the conference.\"",
+      "shortcut": "'Look forward to' takes a gerund (V+ing), not a bare infinitive.",
+      "answer": "Replace \"meet\" with \"meeting\""
+    },
+    {
+      "question": "Spot the error: \"Hardly had he reached the station than the train left.\"",
+      "shortcut": "Correlative pair: 'Hardly/Scarcely...when', whereas 'No sooner...than'.",
+      "answer": "Replace \"than\" with \"when\""
+    },
+    {
+      "question": "Spot the error: \"No sooner did the bell rang than the students rushed out.\"",
+      "shortcut": "After 'did', always use base form (V1) -> 'ring', not 'rang'.",
+      "answer": "Replace \"rang\" with \"ring\""
+    },
+    {
+      "question": "Spot the error: \"He is senior than me by three years.\"",
+      "shortcut": "Latin comparatives (senior, junior, superior, inferior, prefer) take 'to', never 'than'.",
+      "answer": "Replace \"than\" with \"to\""
+    },
+    {
+      "question": "Spot the error: \"The furniture in these rooms are very expensive.\"",
+      "shortcut": "'Furniture', 'luggage', 'information', 'advice' are uncountable and singular.",
+      "answer": "Replace \"are\" with \"is\""
+    },
+    {
+      "question": "Spot the error: \"Between you and I, this plan will not succeed.\"",
+      "shortcut": "Prepositions ('between') take the objective pronoun case -> 'me', not 'I'.",
+      "answer": "Replace \"I\" with \"me\""
+    },
+    {
+      "question": "Spot the error: \"She prefers coffee than tea in the morning.\"",
+      "shortcut": "'Prefer' always pairs with 'to' (prefer A to B), not 'than'.",
+      "answer": "Replace \"than\" with \"to\""
+    },
+    {
+      "question": "Spot the error: \"If I was you, I would accept the offer immediately.\"",
+      "shortcut": "Unreal/hypothetical condition uses subjunctive 'were' for all subjects.",
+      "answer": "Replace \"was\" with \"were\""
+    },
+    {
+      "question": "Spot the error: \"He enjoys to read novels, painting, and swimming.\"",
+      "shortcut": "Parallel structure + 'enjoy' takes gerund (V+ing) -> 'reading'.",
+      "answer": "Replace \"to read\" with \"reading\""
+    },
+    {
+      "question": "Spot the error: \"Unless you do not study hard, you will not pass.\"",
+      "shortcut": "'Unless' already means 'if not' -> avoid double negative 'do not'.",
+      "answer": "Remove \"do not\" (\"Unless you study hard...\")"
+    },
+    {
+      "question": "Spot the error: \"The number of applicants have doubled this year.\"",
+      "shortcut": "'The number of' = singular verb ('has'); 'A number of' = plural verb ('have').",
+      "answer": "Replace \"have\" with \"has\""
+    }
+  ],
+  "13": [
+    {
+      "question": "Synonym of \"BENEVOLENT\": (A) Cruel (B) Kind (C) Greedy (D) Lazy",
+      "shortcut": "Root 'bene-' = good, 'vol-' = wish -> wishing good = Kind.",
+      "answer": "(B) Kind"
+    },
+    {
+      "question": "Antonym of \"TRANSPARENT\": (A) Clear (B) Opaque (C) Fragile (D) Bright",
+      "shortcut": "Transparent = lets light through. Opposite = blocks light -> Opaque.",
+      "answer": "(B) Opaque"
+    },
+    {
+      "question": "Synonym of \"EPHEMERAL\": (A) Permanent (B) Short-lived (C) Ancient (D) Heavy",
+      "shortcut": "Ephemeral = lasting for a very brief time (like a mayfly).",
+      "answer": "(B) Short-lived"
+    },
+    {
+      "question": "Antonym of \"MITIGATE\": (A) Relieve (B) Lessen (C) Aggravate (D) Calm",
+      "shortcut": "Mitigate = make less severe. Opposite = make worse -> Aggravate.",
+      "answer": "(C) Aggravate"
+    },
+    {
+      "question": "Synonym of \"PRAGMATIC\": (A) Idealistic (B) Practical (C) Emotional (D) Careless",
+      "shortcut": "Pragmatic = dealing with things sensibly and realistically.",
+      "answer": "(B) Practical"
+    },
+    {
+      "question": "Antonym of \"OBSOLETE\": (A) Outdated (B) Modern (C) Rare (D) Broken",
+      "shortcut": "Obsolete = no longer in use. Opposite = current/Modern.",
+      "answer": "(B) Modern"
+    },
+    {
+      "question": "One-word substitution: \"A person who knows everything.\"",
+      "shortcut": "'Omni-' (all) + 'sci' (know) -> Omniscient.",
+      "answer": "Omniscient"
+    },
+    {
+      "question": "One-word substitution: \"A cure for all diseases.\"",
+      "shortcut": "'Pan-' (all) + 'acea' (remedy) -> Panacea.",
+      "answer": "Panacea"
+    },
+    {
+      "question": "One-word substitution: \"One who hates mankind.\"",
+      "shortcut": "'Mis-' (hate) + 'anthrope' (mankind) -> Misanthrope.",
+      "answer": "Misanthrope"
+    },
+    {
+      "question": "One-word substitution: \"A speech delivered without prior preparation.\"",
+      "shortcut": "Extempore (or Impromptu).",
+      "answer": "Extempore"
+    },
+    {
+      "question": "One-word substitution: \"One who can use both hands equally well.\"",
+      "shortcut": "'Ambi-' (both) + 'dexter' (right/skillful) -> Ambidextrous.",
+      "answer": "Ambidextrous"
+    },
+    {
+      "question": "One-word substitution: \"Handwriting that cannot be read.\"",
+      "shortcut": "'Il-' (not) + 'legible' (readable) -> Illegible.",
+      "answer": "Illegible"
+    },
+    {
+      "question": "Idiom meaning: \"Burn the midnight oil.\"",
+      "shortcut": "Working with a lamp late at night -> study/work late into the night.",
+      "answer": "Work or study late into the night"
+    },
+    {
+      "question": "Idiom meaning: \"Once in a blue moon.\"",
+      "shortcut": "A blue moon rarely happens -> very rarely.",
+      "answer": "Very rarely"
+    },
+    {
+      "question": "Idiom meaning: \"Break the ice.\"",
+      "shortcut": "Make people comfortable in a tense/awkward social setting.",
+      "answer": "Initiate conversation to ease tension"
+    },
+    {
+      "question": "Idiom meaning: \"A blessing in disguise.\"",
+      "shortcut": "Something that seems bad at first but turns out good later.",
+      "answer": "A misfortune that eventually brings good"
+    },
+    {
+      "question": "Idiom meaning: \"Bite the bullet.\"",
+      "shortcut": "Endure an unavoidable, difficult or painful situation bravely.",
+      "answer": "Face a tough situation with courage"
+    },
+    {
+      "question": "Synonym of \"UBIQUITOUS\": (A) Hidden (B) Omnipresent (C) Scarce (D) Unique",
+      "shortcut": "Ubiquitous = found everywhere (like smartphones today).",
+      "answer": "(B) Omnipresent"
+    }
+  ],
+  "14": [
+    {
+      "question": "Change to Passive: \"She writes a letter every week.\"",
+      "shortcut": "Simple Present -> Obj + is/am/are + V3 + by + Subj.",
+      "answer": "A letter is written by her every week."
+    },
+    {
+      "question": "Change to Passive: \"The engineer is fixing the server.\"",
+      "shortcut": "Present Continuous -> Obj + is/am/are + being + V3 + by + Subj.",
+      "answer": "The server is being fixed by the engineer."
+    },
+    {
+      "question": "Change to Passive: \"They have completed the migration.\"",
+      "shortcut": "Present Perfect -> Obj + has/have + been + V3 + by + Subj.",
+      "answer": "The migration has been completed by them."
+    },
+    {
+      "question": "Change to Passive: \"Someone stole my laptop yesterday.\"",
+      "shortcut": "Simple Past; vague agent 'someone' is usually omitted.",
+      "answer": "My laptop was stolen yesterday."
+    },
+    {
+      "question": "Change to Passive: \"Open the door.\"",
+      "shortcut": "Imperative sentence -> Let + Object + be + V3.",
+      "answer": "Let the door be opened."
+    },
+    {
+      "question": "Change to Active: \"The book was praised by the critics.\"",
+      "shortcut": "Simple Past Passive -> Critics (Subj) + V2 (praised) + the book (Obj).",
+      "answer": "The critics praised the book."
+    },
+    {
+      "question": "Change to Indirect Speech: He said, \"I am busy today.\"",
+      "shortcut": "Backshift: 'am' -> 'was', 'today' -> 'that day', 'I' -> 'he'.",
+      "answer": "He said that he was busy that day."
+    },
+    {
+      "question": "Change to Indirect Speech: She said, \"I will call you tomorrow.\"",
+      "shortcut": "Backshift: 'will' -> 'would', 'tomorrow' -> 'the next day'.",
+      "answer": "She said that she would call me the next day."
+    },
+    {
+      "question": "Change to Indirect Speech: He asked me, \"Where do you live?\"",
+      "shortcut": "WH-question becomes statement order (no 'do', no '?').",
+      "answer": "He asked me where I lived."
+    },
+    {
+      "question": "Change to Indirect Speech: The teacher said, \"The Earth revolves around the Sun.\"",
+      "shortcut": "Universal truth -> tense does NOT backshift.",
+      "answer": "The teacher said that the Earth revolves around the Sun."
+    },
+    {
+      "question": "Change to Indirect Speech: Riya said, \"Please help me with this code.\"",
+      "shortcut": "'Please' -> 'requested' + to + V1.",
+      "answer": "Riya requested to help her with that code."
+    },
+    {
+      "question": "Fill the article: \"He is ___ honest man who graduated from ___ university in Pune.\"",
+      "shortcut": "'honest' starts with silent h (vowel sound -> an); 'university' starts with 'yu' sound (-> a).",
+      "answer": "an, a"
+    },
+    {
+      "question": "Fill the preposition: \"She is proficient ___ Python and passionate ___ AI.\"",
+      "shortcut": "Fixed collocations: proficient IN, passionate ABOUT.",
+      "answer": "in, about"
+    },
+    {
+      "question": "Fill the preposition: \"The train arrives ___ 6:30 PM ___ Platform 3.\"",
+      "shortcut": "Exact clock time -> 'at'; specific surface/platform -> 'on' (or 'at').",
+      "answer": "at, on"
+    },
+    {
+      "question": "Sentence correction: \"Scarcely I had entered the room when the phone rang.\"",
+      "shortcut": "Negative adverb at start requires inversion: 'Scarcely had I...'.",
+      "answer": "Scarcely had I entered the room when the phone rang."
+    },
+    {
+      "question": "Sentence correction: \"Being a rainy day, we stayed indoors.\"",
+      "shortcut": "Dangling modifier — add dummy subject 'It'.",
+      "answer": "It being a rainy day, we stayed indoors."
+    },
+    {
+      "question": "Fill the conditional: \"If she ___ harder, she would have passed the exam.\"",
+      "shortcut": "3rd Conditional: If + had + V3, ... would have + V3.",
+      "answer": "had studied"
+    },
+    {
+      "question": "Fill the article: \"She completed ___ MBA after working for ___ year.\"",
+      "shortcut": "'MBA' starts with 'em' vowel sound -> an; 'year' starts with 'y' consonant sound -> a.",
+      "answer": "an, a"
+    }
+  ],
+  "15": [
+    {
+      "question": "Arrange: (P) Thus, he saved the entire village. (Q) A young boy noticed a crack in the dam. (R) He immediately alerted the engineers. (S) They reinforced the wall before midnight.",
+      "shortcut": "Q introduces boy & crack -> R alerts engineers -> S 'They' refers to engineers -> P concludes with 'Thus'.",
+      "answer": "Q - R - S - P"
+    },
+    {
+      "question": "Arrange: (P) It allows apps to scale horizontally. (Q) Cloud computing has transformed IT infrastructure. (R) As a result, startups pay only for what they use. (S) Companies no longer need expensive physical servers.",
+      "shortcut": "Q topic sentence -> P 'It' = cloud computing -> S benefit -> R 'As a result' conclusion.",
+      "answer": "Q - P - S - R"
+    },
+    {
+      "question": "Arrange: (P) However, over-reliance on AI can weaken critical thinking. (Q) Generative AI accelerates software development. (R) Therefore, developers must review AI output carefully. (S) Teams ship features faster than ever before.",
+      "shortcut": "Q topic -> S expansion -> P contrast ('However') -> R conclusion ('Therefore').",
+      "answer": "Q - S - P - R"
+    },
+    {
+      "question": "Arrange: (P) Finally, she presented the findings to the board. (Q) First, Maya cleaned the raw customer dataset. (R) Next, she trained a churn prediction model. (S) Then, she evaluated it with precision and recall.",
+      "shortcut": "Follow explicit sequence markers: First (Q) -> Next (R) -> Then (S) -> Finally (P).",
+      "answer": "Q - R - S - P"
+    },
+    {
+      "question": "Arrange: (P) He published his theory of relativity in 1905. (Q) Albert Einstein was born in Germany in 1879. (R) Later, he won the Nobel Prize in Physics in 1921. (S) This work reshaped modern physics forever.",
+      "shortcut": "Chronology: 1879 (Q) -> 1905 (P) -> 'This work' refers to theory (S) -> 1921 (R).",
+      "answer": "Q - P - S - R"
+    },
+    {
+      "question": "Arrange: (P) These habits compound into huge results over a year. (Q) Reading 15 pages a day seems insignificant. (R) Small daily improvements often go unnoticed. (S) Yet in a year, that equals nearly 20 books.",
+      "shortcut": "R general claim -> Q specific example -> S contrast ('Yet') -> P summary ('These habits').",
+      "answer": "R - Q - S - P"
+    },
+    {
+      "question": "Arrange: (P) Without proper indexing, queries scan every row. (Q) Database performance depends heavily on query design. (R) Adding a B-Tree index reduces lookup time drastically. (S) This slows down large production applications.",
+      "shortcut": "Q topic -> P problem -> S 'This' consequence -> R solution.",
+      "answer": "Q - P - S - R"
+    },
+    {
+      "question": "Arrange: (P) Consequently, traffic congestion worsened significantly. (Q) The city's population doubled in a decade. (R) Expanding metro lines is now a top priority. (S) Road infrastructure failed to keep pace with growth.",
+      "shortcut": "Q cause -> S gap -> P effect ('Consequently') -> R solution.",
+      "answer": "Q - S - P - R"
+    },
+    {
+      "question": "Identify the opening sentence: (A) This shift forced retailers online. (B) In 2020, global lockdowns reshaped consumer behavior. (C) Consequently, e-commerce revenue surged. (D) Many small shops adapted quickly.",
+      "shortcut": "B introduces the timeline & subject independently without pronouns like 'This' or 'Consequently'.",
+      "answer": "(B)"
+    },
+    {
+      "question": "RC Skill: Passage says \"Remote work reduces commute stress, yet managers worry about team cohesion.\" What is the author's tone?",
+      "shortcut": "Presents both positive and concern -> Balanced / Objective (not purely praising or angry).",
+      "answer": "Balanced and analytical"
+    },
+    {
+      "question": "RC Skill: Passage says \"Antibiotics cure bacterial infections, not viral ones; misuse breeds resistant superbugs.\" Main idea?",
+      "shortcut": "Summarize both halves: antibiotics target bacteria only + misuse causes resistance.",
+      "answer": "Misusing antibiotics against viruses causes drug resistance"
+    },
+    {
+      "question": "RC Skill: \"Despite falling battery prices, EV adoption lags where charging stations are scarce.\" What can be inferred?",
+      "shortcut": "Even cheap EVs won't sell fast without charging infrastructure.",
+      "answer": "Charging infrastructure is a key bottleneck for EV adoption"
+    },
+    {
+      "question": "RC Skill: \"The policy was hailed as a panacea, but critics note it ignores rural schools.\" Word 'hailed' means?",
+      "shortcut": "Contrast with 'critics note' shows 'hailed' is strongly positive -> praised.",
+      "answer": "Praised enthusiastically"
+    },
+    {
+      "question": "RC Skill: \"Automation eliminates repetitive tasks while creating demand for analytical roles.\" True or False: Automation removes all human jobs?",
+      "shortcut": "Extreme words like 'all' are usually wrong; passage says new roles are created.",
+      "answer": "False (it shifts demand toward analytical roles)"
+    },
+    {
+      "question": "Cloze test: \"The startup grew ___ (rapidly / reluctant / fragile) after launching its mobile app.\"",
+      "shortcut": "Needs an adverb modifying the verb 'grew' -> 'rapidly'.",
+      "answer": "rapidly"
+    },
+    {
+      "question": "Cloze test: \"She remained ___ (calm / panic / angrily) even when the live demo crashed.\"",
+      "shortcut": "'Remained' links to an adjective -> 'calm'.",
+      "answer": "calm"
+    },
+    {
+      "question": "Mandatory pair: (A) Solar panels convert sunlight into electricity. (B) They also lower monthly power bills significantly.",
+      "shortcut": "'They' in B directly refers to 'Solar panels' in A -> mandatory pair A-B.",
+      "answer": "A - B"
+    },
+    {
+      "question": "Logical connector: \"The code passed all unit tests; ___, it failed in production due to missing env vars.\" (Similarly / However / Therefore)",
+      "shortcut": "Positive result followed by negative contrast -> 'However'.",
+      "answer": "However"
+    }
+  ],
+  "16": [
+    {
+      "question": "Statements: All apples are fruits. All fruits are healthy. Conclusion: All apples are healthy.",
+      "shortcut": "Apples ⊂ Fruits ⊂ Healthy => Apples ⊂ Healthy holds in every diagram.",
+      "answer": "Follows"
+    },
+    {
+      "question": "Statements: Some pens are books. All books are papers. Conclusion: Some pens are papers.",
+      "shortcut": "The overlapping pens-books region must lie inside papers.",
+      "answer": "Follows"
+    },
+    {
+      "question": "Statements: No car is a bike. All bikes are vehicles. Conclusion: No car is a vehicle.",
+      "shortcut": "Cars can still overlap vehicles outside bikes -> NOT definite.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: All dogs are animals. Some animals are wild. Conclusion: Some dogs are wild.",
+      "shortcut": "Wild animals may be completely outside dogs -> NOT definite.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: No A is B. No B is C. Conclusion: No A is C.",
+      "shortcut": "Two negative statements yield NO definite conclusion between A and C.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: Some coders are designers. Some designers are singers. Conclusions: (I) Some coders are singers. (II) No coder is a singer.",
+      "shortcut": "Both false individually + same terms + Some/No complementary pair -> Either I or II.",
+      "answer": "Either I or II follows"
+    },
+    {
+      "question": "Statements: All engineers are graduates. Some graduates are managers. Conclusion: Some engineers are managers.",
+      "shortcut": "No direct link between engineers and managers -> possible, not certain.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: Only a few A are B. Conclusion: Some A are B AND some A are not B.",
+      "shortcut": "'Only a few' strictly means both overlap and non-overlap exist.",
+      "answer": "Follows"
+    },
+    {
+      "question": "Statements: All keys are locks. No lock is a door. Conclusion: No key is a door.",
+      "shortcut": "Keys are completely inside locks, and locks cannot touch doors -> keys cannot touch doors.",
+      "answer": "Follows"
+    },
+    {
+      "question": "Statements: Some stars are planets. All planets are moons. Conclusion: All stars are moons.",
+      "shortcut": "Only 'some' stars are planets, so we cannot claim 'all' stars are moons.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Venn: In a class of 50, 30 play cricket, 25 play football, 10 play both. How many play neither?",
+      "shortcut": "Union = 30 + 25 - 10 = 45. Neither = 50 - 45 = 5.",
+      "answer": "5"
+    },
+    {
+      "question": "Venn: 60 students like Tea, 45 like Coffee, 20 like both. How many like ONLY Tea?",
+      "shortcut": "Only Tea = Total Tea - Both = 60 - 20 = 40.",
+      "answer": "40"
+    },
+    {
+      "question": "Venn: Out of 100 people, 70 speak English, 50 speak Hindi. Minimum people who speak both?",
+      "shortcut": "Min overlap = 70 + 50 - 100 = 20.",
+      "answer": "20"
+    },
+    {
+      "question": "Venn: Same data (100 people, 70 English, 50 Hindi). Maximum people who speak both?",
+      "shortcut": "Max overlap = min(70, 50) = 50.",
+      "answer": "50"
+    },
+    {
+      "question": "Statements: All phones are gadgets. Some gadgets are cheap. Conclusion: Some cheap items are phones.",
+      "shortcut": "Cheap can overlap only the non-phone part of gadgets.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: All roses are flowers. All lilies are flowers. Conclusion: Some roses are lilies.",
+      "shortcut": "Roses and lilies can be disjoint inside flowers.",
+      "answer": "Does not follow"
+    },
+    {
+      "question": "Statements: No tablet is a laptop. All laptops are computers. Conclusion: Some computers are not tablets.",
+      "shortcut": "The laptop portion of computers can never be tablets -> TRUE.",
+      "answer": "Follows"
+    },
+    {
+      "question": "Statements: All water is liquid. Some liquid is juice. Possibility: Some water is juice.",
+      "shortcut": "No negative statement forbids it -> a 'possibility' conclusion IS true.",
+      "answer": "Follows (valid possibility)"
+    }
+  ],
+  "17": [
+    {
+      "question": "Pointing to a photograph, Amit said, \"He is the only son of my father's father.\" How is the man related to Amit?",
+      "shortcut": "'My father's father' = grandfather. Only son of grandfather = Amit's father.",
+      "answer": "Father"
+    },
+    {
+      "question": "A is the brother of B. B is the sister of C. C is the father of D. How is A related to D?",
+      "shortcut": "A and B are siblings of C (D's father) -> A is D's paternal uncle.",
+      "answer": "Uncle (Paternal)"
+    },
+    {
+      "question": "If A is the mother of B and C, and D is the husband of C, how is A related to D?",
+      "shortcut": "D's wife is C, and C's mother is A -> Mother-in-law.",
+      "answer": "Mother-in-law"
+    },
+    {
+      "question": "Pointing to a lady, Ravi says, \"She is the daughter of my mother's only son.\" How is she related to Ravi?",
+      "shortcut": "'My mother's only son' = Ravi himself -> Ravi's daughter.",
+      "answer": "Daughter"
+    },
+    {
+      "question": "X is the father of Y, but Y is not the son of X. How is Y related to X?",
+      "shortcut": "Only alternative child relationship -> Daughter.",
+      "answer": "Daughter"
+    },
+    {
+      "question": "P + Q means P is brother of Q; P - Q means P is mother of Q; P × Q means P is sister of Q. In A + B - C, how is A related to C?",
+      "shortcut": "B is mother of C, A is brother of B -> A is C's maternal uncle.",
+      "answer": "Maternal Uncle"
+    },
+    {
+      "question": "A girl walks 3 km East, then 4 km North. Shortest distance from starting point?",
+      "shortcut": "Pythagorean triplet (3, 4, 5) -> 5 km.",
+      "answer": "5 km (North-East)"
+    },
+    {
+      "question": "Facing North, Rohan turns right, then right again, then left. Which direction is he facing now?",
+      "shortcut": "N -> Right(E) -> Right(S) -> Left(E). Or net: 2R - 1L = 1R from N = East.",
+      "answer": "East"
+    },
+    {
+      "question": "Meera walks 10 m North, 6 m East, 10 m South. How far and in which direction is she from start?",
+      "shortcut": "N10 and S10 cancel! Net = 6 m East.",
+      "answer": "6 m East"
+    },
+    {
+      "question": "A man walks 5 km South, turns left and walks 12 km. How far is he from the starting point?",
+      "shortcut": "Pythagorean triplet (5, 12, 13) -> 13 km.",
+      "answer": "13 km"
+    },
+    {
+      "question": "One morning at sunrise, Ravi and Sita stood facing each other. Sita's shadow fell to Ravi's right. Which direction was Ravi facing?",
+      "shortcut": "Morning shadow falls WEST. West is to Ravi's right -> Ravi faces SOUTH.",
+      "answer": "South"
+    },
+    {
+      "question": "In the evening before sunset, a pole casts its shadow to the left of Raj. Which direction is Raj facing?",
+      "shortcut": "Evening shadow falls EAST. East is to Raj's left -> Raj faces SOUTH.",
+      "answer": "South"
+    },
+    {
+      "question": "If South-East becomes North, what will West become?",
+      "shortcut": "SE -> N is +135° anticlockwise (or 225° clockwise). Rotate W by 135° anticlockwise -> SE.",
+      "answer": "South-East"
+    },
+    {
+      "question": "A person walks 15 m West, turns left and walks 8 m. Find straight-line distance from start.",
+      "shortcut": "Triplet (8, 15, 17) -> √(225 + 64) = 17 m.",
+      "answer": "17 m"
+    },
+    {
+      "question": "Facing East, Arun turns 90° clockwise, then 180° anticlockwise. Which direction is he facing?",
+      "shortcut": "Net = 90° anticlockwise from East -> North.",
+      "answer": "North"
+    },
+    {
+      "question": "Introducing a boy, Neha said, \"He is the son of the daughter of the father of my uncle.\" How is the boy related to Neha?",
+      "shortcut": "Father of uncle = grandfather; daughter = Neha's mother (or aunt) -> Brother (or cousin).",
+      "answer": "Brother (or Cousin)"
+    },
+    {
+      "question": "A and B start from the same point. A goes 4 km North, B goes 3 km East. Distance between them?",
+      "shortcut": "Right triangle legs 4 & 3 -> √(16 + 9) = 5 km.",
+      "answer": "5 km"
+    },
+    {
+      "question": "Karan goes 20 m North, turns right 10 m, turns right 20 m, turns left 15 m. Distance from start?",
+      "shortcut": "N20 and S20 cancel. E10 + E15 = 25 m East.",
+      "answer": "25 m East"
+    }
+  ],
+  "18": [
+    {
+      "question": "If APPLE is coded as BQQMF, how is MANGO coded?",
+      "shortcut": "Each letter shifts +1: M->N, A->B, N->O, G->H, O->P.",
+      "answer": "NBOHP"
+    },
+    {
+      "question": "If WATER is coded as YCVGT, how is FIRE coded?",
+      "shortcut": "Each letter shifts +2: F->H, I->K, R->T, E->G.",
+      "answer": "HKTG"
+    },
+    {
+      "question": "If INDIA is coded as RMWRZ, how is DELHI coded?",
+      "shortcut": "Opposite letter pairs (sum=27): D<->W, E<->V, L<->O, H<->S, I<->R.",
+      "answer": "WVOSR"
+    },
+    {
+      "question": "If CODE = 27 (3+15+4+5), what is JAVA?",
+      "shortcut": "Sum of positions: J(10)+A(1)+V(22)+A(1) = 34.",
+      "answer": "34"
+    },
+    {
+      "question": "If 'sky is blue' = 'de fu ga' and 'blue is nice' = 'fu ga ti', what is 'nice'?",
+      "shortcut": "Common words 'is blue' = 'fu ga' -> remaining 'nice' = 'ti'.",
+      "answer": "ti"
+    },
+    {
+      "question": "Find the next term in the letter series: A, C, F, J, O, ?",
+      "shortcut": "Gaps: +2, +3, +4, +5 -> next +6 from O(15) = 21 (U).",
+      "answer": "U"
+    },
+    {
+      "question": "Find the next term: B, E, H, K, N, ?",
+      "shortcut": "Each jumps +3: N(14) + 3 = 17 (Q).",
+      "answer": "Q"
+    },
+    {
+      "question": "Find the next term: Z, X, U, Q, L, ?",
+      "shortcut": "Decreasing gaps: -2, -3, -4, -5 -> next -6 from L(12) = 6 (F).",
+      "answer": "F"
+    },
+    {
+      "question": "Find the next pair: AZ, BY, CX, DW, ?",
+      "shortcut": "First +1, second -1 (opposite letter pairs).",
+      "answer": "EV"
+    },
+    {
+      "question": "Analogy: Doctor : Hospital :: Teacher : ?",
+      "shortcut": "Worker : Workplace relationship.",
+      "answer": "School"
+    },
+    {
+      "question": "Analogy: Book : Pages :: Tree : ?",
+      "shortcut": "Whole : Component relationship -> Leaves (or Branches).",
+      "answer": "Leaves"
+    },
+    {
+      "question": "Analogy: 4 : 16 :: 7 : ?",
+      "shortcut": "Square relationship: n : n² -> 7² = 49.",
+      "answer": "49"
+    },
+    {
+      "question": "Analogy: 3 : 27 :: 5 : ?",
+      "shortcut": "Cube relationship: n : n³ -> 5³ = 125.",
+      "answer": "125"
+    },
+    {
+      "question": "Odd one out: Square, Triangle, Rectangle, Circle",
+      "shortcut": "Circle has no straight sides/vertices.",
+      "answer": "Circle"
+    },
+    {
+      "question": "Odd one out: 2, 3, 5, 7, 9, 11",
+      "shortcut": "9 is composite (3×3); all others are prime.",
+      "answer": "9"
+    },
+    {
+      "question": "If RED is coded as 18-5-4, how is BLUE coded?",
+      "shortcut": "Direct alphabet position numbers: B=2, L=12, U=21, E=5.",
+      "answer": "2-12-21-5"
+    },
+    {
+      "question": "If 'white' means 'black', 'black' means 'red', 'red' means 'blue', what is the color of blood?",
+      "shortcut": "Blood is red; 'red' is called 'blue' here -> blue.",
+      "answer": "Blue"
+    },
+    {
+      "question": "If MASTER is coded as RETSAM, how is PYTHON coded?",
+      "shortcut": "Simple reversal of the word.",
+      "answer": "NOHTYP"
+    }
+  ],
+  "19": [
+    {
+      "question": "Priya ranks 12th from the top and 23rd from the bottom in her class. How many students are in the class?",
+      "shortcut": "Total = Top + Bottom - 1 = 12 + 23 - 1 = 34.",
+      "answer": "34"
+    },
+    {
+      "question": "In a row of 40 students, Aman is 15th from the left. What is his rank from the right?",
+      "shortcut": "Right = Total - Left + 1 = 40 - 15 + 1 = 26th.",
+      "answer": "26th"
+    },
+    {
+      "question": "In a row of 50 people, A is 10th from the left and B is 15th from the right. How many people sit between them?",
+      "shortcut": "No overlap (10+15 < 50): Between = 50 - (10 + 15) = 25.",
+      "answer": "25"
+    },
+    {
+      "question": "Five friends A, B, C, D, E sit in a row facing North. A is left of B. C is right of B. D is right of C. E is left of A. Who is in the middle?",
+      "shortcut": "Order from left to right: E - A - B - C - D -> Middle is B.",
+      "answer": "B"
+    },
+    {
+      "question": "Six people sit around a circular table facing center. Opposite positions are separated by how many seats?",
+      "shortcut": "In a circle of n=6, opposite is n/2 = 3rd left/right (2 people between).",
+      "answer": "3rd to the left or right"
+    },
+    {
+      "question": "A is taller than B but shorter than C. D is taller than C. Who is the tallest?",
+      "shortcut": "Chain: D > C > A > B -> Tallest is D.",
+      "answer": "D"
+    },
+    {
+      "question": "Data Sufficiency: What is the value of x? (I) x + y = 10. (II) x - y = 4.",
+      "shortcut": "2 distinct linear equations in 2 variables -> unique (x=7, y=3) using BOTH.",
+      "answer": "Both I and II together are sufficient"
+    },
+    {
+      "question": "Data Sufficiency: Is integer n even? (I) n² is even. (II) n > 0.",
+      "shortcut": "Square of an integer is even iff n itself is even -> Statement I alone suffices.",
+      "answer": "Statement I alone is sufficient"
+    },
+    {
+      "question": "Data Sufficiency: What is the area of a rectangle? (I) Length = 10 cm. (II) Perimeter = 32 cm.",
+      "shortcut": "From P=2(L+B) and L=10, we get B=6 and Area=60 -> BOTH needed.",
+      "answer": "Both I and II together are sufficient"
+    },
+    {
+      "question": "Data Sufficiency: What is the area of a circle? (I) Diameter = 14 cm. (II) Circumference = 44 cm.",
+      "shortcut": "Either diameter OR circumference gives radius r -> EITHER alone suffices.",
+      "answer": "Either I alone or II alone is sufficient"
+    },
+    {
+      "question": "In a row, A is 18th from the left and B is 18th from the right. When they swap, A becomes 25th from the left. Total people?",
+      "shortcut": "Total = A's new left + B's old right - 1 = 25 + 18 - 1 = 42.",
+      "answer": "42"
+    },
+    {
+      "question": "How many handshakes happen when 8 people shake hands with each other once?",
+      "shortcut": "C(n, 2) = n(n-1)/2 = 8×7/2 = 28.",
+      "answer": "28"
+    },
+    {
+      "question": "In a round-robin tournament of 10 teams (each plays every other once), total matches?",
+      "shortcut": "n(n-1)/2 = 10×9/2 = 45.",
+      "answer": "45"
+    },
+    {
+      "question": "P sits 3rd to the left of Q in a circle of 8 facing center. What is Q's position relative to P?",
+      "shortcut": "Opposite direction, same count -> 3rd to the right of P.",
+      "answer": "3rd to the right"
+    },
+    {
+      "question": "In a row of 30, Neha is 20th from left and Ritu is 18th from right. How many people sit between them?",
+      "shortcut": "Overlap (20+18=38 > 30): Between = (20+18) - 30 - 2 = 6.",
+      "answer": "6"
+    },
+    {
+      "question": "Five exams M, P, C, E, H are held Mon–Fri. C is on Wed, M before C, E immediately after C, H on Fri. When is P?",
+      "shortcut": "Wed=C, Thu=E, Fri=H. M & P are Mon/Tue; exact order depends on clue.",
+      "answer": "Monday or Tuesday (M before C)"
+    },
+    {
+      "question": "Data Sufficiency: Who is the oldest among A, B, C? (I) A > B. (II) B > C.",
+      "shortcut": "Combine: A > B > C -> A is oldest. BOTH required.",
+      "answer": "Both I and II together are sufficient"
+    },
+    {
+      "question": "A clock strikes 6 times in 5 seconds. How long does it take to strike 12 times?",
+      "shortcut": "6 strikes = 5 gaps -> 1 sec/gap. 12 strikes = 11 gaps -> 11 sec.",
+      "answer": "11 seconds"
+    }
+  ],
+  "20": [
+    {
+      "question": "If A:B = 2:3 and B:C = 4:5, find A:B:C.",
+      "shortcut": "Match B to LCM(3,4)=12 -> A:B = 8:12, B:C = 12:15 -> 8:12:15.",
+      "answer": "8 : 12 : 15"
+    },
+    {
+      "question": "Divide ₹1,200 between A and B in the ratio 3:5. What is B's share?",
+      "shortcut": "Total parts = 8. B = (5/8) × 1200 = ₹750.",
+      "answer": "₹750"
+    },
+    {
+      "question": "Find the mean proportional between 9 and 16.",
+      "shortcut": "√(a × b) = √(9 × 16) = √144 = 12.",
+      "answer": "12"
+    },
+    {
+      "question": "Find the fourth proportional to 4, 8, and 12.",
+      "shortcut": "d = (b × c) / a = (8 × 12) / 4 = 24.",
+      "answer": "24"
+    },
+    {
+      "question": "Find the third proportional to 4 and 12.",
+      "shortcut": "c = b² / a = 144 / 4 = 36.",
+      "answer": "36"
+    },
+    {
+      "question": "If 2A = 3B = 4C, find A:B:C.",
+      "shortcut": "Divide by LCM(2,3,4)=12 -> A/6 = B/4 = C/3 -> 6:4:3.",
+      "answer": "6 : 4 : 3"
+    },
+    {
+      "question": "A invests ₹5,000 for 12 months and B invests ₹10,000 for 6 months. Total profit ₹18,000. Find A's share.",
+      "shortcut": "Ratio = (5000×12):(10000×6) = 1:1 -> A gets ₹9,000.",
+      "answer": "₹9,000"
+    },
+    {
+      "question": "A, B, C invest in ratio 2:3:5 for a year. If total profit is ₹50,000, find C's share.",
+      "shortcut": "Total parts = 10. C = (5/10) × 50,000 = ₹25,000.",
+      "answer": "₹25,000"
+    },
+    {
+      "question": "Two numbers are in ratio 4:5 and their sum is 90. Find the larger number.",
+      "shortcut": "9 parts = 90 -> 1 part = 10 -> larger = 50.",
+      "answer": "50"
+    },
+    {
+      "question": "Two numbers are in ratio 3:7. If 5 is added to each, ratio becomes 1:2. Find the smaller number.",
+      "shortcut": "(3x+5)/(7x+5) = 1/2 -> 6x+10 = 7x+5 -> x=5 -> smaller = 15.",
+      "answer": "15"
+    },
+    {
+      "question": "A mixture of 60 L contains milk and water in ratio 2:1. How much water must be added to make it 1:2?",
+      "shortcut": "Milk = 40 L, Water = 20 L. For 1:2, Water must be 80 L -> add 60 L.",
+      "answer": "60 L"
+    },
+    {
+      "question": "A bag has ₹1, 50p, and 25p coins in ratio 2:3:4 totaling ₹45. Find number of ₹1 coins.",
+      "shortcut": "Value ratio = 2×1 : 3×0.5 : 4×0.25 = 2 : 1.5 : 1 (sum 4.5). ₹1 share = 20 -> 20 coins.",
+      "answer": "20"
+    },
+    {
+      "question": "If x:y = 3:4, find (2x + 3y) : (3x + 2y).",
+      "shortcut": "Plug x=3, y=4 -> (6+12) : (9+8) = 18 : 17.",
+      "answer": "18 : 17"
+    },
+    {
+      "question": "Present ages of A and B are in ratio 4:5. After 6 years, ratio becomes 5:6. Find A's age.",
+      "shortcut": "Each ratio step (+1 part) = 6 years -> A = 4 × 6 = 24 yrs.",
+      "answer": "24 years"
+    },
+    {
+      "question": "In what ratio must ₹40/kg rice be mixed with ₹60/kg rice to get ₹45/kg mixture?",
+      "shortcut": "Alligation: (60 - 45) : (45 - 40) = 15 : 5 = 3 : 1.",
+      "answer": "3 : 1"
+    },
+    {
+      "question": "A invests ₹6,000 for 8 months, B invests ₹8,000 for 9 months. Profit ratio?",
+      "shortcut": "(6×8) : (8×9) = 48 : 72 = 2 : 3.",
+      "answer": "2 : 3"
+    },
+    {
+      "question": "Gold is 19 times heavier than water and copper is 9 times heavier. In what ratio mix to get 15 times?",
+      "shortcut": "Alligation: (15 - 9) : (19 - 15) = 6 : 4 = 3 : 2.",
+      "answer": "3 : 2"
+    },
+    {
+      "question": "If A is 20% more than B, what is A:B?",
+      "shortcut": "120 : 100 = 6 : 5.",
+      "answer": "6 : 5"
+    }
+  ],
+  "21": [
+    {
+      "question": "Find the LCM of 12, 18, and 24.",
+      "shortcut": "Prime factors: 2³ × 3² = 8 × 9 = 72.",
+      "answer": "72"
+    },
+    {
+      "question": "Find the HCF of 36, 48, and 60.",
+      "shortcut": "Common factor = 12 (36=12×3, 48=12×4, 60=12×5).",
+      "answer": "12"
+    },
+    {
+      "question": "LCM and HCF of two numbers are 144 and 12. If one number is 36, find the other.",
+      "shortcut": "Other = (144 × 12) / 36 = 48.",
+      "answer": "48"
+    },
+    {
+      "question": "Find the LCM of fractions 2/3, 4/9, and 5/6.",
+      "shortcut": "LCM(2,4,5) / HCF(3,9,6) = 20 / 3.",
+      "answer": "20/3"
+    },
+    {
+      "question": "Find the HCF of fractions 2/3, 4/9, and 8/15.",
+      "shortcut": "HCF(2,4,8) / LCM(3,9,15) = 2 / 45.",
+      "answer": "2/45"
+    },
+    {
+      "question": "Three bells toll at intervals of 6, 8, and 12 seconds. If they toll together at 10:00:00, when next?",
+      "shortcut": "LCM(6, 8, 12) = 24 seconds -> 10:00:24.",
+      "answer": "10:00:24"
+    },
+    {
+      "question": "Find the least number which when divided by 6, 8, and 10 leaves remainder 3 in each case.",
+      "shortcut": "LCM(6, 8, 10) + 3 = 120 + 3 = 123.",
+      "answer": "123"
+    },
+    {
+      "question": "Two numbers are in ratio 3:4 and their HCF is 5. Find their LCM.",
+      "shortcut": "Numbers are 15 & 20 -> LCM = 5 × 3 × 4 = 60.",
+      "answer": "60"
+    },
+    {
+      "question": "Find the greatest number that divides 43, 91, and 183 leaving the same remainder.",
+      "shortcut": "HCF of differences: |91-43|=48, |183-91|=92, |183-43|=140 -> HCF(48,92,140) = 4.",
+      "answer": "4"
+    },
+    {
+      "question": "Simplify: 2³ × 2⁵ ÷ 2⁴",
+      "shortcut": "2^(3 + 5 - 4) = 2⁴ = 16.",
+      "answer": "16"
+    },
+    {
+      "question": "Simplify: (27)^(2/3)",
+      "shortcut": "(3³)^(2/3) = 3² = 9.",
+      "answer": "9"
+    },
+    {
+      "question": "Simplify: (16)^(-3/4)",
+      "shortcut": "1 / (2⁴)^(3/4) = 1 / 2³ = 1/8.",
+      "answer": "1/8"
+    },
+    {
+      "question": "If 2^x = 64, find x.",
+      "shortcut": "64 = 2⁶ -> x = 6.",
+      "answer": "6"
+    },
+    {
+      "question": "If 3^(x-1) = 81, find x.",
+      "shortcut": "81 = 3⁴ -> x - 1 = 4 -> x = 5.",
+      "answer": "5"
+    },
+    {
+      "question": "Simplify: √50 + √18 - √8",
+      "shortcut": "5√2 + 3√2 - 2√2 = 6√2.",
+      "answer": "6√2"
+    },
+    {
+      "question": "Rationalize: 1 / (√3 - √2)",
+      "shortcut": "Multiply by conjugate (√3+√2)/(√3+√2) -> (√3+√2)/(3-2).",
+      "answer": "√3 + √2"
+    },
+    {
+      "question": "Which is larger: √2 or ∛3?",
+      "shortcut": "Raise both to LCM(2,3)=6th power: (√2)⁶ = 8, (∛3)⁶ = 9 -> ∛3 is larger.",
+      "answer": "∛3"
+    },
+    {
+      "question": "Find the value of (0.04)^(1/2) + (0.008)^(1/3).",
+      "shortcut": "0.2 + 0.2 = 0.4.",
+      "answer": "0.4"
+    }
+  ],
+  "22": [
+    {
+      "question": "Solve: x² - 9x + 20 = 0",
+      "shortcut": "Signs (-, +) -> both positive. Factors of 20 summing to 9: 4 & 5.",
+      "answer": "x = 4, 5"
+    },
+    {
+      "question": "Solve: x² + 7x + 12 = 0",
+      "shortcut": "Signs (+, +) -> both negative. Factors of 12 summing to 7: 3 & 4.",
+      "answer": "x = -3, -4"
+    },
+    {
+      "question": "Solve: x² - x - 12 = 0",
+      "shortcut": "Factors of -12 summing to +1 (flipped sign): +4 & -3.",
+      "answer": "x = 4, -3"
+    },
+    {
+      "question": "Compare: (I) x² - 5x + 6 = 0  (II) y² - 9y + 20 = 0",
+      "shortcut": "x = 2, 3 and y = 4, 5 -> every x < every y.",
+      "answer": "x < y"
+    },
+    {
+      "question": "Compare: (I) x² + 5x + 6 = 0  (II) y² - 5y + 6 = 0",
+      "shortcut": "Sign trick! (+,+) gives (-,-) and (-,+) gives (+,+) -> x < y without factoring.",
+      "answer": "x < y"
+    },
+    {
+      "question": "Compare: (I) x² - 4 = 0  (II) y² - 9 = 0",
+      "shortcut": "x = ±2, y = ±3. +2 > -3 and -2 < +3 -> No relation.",
+      "answer": "No relation (can't be determined)"
+    },
+    {
+      "question": "Compare: (I) x² = 25  (II) y = √25",
+      "shortcut": "x = +5, -5; principal square root y = +5 only -> x ≤ y.",
+      "answer": "x ≤ y"
+    },
+    {
+      "question": "Find the sum and product of roots of 2x² - 8x + 6 = 0.",
+      "shortcut": "Sum = -b/a = 8/2 = 4; Product = c/a = 6/2 = 3.",
+      "answer": "Sum = 4, Product = 3"
+    },
+    {
+      "question": "Find the discriminant D of x² - 6x + 9 = 0 and nature of roots.",
+      "shortcut": "D = b² - 4ac = 36 - 36 = 0 -> real and equal roots.",
+      "answer": "D = 0 (real and equal)"
+    },
+    {
+      "question": "For what value of k does x² - kx + 16 = 0 have equal roots?",
+      "shortcut": "D = 0 -> k² = 64 -> k = ±8.",
+      "answer": "k = ±8"
+    },
+    {
+      "question": "Compare: (I) x² - 11x + 30 = 0  (II) y² - 9y + 20 = 0",
+      "shortcut": "x = 5, 6 and y = 4, 5 -> x ≥ y.",
+      "answer": "x ≥ y"
+    },
+    {
+      "question": "Solve: 2x² - 7x + 3 = 0",
+      "shortcut": "Product 2×3=6, sum 7 -> 6 & 1, divide by a=2 -> 3 & 0.5.",
+      "answer": "x = 3, 0.5"
+    },
+    {
+      "question": "Solve inequality: |x - 3| < 5",
+      "shortcut": "-5 < x - 3 < 5 -> add 3 -> -2 < x < 8.",
+      "answer": "-2 < x < 8"
+    },
+    {
+      "question": "Solve inequality: x² - 4x + 3 < 0",
+      "shortcut": "(x - 1)(x - 3) < 0 -> strictly between the roots.",
+      "answer": "1 < x < 3"
+    },
+    {
+      "question": "Compare: (I) x² + x - 12 = 0  (II) y² - 2y - 15 = 0",
+      "shortcut": "Both constant terms c < 0 -> each has + and - root -> No relation.",
+      "answer": "No relation (can't be determined)"
+    },
+    {
+      "question": "If α, β are roots of x² - 5x + 6 = 0, find α² + β².",
+      "shortcut": "(α + β)² - 2αβ = 25 - 12 = 13.",
+      "answer": "13"
+    },
+    {
+      "question": "Form the quadratic equation whose roots are 3 and -5.",
+      "shortcut": "x² - (sum)x + (product) = x² - (-2)x + (-15) = 0.",
+      "answer": "x² + 2x - 15 = 0"
+    },
+    {
+      "question": "If one root of x² - 7x + k = 0 is 2, find the other root and k.",
+      "shortcut": "Sum = 7 -> other root = 5. Product k = 2 × 5 = 10.",
+      "answer": "Other root = 5, k = 10"
+    }
+  ],
+  "23": [
+    {
+      "question": "Pie Chart: Total budget is ₹1,80,000. Marketing occupies 72°. Find the Marketing budget.",
+      "shortcut": "72° / 360° = 1/5 = 20% -> 1,80,000 / 5 = ₹36,000.",
+      "answer": "₹36,000"
+    },
+    {
+      "question": "Pie Chart: Convert 25% into central angle degrees.",
+      "shortcut": "1% = 3.6° -> 25 × 3.6° = 90°.",
+      "answer": "90°"
+    },
+    {
+      "question": "Pie Chart: Convert 54° into percentage share.",
+      "shortcut": "54 / 3.6 = 15%.",
+      "answer": "15%"
+    },
+    {
+      "question": "Bar Chart: Sales grew from ₹40 Cr in 2022 to ₹50 Cr in 2023. Find % growth.",
+      "shortcut": "(50 - 40) / 40 × 100 = 10/40 × 100 = 25%.",
+      "answer": "25%"
+    },
+    {
+      "question": "Table: Monthly revenue (in ₹L) is 12, 18, 24, 26. Find average monthly revenue.",
+      "shortcut": "Sum = 80 -> 80 / 4 = 20 L.",
+      "answer": "₹20 Lakh"
+    },
+    {
+      "question": "Line Chart: Users grew from 1,000 to 1,210 in 2 years. Find annual growth rate (CAGR).",
+      "shortcut": "1210/1000 = 1.21 = (1.1)² -> 10% per year.",
+      "answer": "10% p.a."
+    },
+    {
+      "question": "Table: Dept A has 120 staff (75% male). Dept B has 80 staff (50% male). Overall % male?",
+      "shortcut": "Males = 90 + 40 = 130. Total = 200 -> 130/200 = 65%.",
+      "answer": "65%"
+    },
+    {
+      "question": "Approximation: Find approximate value of 487 / 1992 in %.",
+      "shortcut": "Round to 490 / 2000 = 24.5% (exact: 24.45%).",
+      "answer": "≈ 24.5%"
+    },
+    {
+      "question": "Fraction Compare: Which is larger, 17/24 or 13/19?",
+      "shortcut": "Cross-multiply: 17×19 = 323 vs 13×24 = 312 -> 17/24 is larger.",
+      "answer": "17/24"
+    },
+    {
+      "question": "Pie Chart: Rent is 108° and Food is 72°. By what % is Rent more than Food?",
+      "shortcut": "Compare angles directly: (108 - 72) / 72 × 100 = 36/72 × 100 = 50%.",
+      "answer": "50%"
+    },
+    {
+      "question": "Bar Chart: Exports were 200 (2021), 240 (2022), 300 (2023). Which year had higher % jump?",
+      "shortcut": "2022: +40/200 = +20%. 2023: +60/240 = +25% -> 2023.",
+      "answer": "2023 (+25%)"
+    },
+    {
+      "question": "Table: Cost = ₹800, Profit % = 25%. Find Revenue.",
+      "shortcut": "Revenue = 800 × 1.25 = ₹1,000.",
+      "answer": "₹1,000"
+    },
+    {
+      "question": "DI Ratio: Company X revenue is ₹450 Cr and Company Y is ₹600 Cr. Ratio X:Y?",
+      "shortcut": "Divide both by 150 -> 3 : 4.",
+      "answer": "3 : 4"
+    },
+    {
+      "question": "DI Difference: In ₹50,000 total, A is 38% and B is 22%. Difference between A and B?",
+      "shortcut": "(38 - 22)% = 16% of 50,000 = ₹8,000.",
+      "answer": "₹8,000"
+    },
+    {
+      "question": "Line Chart: Defect rate dropped from 8% to 2%. Find % reduction in defect rate.",
+      "shortcut": "(8 - 2) / 8 × 100 = 6/8 = 75% reduction (not 6%!).",
+      "answer": "75% reduction"
+    },
+    {
+      "question": "Table: Pass % in CS is 85% of 200 students, IT is 70% of 100 students. Total passed?",
+      "shortcut": "170 + 70 = 240 students.",
+      "answer": "240 students"
+    },
+    {
+      "question": "Pie Chart: If Savings = ₹15,000 represents 60° of monthly income, find total monthly income.",
+      "shortcut": "60° / 360° = 1/6 of income -> 15,000 × 6 = ₹90,000.",
+      "answer": "₹90,000"
+    },
+    {
+      "question": "Approximation: 19.8% of 1,503 ≈ ?",
+      "shortcut": "20% of 1,500 = 300.",
+      "answer": "≈ 300"
+    }
   ]
 }
