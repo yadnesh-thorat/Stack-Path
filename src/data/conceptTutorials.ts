@@ -291,7 +291,7 @@ export const CONCEPT_TUTORIALS: Record<string, ConceptTutorial> = {
   },
   'sql-1': {
     deepTheory: [
-      'SQL is **declarative**: you describe *what* columns and rows you want, and the database query planner decides *how* to fetch them. However, SQL evaluates clauses in a strict logical order: `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY` -> `LIMIT`.',
+      'SQL is **declarative**: you describe *what* columns and rows you want, and the database query planner decides *how* to fetch them. However, SQL evaluates clauses in a strict logical order: `FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.',
       'Every column has a strict schema type (`INT`, `DECIMAL(p, s)` for exact currency, `VARCHAR(n)` for text, `DATE`/`TIMESTAMP`, `BOOLEAN`), and missing values are represented by `NULL` (checked via `IS NULL`, never `= NULL`).',
     ],
     examples: [
@@ -300,6 +300,144 @@ export const CONCEPT_TUTORIALS: Record<string, ConceptTutorial> = {
         code: 'SELECT name, COALESCE(bonus, 0) AS bonus\nFROM employees\nWHERE department = \'Engineering\' AND salary >= 90000\nORDER BY salary DESC;',
         output: 'Engineering rows sorted highest salary first, NULL bonus -> 0',
         explanation: '`COALESCE(bonus, 0)` cleanly replaces `NULL` with `0` in query output.',
+      },
+    ],
+  },
+  'sql-2': {
+    deepTheory: [
+      '`GROUP BY` collapses rows sharing the same key into buckets so aggregate functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) return one summary row per group. You can also group by **multiple columns** (e.g. `GROUP BY department, city`).',
+      'Know the three `COUNT` variants: `COUNT(*)` counts **every row** including `NULL`s; `COUNT(col)` counts only non-`NULL` values; `COUNT(DISTINCT col)` counts unique non-`NULL` values. `AVG(col)` also ignores `NULL`s (`SUM / non-NULL COUNT`).',
+    ],
+    examples: [
+      {
+        title: 'WHERE + GROUP BY + HAVING Together',
+        code: 'SELECT department, COUNT(*) AS emp_cnt, AVG(salary) AS avg_sal\nFROM Employees\nWHERE salary > 40000\nGROUP BY department\nHAVING COUNT(*) >= 2\nORDER BY avg_sal DESC;',
+        output: 'IT | 2 | 70000\nFinance | 2 | 70000\nSales | 3 | 55000',
+        explanation: '`WHERE` removes low earners first; `GROUP BY` creates department buckets; `HAVING` removes departments with fewer than 2 qualifying employees.',
+      },
+      {
+        title: 'COUNT(*) vs COUNT(col)',
+        code: 'SELECT COUNT(*) AS all_rows, COUNT(manager_id) AS has_manager\nFROM Employees;',
+        output: 'all_rows=5 | has_manager=4',
+        explanation: 'The CEO has `manager_id = NULL`, so `COUNT(manager_id)` skips that row while `COUNT(*)` counts it.',
+      },
+    ],
+  },
+  'sql-3': {
+    deepTheory: [
+      'Relational databases split data across tables to prevent duplication. `JOIN` stitches tables back together side-by-side on a matching key (`ON e.dept_id = d.id`).',
+      '`INNER JOIN` returns only matched rows; `LEFT JOIN` keeps every left row (padding unmatched right columns with `NULL`); `SELF JOIN` joins a table to itself using two aliases (like `e` and `m` for employees and managers).',
+    ],
+    examples: [
+      {
+        title: 'Anti-Join: Finding Unmatched Rows',
+        code: 'SELECT d.dept_name\nFROM Departments d\nLEFT JOIN Employees e ON d.id = e.dept_id\nWHERE e.id IS NULL;',
+        output: 'Design',
+        explanation: 'Keeping all departments on the left and checking `WHERE e.id IS NULL` cleanly returns departments with zero employees.',
+      },
+      {
+        title: 'Self Join: Employee -> Manager',
+        code: 'SELECT e.name AS employee, m.name AS manager\nFROM Employees e\nLEFT JOIN Employees m ON e.manager_id = m.id;',
+        output: 'Alice | NULL\nBob   | Alice',
+        explanation: 'Using `LEFT JOIN` ensures the top-level manager (`manager_id IS NULL`) is still included.',
+      },
+    ],
+  },
+  'sql-4': {
+    deepTheory: [
+      'A **CTE (`WITH name AS (...)`)** defines a named temporary result at the top of a query so multi-step transformations read top-to-bottom instead of inside-out nested subqueries.',
+      'For checking existence, **`EXISTS`** short-circuits on the first match and safely avoids the `NOT IN` + `NULL` trap (where a single `NULL` in a `NOT IN` subquery causes the whole query to return 0 rows).',
+    ],
+    examples: [
+      {
+        title: 'Safe Exclusion with NOT EXISTS',
+        code: 'SELECT c.name\nFROM Customers c\nWHERE NOT EXISTS (\n    SELECT 1 FROM Orders o WHERE o.customer_id = c.id\n);',
+        output: 'Gamma',
+        explanation: '`NOT EXISTS` handles `NULL` foreign keys safely and stops scanning as soon as one order matches.',
+      },
+    ],
+  },
+  'sql-5': {
+    deepTheory: [
+      'Unlike `GROUP BY` (which collapses rows), **window functions (`OVER (...)`)** compute rankings, running sums, or neighbor values while preserving every original row.',
+      'For ties like `[80000, 80000, 60000]`: `ROW_NUMBER()` gives `1, 2, 3`, `RANK()` gives `1, 1, 3` (skips 2), and `DENSE_RANK()` gives `1, 1, 2` (no gaps — ideal for Nth highest salary).',
+    ],
+    examples: [
+      {
+        title: 'Top-2 Per Department Using CTE + DENSE_RANK',
+        code: 'WITH Ranked AS (\n    SELECT name, dept_id, salary,\n           DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS drnk\n    FROM Employees\n)\nSELECT name, dept_id, salary\nFROM Ranked\nWHERE drnk <= 2;',
+        output: 'Top 2 earners in each department (ties included)',
+        explanation: 'Wrap window functions in a CTE because `WHERE` runs before window functions are computed.',
+      },
+    ],
+  },
+  'sql-6': {
+    deepTheory: [
+      '`WHERE` supports expressive predicates: `BETWEEN a AND b` (inclusive on both ends), `IN (...)` (cleaner than chained `OR`s), and `LIKE` (`%` matches any sequence, `_` matches exactly one character).',
+      'Always be careful with `NULL`: SQL uses **three-valued logic** (`TRUE`, `FALSE`, `UNKNOWN`). Comparing `col = NULL` or `col != NULL` always yields `UNKNOWN`, so rows are dropped — use `IS NULL` / `IS NOT NULL`.',
+    ],
+    examples: [
+      {
+        title: 'Pattern Matching & Operator Precedence',
+        code: 'SELECT name, salary\nFROM Employees\nWHERE (dept_id = 1 OR dept_id = 3)\n  AND name LIKE \'_o%\';',
+        output: 'Bob | 82000',
+        explanation: 'Parentheses force `OR` to evaluate before `AND`. `\'_o%\'` matches any name whose 2nd letter is `o`.',
+      },
+    ],
+  },
+  'sql-7': {
+    deepTheory: [
+      'The single most tested SQL interview rule is **logical execution order**: `FROM`/`JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.',
+      'Because `WHERE` runs *before* `GROUP BY`, it filters individual rows and directly affects which rows enter `COUNT()`, `SUM()`, and `AVG()`. `HAVING` runs *after* `GROUP BY` and filters the resulting groups.',
+    ],
+    examples: [
+      {
+        title: 'Full Pipeline Execution Query',
+        code: 'SELECT department, COUNT(*) AS cnt, AVG(salary) AS avg_sal\nFROM Employees\nWHERE salary > 40000\nGROUP BY department\nHAVING AVG(salary) > 50000\nORDER BY avg_sal DESC\nLIMIT 3;',
+        output: 'IT | 2 | 70000\nFinance | 2 | 70000\nSales | 3 | 55000',
+        explanation: 'Step order: read table -> filter salary -> group by dept -> filter avg -> select cols -> sort -> keep top 3.',
+      },
+    ],
+  },
+  'sql-8': {
+    deepTheory: [
+      '`CASE WHEN` lets you categorize rows or compute conditional aggregates (`SUM(CASE WHEN ... THEN 1 ELSE 0 END)`) in a single table scan instead of firing multiple queries.',
+      'Set operators stack results vertically (must share column count and compatible types). Prefer **`UNION ALL`** over `UNION` whenever duplicates are acceptable because it skips the expensive deduplication sort/hash.',
+    ],
+    examples: [
+      {
+        title: 'Conditional Aggregation (Single Scan)',
+        code: 'SELECT\n    department,\n    SUM(CASE WHEN salary >= 60000 THEN 1 ELSE 0 END) AS high_pay,\n    SUM(CASE WHEN salary < 60000 THEN 1 ELSE 0 END) AS std_pay\nFROM Employees\nGROUP BY department;',
+        output: 'IT | 2 | 1\nHR | 0 | 2',
+        explanation: 'Counts two different salary tiers in one pass over the table.',
+      },
+    ],
+  },
+  'sql-9': {
+    deepTheory: [
+      '`LAG(col, 1)` and `LEAD(col, 1)` look backward or forward inside a partition ordered by `ORDER BY`, eliminating slow self-joins for month-over-month or day-over-day comparisons.',
+      'For running totals and moving averages, explicitly write `ROWS BETWEEN ...` (e.g. `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`) so tied dates are accumulated row-by-row rather than lumped together.',
+    ],
+    examples: [
+      {
+        title: 'Month-over-Month Change with LAG()',
+        code: 'SELECT month, revenue,\n       revenue - LAG(revenue) OVER (ORDER BY month) AS mom_delta\nFROM MonthlySales;',
+        output: '2026-01 | 1000 | NULL\n2026-02 | 1250 | 250',
+        explanation: 'Row 1 has `NULL` because there is no previous month.',
+      },
+    ],
+  },
+  'sql-10': {
+    deepTheory: [
+      'Normalization (1NF atomic values, 2NF no partial dependency, 3NF no transitive dependency) prevents update anomalies in OLTP systems. Denormalize selectively only for read-heavy analytics.',
+      'A composite B-Tree index on `(dept_id, salary)` obeys the **leftmost prefix rule**: queries filtering `dept_id` or `(dept_id, salary)` use the index, while `WHERE salary > 50000` alone cannot. Never wrap indexed columns in functions (`YEAR(date)`).',
+    ],
+    examples: [
+      {
+        title: 'Index-Friendly Date Range & Parameterized Query',
+        code: '-- Index-friendly range (instead of YEAR(hire_date) = 2024)\nSELECT name FROM Employees\nWHERE hire_date >= $1 AND hire_date < $2;',
+        output: 'Uses B-Tree Index Scan safely with zero SQL injection risk',
+        explanation: 'Sargable range predicates keep the index usable, and `$1`/`$2` parameters block SQL injection.',
       },
     ],
   },

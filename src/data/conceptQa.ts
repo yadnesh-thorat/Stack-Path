@@ -328,8 +328,12 @@ export const CONCEPT_QA: Record<string, ConceptQaItem[]> = {
       a: '`WHERE` filters individual rows **before** grouping (`GROUP BY`), whereas `HAVING` filters aggregated groups **after** `GROUP BY` (e.g. `HAVING COUNT(*) > 5`).',
     },
     {
-      q: 'What is the difference between `COUNT(*)` and `COUNT(col)`?',
-      a: '`COUNT(*)` counts every row including `NULL`s, while `COUNT(col)` counts only non-`NULL` values in `col`.',
+      q: 'What is the difference between `COUNT(*)`, `COUNT(col)`, and `COUNT(DISTINCT col)`?',
+      a: '`COUNT(*)` counts every row including `NULL`s, `COUNT(col)` counts only non-`NULL` values in `col`, and `COUNT(DISTINCT col)` counts unique non-`NULL` values.',
+    },
+    {
+      q: 'Why does `WHERE COUNT(*) > 2` throw an error?',
+      a: '`WHERE` executes row-by-row *before* `GROUP BY`, so group aggregates do not exist yet. Move aggregate filters to `HAVING COUNT(*) > 2`.',
     },
   ],
   'sql-3': [
@@ -337,17 +341,71 @@ export const CONCEPT_QA: Record<string, ConceptQaItem[]> = {
       q: 'What is the difference between `INNER JOIN` and `LEFT JOIN`?',
       a: '`INNER JOIN` returns only rows that match in both tables. `LEFT JOIN` keeps all rows from the left table and fills unmatched right-table columns with `NULL`.',
     },
+    {
+      q: 'How do you find rows in Table A that have NO match in Table B?',
+      a: 'Use the anti-join pattern: `SELECT a.* FROM A a LEFT JOIN B b ON a.id = b.a_id WHERE b.id IS NULL;`.',
+    },
   ],
   'sql-4': [
     {
       q: 'When should you use a CTE (`WITH`) instead of a nested subquery?',
       a: 'CTEs make multi-step transformations readable, reusable within the same query, and support recursive hierarchies (`WITH RECURSIVE`).',
     },
+    {
+      q: 'Why is `NOT EXISTS` safer than `NOT IN (subquery)`?',
+      a: 'If the subquery inside `NOT IN` returns even one `NULL`, the entire comparison becomes `UNKNOWN` and returns 0 rows. `NOT EXISTS` handles `NULL` safely.',
+    },
   ],
   'sql-5': [
     {
       q: 'What is the difference between `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()`?',
       a: 'For ties `[100, 100, 90]`: `ROW_NUMBER()` gives `1, 2, 3`; `RANK()` gives `1, 1, 3` (skips 2); `DENSE_RANK()` gives `1, 1, 2` (no gaps).',
+    },
+    {
+      q: 'Why can you not put a window function directly in `WHERE`?',
+      a: '`WHERE` runs *before* window functions are evaluated. Wrap the query in a CTE or subquery and filter in the outer `WHERE`.',
+    },
+  ],
+  'sql-6': [
+    {
+      q: 'Is `BETWEEN 40000 AND 70000` inclusive or exclusive?',
+      a: 'Inclusive on **both** ends: it is equivalent to `>= 40000 AND <= 70000`.',
+    },
+    {
+      q: 'What is the difference between `%` and `_` in `LIKE`?',
+      a: '`%` matches zero, one, or many characters (e.g. `\'A%\'` starts with A). `_` matches **exactly one** character (e.g. `\'_A%\'` has A as the 2nd letter).',
+    },
+  ],
+  'sql-7': [
+    {
+      q: 'Should you write `HAVING department = \'IT\'` or `WHERE department = \'IT\'`?',
+      a: 'Always prefer `WHERE department = \'IT\'`. Row-level filters execute before grouping, making the query clearer and allowing indexes to prune rows early.',
+    },
+    {
+      q: 'Why should you avoid `SELECT` aliases inside `HAVING`?',
+      a: 'Logical execution runs `HAVING` before `SELECT`. Some DB engines allow aliases as an extension, but repeating the aggregate expression (e.g. `HAVING AVG(salary) > 50000`) works everywhere.',
+    },
+  ],
+  'sql-8': [
+    {
+      q: 'When should you prefer `UNION ALL` over `UNION`?',
+      a: 'Always prefer `UNION ALL` when duplicates are impossible or acceptable — it skips the extra sort/hash deduplication step that `UNION` performs.',
+    },
+  ],
+  'sql-9': [
+    {
+      q: 'What is the difference between `RANK()` and `DENSE_RANK()` for finding the 2nd highest salary?',
+      a: 'If two employees tie for 1st, `RANK()` outputs `1, 1, 3` (no rank `2` exists!), so `WHERE rnk = 2` returns empty. `DENSE_RANK()` outputs `1, 1, 2` and correctly finds the 2nd highest.',
+    },
+  ],
+  'sql-10': [
+    {
+      q: 'What is the leftmost prefix rule for composite indexes?',
+      a: 'An index on `(dept_id, salary)` speeds up queries filtering on `dept_id` alone or `(dept_id, salary)`, but generally **not** queries filtering only on `salary`.',
+    },
+    {
+      q: 'How do parameterized queries prevent SQL injection?',
+      a: 'They separate the SQL command structure from user input values (`$1`, `?`), so the database treats input strictly as data — never as executable SQL.',
     },
   ],
 };

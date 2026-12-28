@@ -17,6 +17,13 @@ export const SQL_THEORY: TheoryQA[] = [
   { id: 213, question: 'What is the difference between DELETE, TRUNCATE, and DROP?', answer: '`DELETE` removes specific rows (`WHERE`, logged, rollbackable). `TRUNCATE` quickly empties all rows. `DROP` deletes the entire table schema and data.' },
   { id: 214, question: 'What is UNION vs UNION ALL?', answer: '`UNION` combines two query results and removes duplicates (slower sort/hash). `UNION ALL` keeps all rows including duplicates (faster).' },
   { id: 215, question: 'What is SQL Injection and how do you prevent it?', answer: 'SQL Injection happens when untrusted user input is concatenated directly into a SQL string. Prevent it 100% by using parameterized queries / prepared statements (`$1`, `?`).' },
+  { id: 216, question: 'What is the difference between COUNT(*), COUNT(col), and COUNT(DISTINCT col)?', answer: '`COUNT(*)` counts every row including `NULL`s. `COUNT(col)` counts only non-`NULL` values in that column. `COUNT(DISTINCT col)` counts unique non-`NULL` values.' },
+  { id: 217, question: 'How do IN, BETWEEN, and LIKE work in WHERE?', answer: '`IN (a, b)` matches any value in the list (shorthand for `OR`). `BETWEEN a AND b` is inclusive (`>= a AND <= b`). `LIKE` matches text patterns (`%` = any characters, `_` = exactly one character).' },
+  { id: 218, question: 'What is the difference between EXISTS and IN (and the NOT IN NULL trap)?', answer: '`EXISTS` checks whether at least one matching row exists and short-circuits immediately. `NOT IN (subquery)` silently returns 0 rows if the subquery emits even a single `NULL`; always prefer `NOT EXISTS`.' },
+  { id: 219, question: 'What is a SELF JOIN and a CROSS JOIN?', answer: 'A `SELF JOIN` joins a table to itself using two aliases (e.g. `Employees e` and `Employees m` for employee-manager org charts). A `CROSS JOIN` produces every pair (`M × N`) with no `ON` condition.' },
+  { id: 220, question: 'How do CASE WHEN and Conditional Aggregation work?', answer: '`CASE WHEN ... THEN ... ELSE ... END` adds `if/else` branching inside SQL. Wrapping it inside `SUM(CASE WHEN cond THEN 1 ELSE 0 END)` lets you compute multiple filtered counts in a single table scan.' },
+  { id: 221, question: 'What do LAG(), LEAD(), and Running Totals do in SQL?', answer: '`LAG()` reads a previous row and `LEAD()` reads a next row inside `OVER (ORDER BY ...)` without self-joins. `SUM(amount) OVER (ORDER BY date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` computes an exact running total.' },
+  { id: 222, question: 'What is the Leftmost Prefix Rule for Composite Indexes?', answer: 'A composite B-Tree index on `(dept_id, salary)` speeds up queries filtering on `dept_id` alone or `(dept_id, salary)`, but generally cannot be used efficiently for `WHERE salary > 50000` alone.' },
 ];
 
 export function getSqlTheoryDeepDive(qa: TheoryQA): TheoryDeepDive {
@@ -48,6 +55,21 @@ export function getSqlTheoryDeepDive(qa: TheoryQA): TheoryDeepDive {
   } else if (q.includes('injection')) {
     snippet = `-- UNSAFE: "SELECT * FROM Users WHERE email = '" + input + "'"\n-- SAFE (Parameterized):\nSELECT * FROM Users WHERE email = $1;`;
     out = `Parameterized query treats input strictly as data`;
+  } else if (q.includes('count(*)')) {
+    snippet = `SELECT COUNT(*) AS all_rows,\n       COUNT(manager_id) AS non_null_mgr,\n       COUNT(DISTINCT dept_id) AS unique_depts\nFROM Employees;`;
+    out = `all_rows=5 | non_null_mgr=4 | unique_depts=3`;
+  } else if (q.includes('exists')) {
+    snippet = `SELECT c.name\nFROM Customers c\nWHERE NOT EXISTS (\n    SELECT 1 FROM Orders o WHERE o.customer_id = c.id\n);`;
+    out = `Gamma`;
+  } else if (q.includes('case when')) {
+    snippet = `SELECT dept_id,\n       SUM(CASE WHEN salary >= 75000 THEN 1 ELSE 0 END) AS high_earners\nFROM Employees\nGROUP BY dept_id;`;
+    out = `dept_id=1 | high_earners=2`;
+  } else if (q.includes('lag()')) {
+    snippet = `SELECT order_date, amount,\n       LAG(amount) OVER (ORDER BY order_date) AS prev_amount\nFROM Orders;`;
+    out = `2026-01-05 | 1200 | NULL\n2026-01-06 | 45   | 1200`;
+  } else if (q.includes('leftmost')) {
+    snippet = `CREATE INDEX idx_emp_dept_sal ON Employees(dept_id, salary);\n-- Uses index: WHERE dept_id = 1 AND salary > 50000`;
+    out = `Index Scan on idx_emp_dept_sal`;
   }
 
   return {
