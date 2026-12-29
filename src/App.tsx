@@ -422,6 +422,7 @@ export default function App() {
   const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
+  const [securityQaIdx, setSecurityQaIdx] = useState<number | null>(null);
   const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
@@ -1657,7 +1658,10 @@ export default function App() {
                                       <li key={s.id}>
                                         <button
                                           className={s.id === securityId ? 'on' : ''}
-                                          onClick={() => setSecurityId(s.id)}
+                                          onClick={() => {
+                                            setSecurityId(s.id);
+                                            setSecurityQaIdx(null);
+                                          }}
                                         >
                                           <ShieldCheck
                                             size={13}
@@ -1683,6 +1687,34 @@ export default function App() {
                                             {s.level === 'Beginner' ? 'B' : 'A'}
                                           </span>
                                         </button>
+                                        {s.interviewQA && s.interviewQA.length > 0 && (securityTier === 'qa' || s.id === securityId) && (
+                                          <ul style={{ marginLeft: 14, paddingLeft: 8, marginTop: 2, marginBottom: 4, borderLeft: '1px solid var(--line)' }}>
+                                            {s.interviewQA.map((qa, qIdx) => {
+                                              const isActiveQa = s.id === securityId && securityQaIdx === qIdx;
+                                              return (
+                                                <li key={qIdx}>
+                                                  <button
+                                                    type="button"
+                                                    className={isActiveQa ? 'on' : ''}
+                                                    style={{ fontSize: 11.5, padding: '4px 6px' }}
+                                                    onClick={() => {
+                                                      setSecurityId(s.id);
+                                                      setSecurityQaIdx(qIdx);
+                                                    }}
+                                                    title={qa.q}
+                                                  >
+                                                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', flex: 'none' }}>
+                                                      Q{qIdx + 1}
+                                                    </span>
+                                                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                      {cleanTitle(qa.q)}
+                                                    </span>
+                                                  </button>
+                                                </li>
+                                              );
+                                            })}
+                                          </ul>
+                                        )}
                                       </li>
                                     ))}
                                   </ul>
@@ -2584,6 +2616,7 @@ export default function App() {
               onToggleBookmark={() => toggleBookmark(`security:${topic.id}`)}
               note={notes[`security:${topic.id}`] || ''}
               onChangeNote={(val) => updateNote(`security:${topic.id}`, val)}
+              selectedQaIdx={securityQaIdx}
             />
           );
         })()}

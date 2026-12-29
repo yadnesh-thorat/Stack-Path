@@ -15,6 +15,7 @@ interface SecurityViewProps {
   onToggleBookmark: () => void;
   note: string;
   onChangeNote: (val: string) => void;
+  selectedQaIdx?: number | null;
 }
 
 export const SecurityView: React.FC<SecurityViewProps> = ({
@@ -24,15 +25,26 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
   onToggleBookmark,
   note,
   onChangeNote,
+  selectedQaIdx,
 }) => {
   const [copied, setCopied] = useState(false);
   const [openQa, setOpenQa] = useState<Set<number>>(() => new Set([0]));
   const [qaFilter, setQaFilter] = useState<'all' | 'Basic' | 'Advanced'>('all');
 
   useEffect(() => {
-    setOpenQa(new Set([0]));
     setQaFilter('all');
-  }, [topic.id]);
+    if (selectedQaIdx !== undefined && selectedQaIdx !== null && selectedQaIdx >= 0) {
+      setOpenQa(new Set([selectedQaIdx]));
+      setTimeout(() => {
+        document.getElementById(`sec-qa-${topic.id}-${selectedQaIdx}`)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+      }, 60);
+    } else {
+      setOpenQa(new Set([0]));
+    }
+  }, [topic.id, selectedQaIdx]);
 
   const toggleQa = (idx: number) => {
     setOpenQa((prev) => {
@@ -128,7 +140,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
           </div>
         </div>
 
-        <div style={{ border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', overflow: 'hidden' }}>
+        <div style={{ flexShrink: 0, border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', overflow: 'hidden' }}>
           <div
             style={{
               padding: '9px 12px',
@@ -168,7 +180,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
           const basicCount = topic.interviewQA.filter((i) => (i.level || 'Basic') === 'Basic').length;
           const advCount = topic.interviewQA.filter((i) => i.level === 'Advanced').length;
           return (
-          <div style={{ border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', overflow: 'hidden' }}>
+          <div style={{ flexShrink: 0, border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', overflow: 'hidden' }}>
             <div
               style={{
                 padding: '10px 12px',
@@ -251,177 +263,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
                 return (
                   <div
                     key={item.origIdx}
-                    style={{
-                      borderTop: displayIdx === 0 ? 'none' : '1px solid var(--line)',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleQa(item.origIdx)}
-                      style={{
-                        width: '100%',
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        justifyContent: 'space-between',
-                        gap: 10,
-                        padding: '10px 12px',
-                        textAlign: 'left',
-                        background: isOpen ? 'var(--accent-soft)' : 'transparent',
-                        border: 0,
-                        cursor: 'pointer',
-                        color: 'var(--ink)',
-                      }}
-                    >
-                      <span style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, minWidth: 0 }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                          <span
-                            style={{
-                              fontSize: 10,
-                              fontWeight: 700,
-                              textTransform: 'uppercase',
-                              letterSpacing: '0.05em',
-                              color: 'var(--accent)',
-                              fontFamily: 'var(--mono)',
-                            }}
-                          >
-                            Q{item.origIdx + 1} · {item.tag}
-                          </span>
-                          <span
-                            className={`diff-badge ${itemLevel === 'Basic' ? 'diff-easy' : 'diff-hard'}`}
-                            style={{ fontSize: 9.5, padding: '1px 6px' }}
-                          >
-                            {itemLevel}
-                          </span>
-                        </span>
-                        <span className="py-prose" style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.45 }}>
-                          {renderInline(item.q)}
-                        </span>
-                      </span>
-                      <ChevronDown
-                        size={15}
-                        style={{
-                          flex: 'none',
-                          marginTop: 4,
-                          color: 'var(--muted)',
-                          transform: isOpen ? 'rotate(180deg)' : 'none',
-                          transition: 'transform 150ms ease',
-                        }}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div
-                        className="py-prose"
-                        style={{
-                          padding: '10px 12px 12px',
-                          fontSize: 13,
-                          lineHeight: 1.6,
-                          color: 'var(--ink-2)',
-                          background: 'var(--surface)',
-                          borderTop: '1px solid var(--line)',
-                        }}
-                      >
-                        <strong style={{ color: 'var(--b-ink)' }}>Answer: </strong>
-                        {renderInline(item.a)}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          );
-        })()}
-
-        {topic.interviewQA && topic.interviewQA.length > 0 && (() => {
-          const filteredQa = topic.interviewQA
-            .map((item, origIdx) => ({ ...item, origIdx }))
-            .filter((item) => qaFilter === 'all' || (item.level || 'Basic') === qaFilter);
-          const basicCount = topic.interviewQA.filter((i) => (i.level || 'Basic') === 'Basic').length;
-          const advCount = topic.interviewQA.filter((i) => i.level === 'Advanced').length;
-          return (
-          <div style={{ border: '1px solid var(--line)', borderRadius: 10, background: 'var(--surface)', overflow: 'hidden' }}>
-            <div
-              style={{
-                padding: '10px 12px',
-                background: 'var(--surface-2)',
-                borderBottom: '1px solid var(--line)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-                flexWrap: 'wrap',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span
-                  style={{
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    color: 'var(--accent)',
-                  }}
-                >
-                  Expected Q&amp;A ({filteredQa.length})
-                </span>
-                <div style={{ display: 'inline-flex', gap: 4 }}>
-                  {(['all', 'Basic', 'Advanced'] as const).map((lvl) => {
-                    const active = qaFilter === lvl;
-                    const label =
-                      lvl === 'all'
-                        ? `All (${topic.interviewQA!.length})`
-                        : lvl === 'Basic'
-                          ? `Basic (${basicCount})`
-                          : `Advanced (${advCount})`;
-                    return (
-                      <button
-                        key={lvl}
-                        type="button"
-                        onClick={() => setQaFilter(lvl)}
-                        style={{
-                          height: 22,
-                          padding: '0 8px',
-                          borderRadius: 999,
-                          fontSize: 10.5,
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                          background: active ? 'var(--accent-soft)' : 'var(--surface)',
-                          color: active ? 'var(--accent)' : 'var(--muted)',
-                        }}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div style={{ display: 'inline-flex', gap: 6 }}>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ height: 24, padding: '0 8px', fontSize: 11 }}
-                  onClick={() => setOpenQa(new Set(filteredQa.map((i) => i.origIdx)))}
-                >
-                  Expand all
-                </button>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ height: 24, padding: '0 8px', fontSize: 11 }}
-                  onClick={() => setOpenQa(new Set())}
-                >
-                  Collapse all
-                </button>
-              </div>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              {filteredQa.map((item, displayIdx) => {
-                const isOpen = openQa.has(item.origIdx);
-                const itemLevel = item.level || 'Basic';
-                return (
-                  <div
-                    key={item.origIdx}
+                    id={`sec-qa-${topic.id}-${item.origIdx}`}
                     style={{
                       borderTop: displayIdx === 0 ? 'none' : '1px solid var(--line)',
                     }}
