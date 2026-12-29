@@ -422,7 +422,7 @@ export default function App() {
   const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
-  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced'>('all');
+  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -1587,20 +1587,39 @@ export default function App() {
                                 { id: 'all', label: 'All (22)' },
                                 { id: 'basic', label: 'Basic' },
                                 { id: 'advanced', label: 'Advanced' },
+                                { id: 'qa', label: 'Interview Q&A' },
                               ] as const).map((tier) => {
                                 const active = securityTier === tier.id;
                                 return (
                                   <button
                                     key={tier.id}
                                     type="button"
-                                    onClick={() => setSecurityTier(tier.id)}
+                                    onClick={() => {
+                                      setSecurityTier(tier.id);
+                                      if (tier.id === 'qa') {
+                                        if (securityId !== 21 && securityId !== 22) setSecurityId(21);
+                                      } else if (tier.id === 'basic') {
+                                        const cur = SECURITY_TOPICS.find((x) => x.id === securityId);
+                                        if (!cur || cur.level !== 'Beginner') {
+                                          const first = SECURITY_TOPICS.find((x) => x.level === 'Beginner');
+                                          if (first) setSecurityId(first.id);
+                                        }
+                                      } else if (tier.id === 'advanced') {
+                                        const cur = SECURITY_TOPICS.find((x) => x.id === securityId);
+                                        if (!cur || cur.level === 'Beginner') {
+                                          const first = SECURITY_TOPICS.find((x) => x.level !== 'Beginner');
+                                          if (first) setSecurityId(first.id);
+                                        }
+                                      }
+                                    }}
                                     style={{
-                                      flex: 1,
+                                      flex: '1 1 auto',
                                       height: 24,
-                                      padding: '0 6px',
+                                      padding: '0 7px',
                                       borderRadius: 6,
                                       fontSize: 11,
                                       fontWeight: 600,
+                                      whiteSpace: 'nowrap',
                                       cursor: 'pointer',
                                       border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
                                       background: active ? 'var(--accent-soft)' : 'var(--surface)',
@@ -1617,9 +1636,11 @@ export default function App() {
                                 (s) =>
                                   s.category === cat &&
                                   (securityTier === 'all' ||
-                                    (securityTier === 'basic'
-                                      ? s.level === 'Beginner'
-                                      : s.level === 'Intermediate' || s.level === 'Advanced')) &&
+                                    (securityTier === 'qa'
+                                      ? Boolean(s.interviewQA && s.interviewQA.length > 0)
+                                      : securityTier === 'basic'
+                                        ? s.level === 'Beginner'
+                                        : s.level === 'Intermediate' || s.level === 'Advanced')) &&
                                   (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
                                   (!searchQuery.trim() ||
                                     s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
