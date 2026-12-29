@@ -21,6 +21,7 @@ export interface SecurityTopic {
   };
   analogy: string;
   oneLiners: { q: string; a: string }[];
+  interviewQA?: { q: string; a: string; tag: string; level?: 'Basic' | 'Advanced'; tip?: string }[];
 }
 
 export const SECURITY_TOPICS: SecurityTopic[] = [
@@ -1045,6 +1046,324 @@ R (Result):    "Passed security code review & closed command injection risk."`,
       {
         q: 'How do you keep learning IT security?',
         a: 'Hands-on labs (TryHackMe/OverTheWire), reading OWASP Top 10 & CIS Guides, practicing secure coding reviews, and studying CompTIA Security+ fundamentals.',
+      },
+    ],
+  },
+
+  // ─── Module 7: 2-Round Technical Interview Q&A ───
+  {
+    id: 21,
+    category: '7. 2-Round Interview Q&A',
+    level: 'Intermediate',
+    title: 'Technical Round 1: Expected Q&A (Core, OS, Git & Scripting)',
+    summary:
+      'Round 1 usually validates your **core IT security fundamentals**, **Linux/Windows security basics**, **Git workflow**, and **Python/Bash/PowerShell scripting** fluency. Click any question below to practice answering first, then reveal the model answer.',
+    keyPoints: [
+      'Round 1 format: **30–45 min** screening covering definitions, quick comparisons, OS commands, Git hygiene, and 1–2 small scripting questions.',
+      'Answer structure: **1-sentence direct definition → quick example → how it applies to this role**.',
+      'Be honest if you do not know a tool—explain the underlying principle and how you would verify it in docs.',
+    ],
+    code: `# Round 1 Quick Command Cheat Sheet
+# Linux:
+ls -la                 # Check file permissions
+chmod 600 ~/.ssh/key   # Lock down private key
+ss -tulnp              # Open listening ports
+grep "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head
+
+# Windows (PowerShell):
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 10
+Get-LocalGroupMember -Group "Administrators"
+Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction
+
+# Git:
+git status && git diff --staged
+git commit -S -m "fix: validate input path"`,
+    codeLabel: 'Round 1 Cheat Sheet',
+    interviewTip:
+      'In Round 1, interviewers test **clarity and fundamentals**. Keep each answer under 45 seconds unless they ask you to go deeper.',
+    visual: {
+      title: 'Round 1 Focus Areas',
+      flow: [
+        { label: 'CIA & Crypto', sub: 'Core definitions', tone: 'accent' },
+        { label: 'Networking', sub: 'Ports · Firewall · TLS', tone: 'muted' },
+        { label: 'Linux / Win', sub: 'ACLs · Event IDs', tone: 'warn' },
+        { label: 'Git & Scripts', sub: 'Python · Bash · PS', tone: 'ok' },
+      ],
+      caption: 'Round 1 checks whether your foundation is solid enough to work safely under supervision.',
+    },
+    analogy:
+      'Round 1 is like a driving theory & parking check—prove you know the rules of the road, mirrors, and controls before heading onto the highway in Round 2.',
+    oneLiners: [
+      {
+        q: 'How long should a Round 1 answer be?',
+        a: '30–45 seconds: state the direct answer first, give one concrete example, and stop so the interviewer can steer deeper.',
+      },
+      {
+        q: 'What makes candidates stand out in Round 1?',
+        a: 'Accurate distinctions (Hashing vs Encryption, AuthN vs AuthZ, 401 vs 403) plus practical CLI commands.',
+      },
+    ],
+    interviewQA: [
+      {
+        level: 'Basic',
+        tag: 'Fundamentals',
+        q: 'What is the CIA Triad? Give one real-world control for each pillar.',
+        a: '**Confidentiality** prevents unauthorized viewing (AES-256 encryption, TLS, MFA). **Integrity** prevents unauthorized modification (SHA-256 hashes, digital signatures, signed Git commits). **Availability** keeps systems usable when needed (backups, redundancy, rate limiting, DDoS protection).',
+      },
+      {
+        level: 'Basic',
+        tag: 'Fundamentals',
+        q: 'What is the difference between Authentication and Authorization? Which HTTP status codes map to them?',
+        a: '**Authentication (AuthN)** verifies *who* you are (e.g., password + MFA) — failure returns `401 Unauthorized`. **Authorization (AuthZ)** checks *what* you are allowed to do (e.g., RBAC / ownership check) — failure returns `403 Forbidden`.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Fundamentals',
+        q: 'Explain the Principle of Least Privilege (PoLP) and why it matters.',
+        a: 'Every user, script, and service gets only the **minimum permissions needed** to do its job. If an account or script is compromised, PoLP strictly limits the blast radius so attackers cannot freely read databases or install software.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Fundamentals',
+        q: 'What is the difference between Threat, Vulnerability, and Risk?',
+        a: 'A **Vulnerability** is a weakness (unpatched SSH, hardcoded key). A **Threat** is anything that could exploit it (attacker, ransomware, human error). **Risk** is the combined likelihood and business impact (`Threat × Vulnerability × Impact`).',
+      },
+      {
+        level: 'Basic',
+        tag: 'Crypto',
+        q: 'Encoding vs Hashing vs Encryption — can you decrypt a SHA-256 hash?',
+        a: '**Encoding** (Base64) is reversible format conversion with *zero security*. **Hashing** (SHA-256) is **one-way** for integrity — you **cannot** decrypt a hash. **Encryption** (AES, RSA) is two-way with a key for confidentiality.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Crypto',
+        q: 'Symmetric vs Asymmetric encryption? Which one does HTTPS/TLS use?',
+        a: '**Symmetric** (AES-256) uses one shared key and is very fast. **Asymmetric** (RSA/ECC) uses a public/private key pair to solve key exchange. **HTTPS/TLS uses both (hybrid)**: asymmetric crypto for the handshake/certificate verification, then fast symmetric AES-GCM for actual traffic.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Crypto',
+        q: 'Why should passwords be salted and hashed with Argon2 or bcrypt instead of SHA-256?',
+        a: 'A unique **salt** per user ensures identical passwords produce different hashes, defeating rainbow tables. **Argon2/bcrypt** are intentionally slow and memory-hard, making brute-force cracking vastly more expensive than fast hashes like SHA-256 or MD5.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Networking',
+        q: 'Name the common ports you check during a server security audit.',
+        a: '`22` (SSH), `53` (DNS), `80` (HTTP), `443` (HTTPS), `445` (SMB), `3306` (MySQL), `3389` (RDP), and `5432` (PostgreSQL). Admin/DB ports (`22`, `3389`, `3306`, `5432`) should never be exposed directly to `0.0.0.0/0` — restrict them behind a VPN or private subnet.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Networking',
+        q: 'What is the difference between a Stateful and Stateless firewall?',
+        a: 'A **stateless** firewall inspects each packet in isolation against static IP/port rules. A **stateful** firewall tracks active connection state, so it knows return packets belong to an allowed outbound session and is harder to spoof.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Networking',
+        q: 'What is Defense in Depth?',
+        a: 'Layering multiple independent security controls (firewall, segmentation, MFA, input validation, encryption, logging/EDR) so that if one control fails, another still stops or detects the attack.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Linux',
+        q: 'What do `chmod 600`, `chmod 755`, and `chmod 777` mean? Why is `777` dangerous?',
+        a: 'Values are `r=4, w=2, x=1` for Owner/Group/Others. `600` = `rw-------` (owner only, required for SSH private keys). `755` = `rwxr-xr-x`. `777` gives **every local user** read, write, and execute rights, risking tampering or privilege escalation.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Linux',
+        q: 'Name 3 changes you make to harden SSH on a Linux server.',
+        a: 'In `/etc/ssh/sshd_config`: 1) `PermitRootLogin no`, 2) `PasswordAuthentication no` (use Ed25519 keys only), 3) restrict access with `AllowUsers` and firewall rule (`ufw`) limiting port 22 to the VPN/bastion subnet.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Windows',
+        q: 'Which Windows Security Event IDs do you check for login monitoring and account creation?',
+        a: '`4624` = Successful logon, `4625` = Failed logon (brute-force indicator), `4672` = Special/admin privileges assigned, and `4720` = New user account created.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Windows',
+        q: 'What is the difference between Share and NTFS permissions in Windows?',
+        a: 'NTFS permissions apply both locally and over the network; Share permissions apply only over the network. When both apply together, the **most restrictive** effective permission wins.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Git',
+        q: 'How does Git support security and compliance in a team?',
+        a: 'Git provides an auditable history of *who changed what, when, and why* (**integrity & accountability**). Using **protected `main` branches**, **mandatory PR code reviews**, **CI secret/SAST checks**, and **signed commits** (`git commit -S`) stops unreviewed or tampered code from reaching production.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Git',
+        q: 'Does adding `.env` to `.gitignore` remove it if it was already committed?',
+        a: 'No! `.gitignore` only ignores *untracked* files. You must run `git rm --cached .env`, rotate any leaked secrets immediately, and purge history (`git filter-repo`) if sensitive values were committed.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scripting',
+        q: 'Python: How would you find all IPs with 5+ failed SSH logins in `/var/log/auth.log`?',
+        a: 'Stream the file line-by-line (to keep RAM low), match the IP with a regex (`r"Failed password.*from (\\d+\\.\\d+\\.\\d+\\.\\d+)"`), count occurrences with `collections.Counter`, and print any IP where `count >= 5`.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scripting',
+        q: 'Bash: Why put `set -euo pipefail` at the top of a security automation script?',
+        a: '`-e` stops execution if a command fails, `-u` errors on undefined variables (preventing dangerous empty paths like `rm -rf "$DIR/"`), and `-o pipefail` catches failures occurring inside piped commands.',
+      },
+    ],
+  },
+  {
+    id: 22,
+    category: '7. 2-Round Interview Q&A',
+    level: 'Advanced',
+    title: 'Technical Round 2: Expected Q&A (Secure Coding, Scenarios & Code Review)',
+    summary:
+      'Round 2 dives deeper into **practical secure coding**, **real-world incident & client scenarios**, **code review judgment**, **documentation**, and **OS/hardening decisions** directly reflecting the Engineer – IT Security role.',
+    keyPoints: [
+      'Round 2 format: **45–60 min** with a senior engineer/lead reviewing code snippets, discussing realistic "what would you do if…" scenarios, and checking communication.',
+      'Always mention **escalating/communicating with your lead**, **preserving evidence**, **testing before production**, and **documenting the change & rollback plan**.',
+      'Tie secure coding fixes back to **allow-list validation**, **parameterization**, **server-side AuthZ**, and **least privilege**.',
+    ],
+    code: `# Round 2 Scenario Response Framework (C-P-D-E)
+1. Contain / Protect  -> Stop immediate risk (rotate key, isolate host, deny access)
+2. Pinpoint / Root    -> Check logs, Git history, code path, scope of impact
+3. Defend / Fix       -> Apply proper control (parameterize, least priv, patch)
+4. Document / Educate -> Write PR change log, rollback steps, add test/pre-commit check`,
+    codeLabel: 'Round 2 Framework',
+    interviewTip:
+      'In Round 2, interviewers value **structured, safe judgment** more than speed. Pause 5 seconds, think through the full impact, and walk through your steps calmly.',
+    visual: {
+      title: 'Round 2 Scenario Flow',
+      flow: [
+        { label: '1. Contain', sub: 'Stop active risk', tone: 'warn' },
+        { label: '2. Investigate', sub: 'Logs & root cause', tone: 'accent' },
+        { label: '3. Fix & Test', sub: 'Secure code + verify', tone: 'ok' },
+        { label: '4. Document', sub: 'PR · Rollback · Audit', tone: 'muted' },
+      ],
+      caption: 'Use this 4-step pattern for almost every incident, leak, or bug scenario in Round 2.',
+    },
+    analogy:
+      'Round 2 is the road test with real traffic—show you can stay calm, spot hazards early, apply the right control, and clearly explain your decision to your co-pilot (reviewer).',
+    oneLiners: [
+      {
+        q: 'Golden rule for Round 2 "leaked key" questions?',
+        a: 'Always say **revoke/rotate first** — deleting the file or commit alone never invalidates an exposed credential.',
+      },
+      {
+        q: 'Golden rule for Round 2 "hacked server" questions?',
+        a: 'Always say **isolate/contain without rebooting/wiping** so volatile logs and RAM evidence are preserved.',
+      },
+    ],
+    interviewQA: [
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'What is SQL Injection (SQLi) and how do you fix it in Python?',
+        a: 'SQLi occurs when untrusted input is concatenated directly into a SQL string, letting attackers alter query logic (e.g., `\' OR 1=1 --`). **Fix:** Always use **parameterized queries / prepared statements** (e.g., `cursor.execute("SELECT * FROM users WHERE name = ?", (user,))`) or safe ORM bindings — never rely on blacklisting keywords like `DROP`.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'Explain XSS (Stored vs Reflected) and the primary defenses.',
+        a: '**Stored XSS** saves malicious JS in the database and hits every viewer; **Reflected XSS** bounces a payload from a URL/input straight back to the victim. **Defenses:** Context-aware **output encoding/escaping**, avoid `innerHTML` / `dangerouslySetInnerHTML`, set a strong **`Content-Security-Policy` (CSP)**, and mark session cookies **`HttpOnly`**.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'A script runs `subprocess.run(f"ping -c 1 {host}", shell=True)`. What is the risk and how do you fix it?',
+        a: '**OS Command Injection** — if `host` is `8.8.8.8; rm -rf /`, the shell executes the extra command. **Fix:** Validate `host` against an allow-list regex/IP parser (`ipaddress.ip_address`), pass arguments as a list, and set **`shell=False`**: `subprocess.run(["ping", "-c", "1", host], shell=False, check=True)`.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'What is IDOR (Broken Access Control) and how do you prevent it?',
+        a: 'IDOR happens when an endpoint verifies a user is logged in, but **fails to verify they own the requested object** (e.g., changing `/api/invoices/101` to `/102`). **Fix:** Enforce server-side ownership/role checks on every request (`if inv.owner_id != current_user.id: return 403`) and deny by default.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'What security flags must a session cookie have, and what does each protect against?',
+        a: '`HttpOnly` blocks JS (`document.cookie`) from reading the token (protects against **XSS theft**). `Secure` ensures transmission **only over HTTPS** (prevents MitM sniffing). `SameSite=Lax` or `Strict` limits cross-site sends (mitigates **CSRF**). Also keep expiration short and rotate session ID on login.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Secure Coding',
+        q: 'Why is a JWT unsafe for storing passwords or sensitive user data?',
+        a: 'A standard JWT (JWS) is only **signed**, not encrypted — its payload is Base64URL-encoded, so anyone who intercepts it can decode and read every claim. Also always verify the signature and enforce an explicit algorithm (`alg`) allow-list on the server.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scenario',
+        q: 'You accidentally pushed an AWS API key to GitHub and deleted it in the next commit. Are you safe?',
+        a: '**No!** The key still exists in Git commit history and automated bots scrape keys within seconds. **Steps:** 1) **Revoke/rotate the key immediately** in AWS IAM, 2) Check CloudTrail logs for unauthorized use, 3) Rewrite history with `git filter-repo` & force-push, 4) Add `gitleaks` pre-commit hook and CI secret scanning so it cannot happen again.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scenario',
+        q: 'A client asks to ship a new feature by Friday and wants you to skip input validation to save time. What do you do?',
+        a: 'I would politely explain the concrete risk (e.g., SQLi/data breach costing far more than the time saved), propose a **fast safe alternative** (simple allow-list validation + parameterized query takes minutes), and if pushed to waive standards, **escalate to my security lead** so any risk acceptance is formally documented and approved.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scenario',
+        q: 'You suspect a Linux server has been compromised. What are your first steps?',
+        a: '**Do NOT reboot or wipe it** (that destroys RAM/forensic evidence). 1) **Contain** by isolating the host from the network (keep power on), 2) **Notify** the security lead / IR team, 3) Capture volatile info (`date -u`, `who -a`, `ps auxf`, `ss -tulnp`, `last -n 20`) to a read-only evidence location with SHA-256 hashes, and 4) Follow the NIST IR lifecycle for eradication, recovery, and lessons learned.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Scenario',
+        q: 'While reviewing a PR, you notice a try/except block that returns the raw Python traceback & SQL error to the client. What do you comment?',
+        a: 'Raw tracebacks expose internal file paths, library versions, and DB schema details useful to attackers. Suggest **logging the full exception securely server-side** (without passwords/tokens/PII) and returning a **generic safe message** with a correlation/reference ID (e.g., `500 Internal error. Ref: abc123`).',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Scenario',
+        q: 'A critical CVE is announced for a package used across 20 production servers. How do you handle patching?',
+        a: 'Follow a structured cycle: 1) Confirm which assets actually run the vulnerable version (**inventory**), 2) Prioritize by **CVSS + active exploitation + internet exposure**, 3) Apply any interim mitigation (WAF rule / restrict network access), 4) **Test the patch in staging** with a rollback plan, 5) Roll out safely, and 6) **Rescan to verify** the vulnerability is closed.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Code Review',
+        q: 'Walk me through your top 5 checklist items when performing a security code review.',
+        a: '1) **AuthN & AuthZ**: Protected endpoint + ownership/role checked server-side? 2) **Input/Output**: Allow-list validation, parameterized queries, escaped output, `shell=False`? 3) **Secrets**: Any hardcoded keys, tokens, or `.env` changes? 4) **Errors & Logging**: Safe user errors, no secrets/PII in logs, security events audited? 5) **Tests & Dependencies**: Negative security unit tests added and no vulnerable new packages?',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Hardening',
+        q: 'What is a CIS Benchmark and how do you use it when hardening Windows or Linux?',
+        a: 'CIS Benchmarks are industry-standard step-by-step baseline checklists (e.g., disable root SSH, enforce password/lockout policy, enable firewall & audit logging). **Level 1** gives essential practical hardening with minimal business impact; **Level 2** is stricter for high-security environments. Always verify changes in staging and document any exceptions.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Hardening',
+        q: 'What HTTP security headers would you recommend for a company web application?',
+        a: '`Strict-Transport-Security` (HSTS — force HTTPS), `Content-Security-Policy` (CSP — restrict script sources against XSS), `X-Content-Type-Options: nosniff` (prevent MIME sniffing), `X-Frame-Options: DENY` (prevent clickjacking), and `Referrer-Policy: strict-origin-when-cross-origin`.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Hardening',
+        q: 'How would you verify a downloaded binary or config update was not tampered with?',
+        a: 'Compare its **SHA-256 checksum** (`sha256sum` / `Get-FileHash`) against the official checksum fetched over a separate trusted HTTPS channel, and verify its **digital signature (GPG / Authenticode)** when available. In Python, compare digests using `hmac.compare_digest()` to prevent timing attacks.',
+      },
+      {
+        level: 'Basic',
+        tag: 'Documentation',
+        q: 'What must be included in technical documentation after you make a security change?',
+        a: '1) **Why / Risk & Ticket ID** (e.g., CVE or IDOR finding), 2) **Exact changes made** (PR link, config diff), 3) **Affected systems & owner**, 4) **Verification evidence** (test output / rescan proof), and 5) **Rollback steps** so the team can recover safely if anything breaks. Keep it version-controlled in Git alongside the code.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Security+',
+        q: 'Explain Zero Trust in simple terms. How is it different from traditional perimeter security?',
+        a: 'Traditional "castle-and-moat" security trusted anything once it was inside the office network/VPN. **Zero Trust** ("never trust, always verify") continuously checks **user identity (MFA), device posture, and least-privilege policy** on *every* request — whether inside or outside the network — using micro-segmentation.',
+      },
+      {
+        level: 'Advanced',
+        tag: 'Behavioral',
+        q: 'What do you do when you find a security issue you are not 100% sure how to fix?',
+        a: 'I avoid guessing or applying risky unverified changes in production. I **document what I observed** (steps, affected file/host, potential impact), **research official guidance** (OWASP, vendor docs, CIS), **bring a proposed safe fix to my supervisor/team**, and implement it through a peer-reviewed PR with tests.',
       },
     ],
   },

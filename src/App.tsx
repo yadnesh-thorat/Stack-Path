@@ -422,6 +422,7 @@ export default function App() {
   const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
+  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -1579,45 +1580,96 @@ export default function App() {
                         );
                       })
                       : mode === 'security'
-                        ? Array.from(new Set(SECURITY_TOPICS.map((s) => s.category))).map((cat) => {
-                          const items = SECURITY_TOPICS.filter(
-                            (s) =>
-                              s.category === cat &&
-                              (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
-                              (!searchQuery.trim() ||
-                                s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                s.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                          );
-                          if (items.length === 0) return null;
-                          return (
-                            <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
-                              <div className="day-label" style={{ paddingLeft: 6 }}>
-                                {cat}
-                              </div>
-                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                {items.map((s) => (
-                                  <li key={s.id}>
-                                    <button
-                                      className={s.id === securityId ? 'on' : ''}
-                                      onClick={() => setSecurityId(s.id)}
-                                    >
-                                      <ShieldCheck
-                                        size={13}
-                                        style={{
-                                          flex: 'none',
-                                          color: s.id === securityId ? 'var(--accent)' : 'var(--muted)',
-                                        }}
-                                      />
-                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                        {s.id}. {cleanTitle(s.title)}
-                                      </span>
-                                    </button>
-                                  </li>
-                                ))}
-                              </ul>
+                        ? (
+                          <>
+                            <div style={{ display: 'flex', gap: 4, padding: '0 4px 8px', flexWrap: 'wrap' }}>
+                              {([
+                                { id: 'all', label: 'All (22)' },
+                                { id: 'basic', label: 'Basic' },
+                                { id: 'advanced', label: 'Advanced' },
+                              ] as const).map((tier) => {
+                                const active = securityTier === tier.id;
+                                return (
+                                  <button
+                                    key={tier.id}
+                                    type="button"
+                                    onClick={() => setSecurityTier(tier.id)}
+                                    style={{
+                                      flex: 1,
+                                      height: 24,
+                                      padding: '0 6px',
+                                      borderRadius: 6,
+                                      fontSize: 11,
+                                      fontWeight: 600,
+                                      cursor: 'pointer',
+                                      border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
+                                      background: active ? 'var(--accent-soft)' : 'var(--surface)',
+                                      color: active ? 'var(--accent)' : 'var(--muted)',
+                                    }}
+                                  >
+                                    {tier.label}
+                                  </button>
+                                );
+                              })}
                             </div>
-                          );
-                        })
+                            {Array.from(new Set(SECURITY_TOPICS.map((s) => s.category))).map((cat) => {
+                              const items = SECURITY_TOPICS.filter(
+                                (s) =>
+                                  s.category === cat &&
+                                  (securityTier === 'all' ||
+                                    (securityTier === 'basic'
+                                      ? s.level === 'Beginner'
+                                      : s.level === 'Intermediate' || s.level === 'Advanced')) &&
+                                  (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
+                                  (!searchQuery.trim() ||
+                                    s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    s.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                              );
+                              if (items.length === 0) return null;
+                              return (
+                                <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                                  <div className="day-label" style={{ paddingLeft: 6 }}>
+                                    {cat}
+                                  </div>
+                                  <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                    {items.map((s) => (
+                                      <li key={s.id}>
+                                        <button
+                                          className={s.id === securityId ? 'on' : ''}
+                                          onClick={() => setSecurityId(s.id)}
+                                        >
+                                          <ShieldCheck
+                                            size={13}
+                                            style={{
+                                              flex: 'none',
+                                              color: s.id === securityId ? 'var(--accent)' : 'var(--muted)',
+                                            }}
+                                          />
+                                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            {s.id}. {cleanTitle(s.title)}
+                                          </span>
+                                          <span
+                                            style={{
+                                              fontSize: 9.5,
+                                              fontWeight: 700,
+                                              flex: 'none',
+                                              padding: '1px 5px',
+                                              borderRadius: 4,
+                                              background: s.level === 'Beginner' ? 'var(--b-soft)' : 'var(--c-soft)',
+                                              color: s.level === 'Beginner' ? 'var(--b-ink)' : 'var(--c-ink)',
+                                            }}
+                                          >
+                                            {s.level === 'Beginner' ? 'B' : 'A'}
+                                          </span>
+                                        </button>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              );
+                            })}
+                          </>
+                        )
                         : mode === 'aptitude'
                         ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
                           const items = APTITUDE_TOPICS.filter(
