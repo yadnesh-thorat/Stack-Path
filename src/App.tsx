@@ -25,6 +25,7 @@ import {
   Play,
   RotateCcw,
   Search,
+  ShieldCheck,
   SkipBack,
   SkipForward,
   Sun,
@@ -47,6 +48,7 @@ import { DATA_QA_TOPICS } from './data/dataAndQa';
 import { OS_TOPICS } from './data/osTopics';
 import { DBMS_TOPICS } from './data/dbmsTopics';
 import { APTITUDE_TOPICS } from './data/aptitudeTopics';
+import { SECURITY_TOPICS } from './data/securityTopics';
 import { Language } from './types';
 
 const ALL_THEORY_QA = [...THEORY_QA, ...EXTRA_THEORY_QA];
@@ -70,10 +72,11 @@ import { WelcomeGuideModal } from './components/WelcomeGuideModal';
 import { BookmarkNotesBar } from './components/BookmarkNotesBar';
 import { ProgressDashboardModal } from './components/ProgressDashboardModal';
 import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
+import { SecurityView } from './components/SecurityView';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
-type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude';
+type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security';
 
 function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -104,12 +107,13 @@ function parseUrlState(): {
   interviewId: number;
   dbmsId: number;
   aptitudeId: number;
+  securityId: number;
   notFound: boolean;
 } {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
 
-  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude']);
+  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security']);
   let notFound = segments.length > 0 && !KNOWN_ROOTS.has(segments[0]);
 
   const language: Language =
@@ -127,6 +131,7 @@ function parseUrlState(): {
   let interviewId = 1;
   let dbmsId = 1;
   let aptitudeId = 1;
+  let securityId = 1;
 
   const numId = (idx: number) => {
     const n = Number(segments[idx]);
@@ -184,6 +189,11 @@ function parseUrlState(): {
     const idxPos = segments[0] === 'aptitude' ? 1 : 2;
     aptitudeId = numId(idxPos);
     checkBounds(idxPos, APTITUDE_TOPICS.length);
+  } else if (segments[1] === 'security' || segments[0] === 'security') {
+    mode = 'security';
+    const idxPos = segments[0] === 'security' ? 1 : 2;
+    securityId = numId(idxPos);
+    checkBounds(idxPos, SECURITY_TOPICS.length);
   } else if (language === 'sql') {
     sqlId = numId(2);
     checkBounds(2, SQL_QUESTIONS.length);
@@ -196,7 +206,7 @@ function parseUrlState(): {
     }
   }
 
-  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, notFound };
+  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, securityId, notFound };
 }
 
 function buildUrl(
@@ -211,7 +221,8 @@ function buildUrl(
   osId?: number,
   sqlId?: number,
   dbmsId?: number,
-  aptitudeId?: number
+  aptitudeId?: number,
+  securityId?: number
 ): string {
   const base = language === 'java' ? '/java' : language === 'sql' ? '/sql' : '/python';
   if (mode === 'python') return `${base}/concepts/${conceptId}`;
@@ -223,6 +234,7 @@ function buildUrl(
   if (mode === 'os') return `/os/${osId || 1}`;
   if (mode === 'dbms') return `/dbms/${dbmsId || 1}`;
   if (mode === 'aptitude') return `/aptitude/${aptitudeId || 1}`;
+  if (mode === 'security') return `/security/${securityId || 1}`;
   if (language === 'sql') return `/sql/dsa/${sqlId || 1}`;
   return `${base}/dsa/${lessonId}`;
 }
@@ -409,6 +421,7 @@ export default function App() {
   const [osId, setOsId] = useState<number>(initial.osId);
   const [dbmsId, setDbmsId] = useState<number>(initial.dbmsId);
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
+  const [securityId, setSecurityId] = useState<number>(initial.securityId);
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -485,11 +498,11 @@ export default function App() {
       hasNavigatedRef.current = true;
       return;
     }
-    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId);
+    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId);
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId]);
+  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -498,6 +511,7 @@ export default function App() {
       setMode(parsed.mode);
       setLessonId(parsed.lessonId);
       setConceptId(parsed.conceptId);
+      setSecurityId(parsed.securityId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -565,7 +579,7 @@ export default function App() {
 
   // Dynamic per-page SEO metadata, canonical URL & JSON-LD Schema
   useEffect(() => {
-    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId);
+    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId);
     const langName = language === 'java' ? 'Java' : language === 'sql' ? 'SQL' : 'Python';
 
     if (mode === 'git') {
@@ -604,6 +618,16 @@ export default function App() {
         description: d.summary,
         path,
         section: 'DBMS',
+        itemTitle: t,
+      });
+    } else if (mode === 'security') {
+      const s = SECURITY_TOPICS.find((x) => x.id === securityId) || SECURITY_TOPICS[0];
+      const t = cleanTitle(s.title);
+      applyPageSeo({
+        title: `${t} · IT Security | Stack Up`,
+        description: s.summary,
+        path,
+        section: 'IT Security',
         itemTitle: t,
       });
     } else if (mode === 'aptitude') {
@@ -862,6 +886,10 @@ export default function App() {
       const idx = Math.max(1, DBMS_TOPICS.findIndex((d) => d.id === dbmsId) + 1);
       return { name: 'DBMS', done: idx, total: DBMS_TOPICS.length, label: `${idx}/${DBMS_TOPICS.length}`, pct: Math.round((idx / DBMS_TOPICS.length) * 100) };
     }
+    if (mode === 'security') {
+      const idx = Math.max(1, SECURITY_TOPICS.findIndex((s) => s.id === securityId) + 1);
+      return { name: 'IT Security', done: idx, total: SECURITY_TOPICS.length, label: `${idx}/${SECURITY_TOPICS.length}`, pct: Math.round((idx / SECURITY_TOPICS.length) * 100) };
+    }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
       return { name: 'Aptitude', done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
@@ -879,7 +907,7 @@ export default function App() {
       return { name: 'SQL Lab', done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
     }
     return { name: language === 'java' ? 'Java DSA' : 'Python DSA', done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
-  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
+  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, securityId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
 
   const navArrows = useMemo(() => {
     let canPrev = false;
@@ -907,6 +935,11 @@ export default function App() {
       canPrev = i > 0; canNext = i < DBMS_TOPICS.length - 1;
       onPrevItem = () => setDbmsId(DBMS_TOPICS[i - 1].id);
       onNextItem = () => setDbmsId(DBMS_TOPICS[i + 1].id);
+    } else if (mode === 'security') {
+      const i = SECURITY_TOPICS.findIndex((s) => s.id === securityId);
+      canPrev = i > 0; canNext = i < SECURITY_TOPICS.length - 1;
+      onPrevItem = () => setSecurityId(SECURITY_TOPICS[i - 1].id);
+      onNextItem = () => setSecurityId(SECURITY_TOPICS[i + 1].id);
     } else if (mode === 'aptitude') {
       const i = APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId);
       canPrev = i > 0; canNext = i < APTITUDE_TOPICS.length - 1;
@@ -938,7 +971,7 @@ export default function App() {
     }
 
     return { canPrev, canNext, onPrevItem, onNextItem };
-  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
+  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dbmsId, securityId, aptitudeId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
 
   const handlePickRandom = useCallback(() => {
     if (mode === 'git') {
@@ -958,6 +991,9 @@ export default function App() {
     } else if (mode === 'dbms') {
       const r = DBMS_TOPICS[Math.floor(Math.random() * DBMS_TOPICS.length)];
       setDbmsId(r.id);
+    } else if (mode === 'security') {
+      const r = SECURITY_TOPICS[Math.floor(Math.random() * SECURITY_TOPICS.length)];
+      setSecurityId(r.id);
     } else if (mode === 'aptitude') {
       const r = APTITUDE_TOPICS[Math.floor(Math.random() * APTITUDE_TOPICS.length)];
       setAptitudeId(r.id);
@@ -1237,7 +1273,9 @@ export default function App() {
                           ? 'Search OS & classic coding...'
                           : mode === 'dbms'
                             ? 'Search DBMS topics...'
-                            : mode === 'aptitude'
+                            : mode === 'security'
+                              ? 'Search IT Security topics...'
+                              : mode === 'aptitude'
                               ? 'Search Aptitude tricks & formulas...'
                               : mode === 'git'
                                 ? 'Search 50 Git questions...'
@@ -1540,7 +1578,47 @@ export default function App() {
                           </div>
                         );
                       })
-                      : mode === 'aptitude'
+                      : mode === 'security'
+                        ? Array.from(new Set(SECURITY_TOPICS.map((s) => s.category))).map((cat) => {
+                          const items = SECURITY_TOPICS.filter(
+                            (s) =>
+                              s.category === cat &&
+                              (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
+                              (!searchQuery.trim() ||
+                                s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                s.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                          );
+                          if (items.length === 0) return null;
+                          return (
+                            <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                              <div className="day-label" style={{ paddingLeft: 6 }}>
+                                {cat}
+                              </div>
+                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                {items.map((s) => (
+                                  <li key={s.id}>
+                                    <button
+                                      className={s.id === securityId ? 'on' : ''}
+                                      onClick={() => setSecurityId(s.id)}
+                                    >
+                                      <ShieldCheck
+                                        size={13}
+                                        style={{
+                                          flex: 'none',
+                                          color: s.id === securityId ? 'var(--accent)' : 'var(--muted)',
+                                        }}
+                                      />
+                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                        {s.id}. {cleanTitle(s.title)}
+                                      </span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })
+                        : mode === 'aptitude'
                         ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
                           const items = APTITUDE_TOPICS.filter(
                             (a) =>
@@ -2418,6 +2496,25 @@ export default function App() {
           );
         })()}
 
+        {mode === 'security' && (() => {
+          const idx = Math.max(0, SECURITY_TOPICS.findIndex((s) => s.id === securityId));
+          const topic = SECURITY_TOPICS[idx] || SECURITY_TOPICS[0];
+          return (
+            <SecurityView
+              topic={topic}
+              hasPrev={idx > 0}
+              hasNext={idx < SECURITY_TOPICS.length - 1}
+              onPrev={() => setSecurityId(SECURITY_TOPICS[idx - 1].id)}
+              onNext={() => setSecurityId(SECURITY_TOPICS[idx + 1].id)}
+              renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`security:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`security:${topic.id}`)}
+              note={notes[`security:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`security:${topic.id}`, val)}
+            />
+          );
+        })()}
+
         {mode === 'aptitude' && (() => {
           const idx = Math.max(0, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId));
           const topic = APTITUDE_TOPICS[idx] || APTITUDE_TOPICS[0];
@@ -2943,6 +3040,11 @@ export default function App() {
           setNotFound(false);
           setAptitudeId(id);
           setMode('aptitude');
+        }}
+        onJumpSecurity={(id) => {
+          setNotFound(false);
+          setSecurityId(id);
+          setMode('security');
         }}
         onJumpTheory={(lang, id) => {
           setNotFound(false);

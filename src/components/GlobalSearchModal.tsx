@@ -15,6 +15,7 @@ import { JAVA_OOP_THEORY } from '../data/javaTheory';
 import { SQL_THEORY } from '../data/sqlTheory';
 import { DBMS_TOPICS } from '../data/dbmsTopics';
 import { APTITUDE_TOPICS } from '../data/aptitudeTopics';
+import { SECURITY_TOPICS } from '../data/securityTopics';
 
 export interface SearchHit {
   key: string;
@@ -37,6 +38,7 @@ interface GlobalSearchModalProps {
   onJumpInterview: (id: number) => void;
   onJumpDbms: (id: number) => void;
   onJumpAptitude: (id: number) => void;
+  onJumpSecurity: (id: number) => void;
   onJumpTheory: (lang: 'python' | 'java' | 'sql', id: number) => void;
 }
 
@@ -53,6 +55,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onJumpInterview,
   onJumpDbms,
   onJumpAptitude,
+  onJumpSecurity,
   onJumpTheory,
 }) => {
   const [query, setQuery] = useState('');
@@ -153,6 +156,17 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           title: d.title.replace(/`/g, ''),
           subtitle: d.category,
           onSelect: () => onJumpDbms(d.id),
+        });
+      }
+    }
+    for (const s of SECURITY_TOPICS) {
+      if (s.title.toLowerCase().includes(q) || s.summary.toLowerCase().includes(q)) {
+        push({
+          key: `sec-${s.id}`,
+          track: 'IT Security',
+          title: s.title.replace(/`/g, ''),
+          subtitle: `${s.category} · ${s.level}`,
+          onSelect: () => onJumpSecurity(s.id),
         });
       }
     }

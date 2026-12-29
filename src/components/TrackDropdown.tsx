@@ -11,6 +11,7 @@ import {
   FlaskConical,
   GitBranch,
   HardDrive,
+  ShieldCheck,
   Terminal,
 } from 'lucide-react';
 
@@ -29,6 +30,7 @@ const TRACK_OPTIONS: TrackOption[] = [
   { value: 'git', label: 'Git & GitHub', badge: '50 Visual', icon: <GitBranch size={15} /> },
   { value: 'os', label: 'OS & Coding', badge: 'Core + Code', icon: <Terminal size={15} /> },
   { value: 'dbms', label: 'DBMS', badge: '12 Core', icon: <HardDrive size={15} /> },
+  { value: 'security', label: 'IT Security', badge: '20 Core', icon: <ShieldCheck size={15} /> },
   { value: 'aptitude', label: 'Aptitude', badge: 'Tricks + Formulas', icon: <Calculator size={15} /> },
   { value: 'dataqa', label: 'DS & QA', badge: 'Data + Test', icon: <FlaskConical size={15} /> },
   { value: 'interview', label: 'Interview Prep', badge: '150 Q&A', icon: <Briefcase size={15} /> },
