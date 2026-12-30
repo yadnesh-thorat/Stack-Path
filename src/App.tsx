@@ -73,6 +73,7 @@ import { BookmarkNotesBar } from './components/BookmarkNotesBar';
 import { ProgressDashboardModal } from './components/ProgressDashboardModal';
 import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
 import { SecurityView } from './components/SecurityView';
+import { SecurityMcqQuiz } from './components/SecurityMcqQuiz';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
@@ -423,7 +424,7 @@ export default function App() {
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
   const [securityQaIdx, setSecurityQaIdx] = useState<number | null>(null);
-  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa'>('all');
+  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -1585,10 +1586,11 @@ export default function App() {
                           <>
                             <div style={{ display: 'flex', gap: 4, padding: '0 4px 8px', flexWrap: 'wrap' }}>
                               {([
-                                { id: 'all', label: 'All (22)' },
+                                { id: 'all', label: 'All (23)' },
                                 { id: 'basic', label: 'Basic' },
                                 { id: 'advanced', label: 'Advanced' },
                                 { id: 'qa', label: 'Interview Q&A' },
+                                { id: 'mcq', label: 'MCQ (100)' },
                               ] as const).map((tier) => {
                                 const active = securityTier === tier.id;
                                 return (
@@ -1597,7 +1599,10 @@ export default function App() {
                                     type="button"
                                     onClick={() => {
                                       setSecurityTier(tier.id);
-                                      if (tier.id === 'qa') {
+                                      if (tier.id === 'mcq') {
+                                        setSecurityId(23);
+                                        setSecurityQaIdx(null);
+                                      } else if (tier.id === 'qa') {
                                         if (securityId !== 21 && securityId !== 22) setSecurityId(21);
                                       } else if (tier.id === 'basic') {
                                         const cur = SECURITY_TOPICS.find((x) => x.id === securityId);
@@ -1637,11 +1642,13 @@ export default function App() {
                                 (s) =>
                                   s.category === cat &&
                                   (securityTier === 'all' ||
-                                    (securityTier === 'qa'
-                                      ? Boolean(s.interviewQA && s.interviewQA.length > 0)
-                                      : securityTier === 'basic'
-                                        ? s.level === 'Beginner'
-                                        : s.level === 'Intermediate' || s.level === 'Advanced')) &&
+                                    (securityTier === 'mcq'
+                                      ? s.id === 23
+                                      : securityTier === 'qa'
+                                        ? Boolean(s.interviewQA && s.interviewQA.length > 0)
+                                        : securityTier === 'basic'
+                                          ? s.level === 'Beginner'
+                                          : s.level === 'Intermediate' || s.level === 'Advanced')) &&
                                   (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
                                   (!searchQuery.trim() ||
                                     s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -2602,6 +2609,9 @@ export default function App() {
         })()}
 
         {mode === 'security' && (() => {
+          if (securityId === 23) {
+            return <SecurityMcqQuiz />;
+          }
           const idx = Math.max(0, SECURITY_TOPICS.findIndex((s) => s.id === securityId));
           const topic = SECURITY_TOPICS[idx] || SECURITY_TOPICS[0];
           return (

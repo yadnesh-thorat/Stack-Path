@@ -1451,4 +1451,29 @@ git commit -S -m "fix: validate input path"`,
       },
     ],
   },
+
+  // ─── Module 8: MCQ Practice (100 Questions, 3 Options) ───
+  {
+    id: 23,
+    category: '8. MCQ Practice (100 Qs)',
+    level: 'Intermediate',
+    title: '100 IT Security MCQ Test (3 Options)',
+    summary:
+      'Practice **100 interactive multiple-choice questions** on IT Security with **3 options (`A`, `B`, `C`)** per question. Submit at the end to view your score, filter wrong answers, and read explanations.',
+    keyPoints: [
+      '100 questions across Fundamentals, Cryptography, Networking, Secure Coding, OS Hardening, Scripting, Git & Docs, and IR/Security+.',
+      'Strictly 3 options per question (`A`, `B`, `C`).',
+      'Progress is saved automatically in your browser.',
+    ],
+    code: '',
+    codeLabel: 'MCQ Test',
+    interviewTip: 'Review every Wrong and Unanswered question after submitting until you score 85%+.',
+    visual: {
+      title: '100 MCQ Practice',
+      flow: [],
+      caption: 'Interactive 3-option MCQ quiz with full results breakdown.',
+    },
+    analogy: 'Fast self-check before your two technical interview rounds.',
+    oneLiners: [],
+  },
 ];
