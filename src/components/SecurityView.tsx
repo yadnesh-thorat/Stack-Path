@@ -16,6 +16,7 @@ interface SecurityViewProps {
   note: string;
   onChangeNote: (val: string) => void;
   selectedQaIdx?: number | null;
+  trackLabel?: string;
 }
 
 export const SecurityView: React.FC<SecurityViewProps> = ({
@@ -26,6 +27,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
   note,
   onChangeNote,
   selectedQaIdx,
+  trackLabel = 'IT Security',
 }) => {
   const [copied, setCopied] = useState(false);
   const [openQa, setOpenQa] = useState<Set<number>>(() => new Set([0]));
@@ -160,7 +162,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
             <AskChatGptButton
               title={topic.title}
               context={fullChatGptContext}
-              language={`IT Security · ${topic.codeLabel}`}
+              language={`${trackLabel} · ${topic.codeLabel}`}
               code={topic.code}
               compact
             />

@@ -16,6 +16,7 @@ import { SQL_THEORY } from '../data/sqlTheory';
 import { DBMS_TOPICS } from '../data/dbmsTopics';
 import { APTITUDE_TOPICS } from '../data/aptitudeTopics';
 import { SECURITY_TOPICS } from '../data/securityTopics';
+import { QA_TOPICS } from '../data/qaTopics';
 
 export interface SearchHit {
   key: string;
@@ -39,6 +40,7 @@ interface GlobalSearchModalProps {
   onJumpDbms: (id: number) => void;
   onJumpAptitude: (id: number) => void;
   onJumpSecurity: (id: number) => void;
+  onJumpQa: (id: number) => void;
   onJumpTheory: (lang: 'python' | 'java' | 'sql', id: number) => void;
 }
 
@@ -56,6 +58,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onJumpDbms,
   onJumpAptitude,
   onJumpSecurity,
+  onJumpQa,
   onJumpTheory,
 }) => {
   const [query, setQuery] = useState('');
@@ -156,6 +159,17 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           title: d.title.replace(/`/g, ''),
           subtitle: d.category,
           onSelect: () => onJumpDbms(d.id),
+        });
+      }
+    }
+    for (const qItem of QA_TOPICS) {
+      if (qItem.title.toLowerCase().includes(q) || qItem.summary.toLowerCase().includes(q)) {
+        push({
+          key: `qa-${qItem.id}`,
+          track: 'Software QA',
+          title: qItem.title.replace(/`/g, ''),
+          subtitle: `${qItem.category} · ${qItem.level}`,
+          onSelect: () => onJumpQa(qItem.id),
         });
       }
     }

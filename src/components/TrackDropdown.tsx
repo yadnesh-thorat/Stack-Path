@@ -13,6 +13,7 @@ import {
   HardDrive,
   ShieldCheck,
   Terminal,
+  TestTube2,
 } from 'lucide-react';
 
 export interface TrackOption {
@@ -31,6 +32,7 @@ const TRACK_OPTIONS: TrackOption[] = [
   { value: 'os', label: 'OS & Coding', badge: 'Core + Code', icon: <Terminal size={15} /> },
   { value: 'dbms', label: 'DBMS', badge: '12 Core', icon: <HardDrive size={15} /> },
   { value: 'security', label: 'IT Security', badge: '24 · 150 MCQ', icon: <ShieldCheck size={15} /> },
+  { value: 'qa', label: 'Software QA', badge: '21 · 50 MCQ', icon: <TestTube2 size={15} /> },
   { value: 'aptitude', label: 'Aptitude', badge: 'Tricks + Formulas', icon: <Calculator size={15} /> },
   { value: 'dataqa', label: 'DS & QA', badge: 'Data + Test', icon: <FlaskConical size={15} /> },
   { value: 'interview', label: 'Interview Prep', badge: '150 Q&A', icon: <Briefcase size={15} /> },

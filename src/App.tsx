@@ -29,6 +29,7 @@ import {
   SkipBack,
   SkipForward,
   Sun,
+  TestTube2,
   X,
 } from 'lucide-react';
 import { LESSONS, THEORY_QA, PRACTICAL_SOLUTIONS } from './data/curriculum';
@@ -49,6 +50,7 @@ import { OS_TOPICS } from './data/osTopics';
 import { DBMS_TOPICS } from './data/dbmsTopics';
 import { APTITUDE_TOPICS } from './data/aptitudeTopics';
 import { SECURITY_TOPICS } from './data/securityTopics';
+import { QA_TOPICS } from './data/qaTopics';
 import { Language } from './types';
 
 const ALL_THEORY_QA = [...THEORY_QA, ...EXTRA_THEORY_QA];
@@ -75,10 +77,11 @@ import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
 import { SecurityView } from './components/SecurityView';
 import { SecurityMcqQuiz } from './components/SecurityMcqQuiz';
 import { SECURITY_SCENARIO_MCQS } from './data/securityScenarioMcqs';
+import { QA_MCQS } from './data/qaMcqs';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
-type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security';
+type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security' | 'qa';
 
 function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -110,12 +113,13 @@ function parseUrlState(): {
   dbmsId: number;
   aptitudeId: number;
   securityId: number;
+  qaId: number;
   notFound: boolean;
 } {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
 
-  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security']);
+  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security', 'qa']);
   let notFound = segments.length > 0 && !KNOWN_ROOTS.has(segments[0]);
 
   const language: Language =
@@ -134,6 +138,7 @@ function parseUrlState(): {
   let dbmsId = 1;
   let aptitudeId = 1;
   let securityId = 1;
+  let qaId = 1;
 
   const numId = (idx: number) => {
     const n = Number(segments[idx]);
@@ -196,6 +201,11 @@ function parseUrlState(): {
     const idxPos = segments[0] === 'security' ? 1 : 2;
     securityId = numId(idxPos);
     checkBounds(idxPos, SECURITY_TOPICS.length);
+  } else if (segments[1] === 'qa' || segments[0] === 'qa') {
+    mode = 'qa';
+    const idxPos = segments[0] === 'qa' ? 1 : 2;
+    qaId = numId(idxPos);
+    checkBounds(idxPos, QA_TOPICS.length);
   } else if (language === 'sql') {
     sqlId = numId(2);
     checkBounds(2, SQL_QUESTIONS.length);
@@ -208,7 +218,7 @@ function parseUrlState(): {
     }
   }
 
-  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, securityId, notFound };
+  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, securityId, qaId, notFound };
 }
 
 function buildUrl(
@@ -224,7 +234,8 @@ function buildUrl(
   sqlId?: number,
   dbmsId?: number,
   aptitudeId?: number,
-  securityId?: number
+  securityId?: number,
+  qaId?: number
 ): string {
   const base = language === 'java' ? '/java' : language === 'sql' ? '/sql' : '/python';
   if (mode === 'python') return `${base}/concepts/${conceptId}`;
@@ -237,6 +248,7 @@ function buildUrl(
   if (mode === 'dbms') return `/dbms/${dbmsId || 1}`;
   if (mode === 'aptitude') return `/aptitude/${aptitudeId || 1}`;
   if (mode === 'security') return `/security/${securityId || 1}`;
+  if (mode === 'qa') return `/qa/${qaId || 1}`;
   if (language === 'sql') return `/sql/dsa/${sqlId || 1}`;
   return `${base}/dsa/${lessonId}`;
 }
@@ -426,6 +438,9 @@ export default function App() {
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
   const [securityQaIdx, setSecurityQaIdx] = useState<number | null>(null);
   const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq' | 'scenario'>('all');
+  const [qaId, setQaId] = useState<number>(initial.qaId);
+  const [qaSubIdx, setQaSubIdx] = useState<number | null>(null);
+  const [qaTier, setQaTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -502,11 +517,11 @@ export default function App() {
       hasNavigatedRef.current = true;
       return;
     }
-    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId);
+    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId);
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId]);
+  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -516,6 +531,7 @@ export default function App() {
       setLessonId(parsed.lessonId);
       setConceptId(parsed.conceptId);
       setSecurityId(parsed.securityId);
+      setQaId(parsed.qaId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -583,7 +599,7 @@ export default function App() {
 
   // Dynamic per-page SEO metadata, canonical URL & JSON-LD Schema
   useEffect(() => {
-    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId);
+    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId);
     const langName = language === 'java' ? 'Java' : language === 'sql' ? 'SQL' : 'Python';
 
     if (mode === 'git') {
@@ -632,6 +648,16 @@ export default function App() {
         description: s.summary,
         path,
         section: 'IT Security',
+        itemTitle: t,
+      });
+    } else if (mode === 'qa') {
+      const q = QA_TOPICS.find((x) => x.id === qaId) || QA_TOPICS[0];
+      const t = cleanTitle(q.title);
+      applyPageSeo({
+        title: `${t} · Software QA | Stack Up`,
+        description: q.summary,
+        path,
+        section: 'Software QA',
         itemTitle: t,
       });
     } else if (mode === 'aptitude') {
@@ -894,6 +920,10 @@ export default function App() {
       const idx = Math.max(1, SECURITY_TOPICS.findIndex((s) => s.id === securityId) + 1);
       return { name: 'IT Security', done: idx, total: SECURITY_TOPICS.length, label: `${idx}/${SECURITY_TOPICS.length}`, pct: Math.round((idx / SECURITY_TOPICS.length) * 100) };
     }
+    if (mode === 'qa') {
+      const idx = Math.max(1, QA_TOPICS.findIndex((q) => q.id === qaId) + 1);
+      return { name: 'Software QA', done: idx, total: QA_TOPICS.length, label: `${idx}/${QA_TOPICS.length}`, pct: Math.round((idx / QA_TOPICS.length) * 100) };
+    }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
       return { name: 'Aptitude', done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
@@ -911,7 +941,7 @@ export default function App() {
       return { name: 'SQL Lab', done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
     }
     return { name: language === 'java' ? 'Java DSA' : 'Python DSA', done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
-  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, securityId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
+  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, securityId, qaId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
 
   const navArrows = useMemo(() => {
     let canPrev = false;
@@ -944,6 +974,11 @@ export default function App() {
       canPrev = i > 0; canNext = i < SECURITY_TOPICS.length - 1;
       onPrevItem = () => setSecurityId(SECURITY_TOPICS[i - 1].id);
       onNextItem = () => setSecurityId(SECURITY_TOPICS[i + 1].id);
+    } else if (mode === 'qa') {
+      const i = QA_TOPICS.findIndex((q) => q.id === qaId);
+      canPrev = i > 0; canNext = i < QA_TOPICS.length - 1;
+      onPrevItem = () => setQaId(QA_TOPICS[i - 1].id);
+      onNextItem = () => setQaId(QA_TOPICS[i + 1].id);
     } else if (mode === 'aptitude') {
       const i = APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId);
       canPrev = i > 0; canNext = i < APTITUDE_TOPICS.length - 1;
@@ -975,7 +1010,7 @@ export default function App() {
     }
 
     return { canPrev, canNext, onPrevItem, onNextItem };
-  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dbmsId, securityId, aptitudeId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
+  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dbmsId, securityId, qaId, aptitudeId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
 
   const handlePickRandom = useCallback(() => {
     if (mode === 'git') {
@@ -998,6 +1033,9 @@ export default function App() {
     } else if (mode === 'security') {
       const r = SECURITY_TOPICS[Math.floor(Math.random() * SECURITY_TOPICS.length)];
       setSecurityId(r.id);
+    } else if (mode === 'qa') {
+      const r = QA_TOPICS[Math.floor(Math.random() * QA_TOPICS.length)];
+      setQaId(r.id);
     } else if (mode === 'aptitude') {
       const r = APTITUDE_TOPICS[Math.floor(Math.random() * APTITUDE_TOPICS.length)];
       setAptitudeId(r.id);
@@ -1279,7 +1317,9 @@ export default function App() {
                             ? 'Search DBMS topics...'
                             : mode === 'security'
                               ? 'Search IT Security topics...'
-                              : mode === 'aptitude'
+                              : mode === 'qa'
+                                ? 'Search Software QA topics...'
+                                : mode === 'aptitude'
                               ? 'Search Aptitude tricks & formulas...'
                               : mode === 'git'
                                 ? 'Search 50 Git questions...'
@@ -1737,7 +1777,156 @@ export default function App() {
                             })}
                           </>
                         )
-                        : mode === 'aptitude'
+                        : mode === 'qa'
+                          ? (
+                            <>
+                              <div style={{ display: 'flex', gap: 4, padding: '0 4px 8px', flexWrap: 'wrap' }}>
+                                {([
+                                  { id: 'all', label: 'All (21)' },
+                                  { id: 'basic', label: 'Basic' },
+                                  { id: 'advanced', label: 'Advanced' },
+                                  { id: 'qa', label: 'Interview Q&A' },
+                                  { id: 'mcq', label: 'MCQ (50)' },
+                                ] as const).map((tier) => {
+                                  const active = qaTier === tier.id;
+                                  return (
+                                    <button
+                                      key={tier.id}
+                                      type="button"
+                                      onClick={() => {
+                                        setQaTier(tier.id);
+                                        if (tier.id === 'mcq') {
+                                          setQaId(21);
+                                          setQaSubIdx(null);
+                                        } else if (tier.id === 'qa') {
+                                          if (qaId !== 19 && qaId !== 20) setQaId(19);
+                                        } else if (tier.id === 'basic') {
+                                          const cur = QA_TOPICS.find((x) => x.id === qaId);
+                                          if (!cur || cur.level !== 'Beginner') {
+                                            const first = QA_TOPICS.find((x) => x.level === 'Beginner');
+                                            if (first) setQaId(first.id);
+                                          }
+                                        } else if (tier.id === 'advanced') {
+                                          const cur = QA_TOPICS.find((x) => x.id === qaId);
+                                          if (!cur || cur.level === 'Beginner') {
+                                            const first = QA_TOPICS.find((x) => x.level !== 'Beginner');
+                                            if (first) setQaId(first.id);
+                                          }
+                                        }
+                                      }}
+                                      style={{
+                                        flex: '1 1 auto',
+                                        height: 24,
+                                        padding: '0 7px',
+                                        borderRadius: 6,
+                                        fontSize: 11,
+                                        fontWeight: 600,
+                                        whiteSpace: 'nowrap',
+                                        cursor: 'pointer',
+                                        border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
+                                        background: active ? 'var(--accent-soft)' : 'var(--surface)',
+                                        color: active ? 'var(--accent)' : 'var(--muted)',
+                                      }}
+                                    >
+                                      {tier.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {Array.from(new Set(QA_TOPICS.map((q) => q.category))).map((cat) => {
+                                const items = QA_TOPICS.filter(
+                                  (q) =>
+                                    q.category === cat &&
+                                    (qaTier === 'all' ||
+                                      (qaTier === 'mcq'
+                                        ? q.id === 21
+                                        : qaTier === 'qa'
+                                          ? Boolean(q.interviewQA && q.interviewQA.length > 0)
+                                          : qaTier === 'basic'
+                                            ? q.level === 'Beginner'
+                                            : q.level === 'Intermediate' || q.level === 'Advanced')) &&
+                                    (!savedOnly || bookmarks.has(`qa:${q.id}`)) &&
+                                    (!searchQuery.trim() ||
+                                      q.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      q.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                                );
+                                if (items.length === 0) return null;
+                                return (
+                                  <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                                    <div className="day-label" style={{ paddingLeft: 6 }}>
+                                      {cat}
+                                    </div>
+                                    <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                      {items.map((q) => (
+                                        <li key={q.id}>
+                                          <button
+                                            className={q.id === qaId ? 'on' : ''}
+                                            onClick={() => {
+                                              setQaId(q.id);
+                                              setQaSubIdx(null);
+                                            }}
+                                          >
+                                            <TestTube2
+                                              size={13}
+                                              style={{
+                                                flex: 'none',
+                                                color: q.id === qaId ? 'var(--accent)' : 'var(--muted)',
+                                              }}
+                                            />
+                                            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                              {q.id}. {cleanTitle(q.title)}
+                                            </span>
+                                            <span
+                                              style={{
+                                                fontSize: 9.5,
+                                                fontWeight: 700,
+                                                flex: 'none',
+                                                padding: '1px 5px',
+                                                borderRadius: 4,
+                                                background: q.level === 'Beginner' ? 'var(--b-soft)' : 'var(--c-soft)',
+                                                color: q.level === 'Beginner' ? 'var(--b-ink)' : 'var(--c-ink)',
+                                              }}
+                                            >
+                                              {q.level === 'Beginner' ? 'B' : 'A'}
+                                            </span>
+                                          </button>
+                                          {q.interviewQA && q.interviewQA.length > 0 && (qaTier === 'qa' || q.id === qaId) && (
+                                            <ul style={{ marginLeft: 14, paddingLeft: 8, marginTop: 2, marginBottom: 4, borderLeft: '1px solid var(--line)' }}>
+                                              {q.interviewQA.map((qa, qIdx) => {
+                                                const isActiveQa = q.id === qaId && qaSubIdx === qIdx;
+                                                return (
+                                                  <li key={qIdx}>
+                                                    <button
+                                                      type="button"
+                                                      className={isActiveQa ? 'on' : ''}
+                                                      style={{ fontSize: 11.5, padding: '4px 6px' }}
+                                                      onClick={() => {
+                                                        setQaId(q.id);
+                                                        setQaSubIdx(qIdx);
+                                                      }}
+                                                      title={qa.q}
+                                                    >
+                                                      <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', flex: 'none' }}>
+                                                        Q{qIdx + 1}
+                                                      </span>
+                                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                        {cleanTitle(qa.q)}
+                                                      </span>
+                                                    </button>
+                                                  </li>
+                                                );
+                                              })}
+                                            </ul>
+                                          )}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                );
+                              })}
+                            </>
+                          )
+                          : mode === 'aptitude'
                         ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
                           const items = APTITUDE_TOPICS.filter(
                             (a) =>
@@ -2651,6 +2840,40 @@ export default function App() {
           );
         })()}
 
+        {mode === 'qa' && (() => {
+          if (qaId === 21) {
+            return (
+              <SecurityMcqQuiz
+                key="qa-mcq-50"
+                questions={QA_MCQS}
+                storageKey="LayerUp_qa_mcq_answers_v1"
+                orderStorageKey="LayerUp_qa_mcq_order_v1"
+                sectionLabel="8. Software QA MCQs · 3 Options Per Question"
+                title="50 Software QA & Testing MCQs"
+                description="Test your QA fundamentals, STLC, EP/BVA, bug tracking, API/DB, security QA, and automation skills. Pick A / B / C and check results inline or in checkpoints."
+              />
+            );
+          }
+          const idx = Math.max(0, QA_TOPICS.findIndex((q) => q.id === qaId));
+          const topic = QA_TOPICS[idx] || QA_TOPICS[0];
+          return (
+            <SecurityView
+              topic={topic}
+              hasPrev={idx > 0}
+              hasNext={idx < QA_TOPICS.length - 1}
+              onPrev={() => setQaId(QA_TOPICS[idx - 1].id)}
+              onNext={() => setQaId(QA_TOPICS[idx + 1].id)}
+              renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`qa:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`qa:${topic.id}`)}
+              note={notes[`qa:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`qa:${topic.id}`, val)}
+              selectedQaIdx={qaSubIdx}
+              trackLabel="Software QA"
+            />
+          );
+        })()}
+
         {mode === 'aptitude' && (() => {
           const idx = Math.max(0, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId));
           const topic = APTITUDE_TOPICS[idx] || APTITUDE_TOPICS[0];
@@ -3181,6 +3404,11 @@ export default function App() {
           setNotFound(false);
           setSecurityId(id);
           setMode('security');
+        }}
+        onJumpQa={(id) => {
+          setNotFound(false);
+          setQaId(id);
+          setMode('qa');
         }}
         onJumpTheory={(lang, id) => {
           setNotFound(false);
