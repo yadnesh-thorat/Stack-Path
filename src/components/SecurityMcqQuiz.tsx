@@ -86,7 +86,7 @@ export const SecurityMcqQuiz: React.FC = () => {
   const answeredPct = Math.round((stats.answered / SECURITY_MCQS.length) * 100);
 
   return (
-    <div style={{ padding: '18px 20px 48px', maxWidth: 960, margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div style={{ padding: 0, margin: 0, width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Header Card */}
       <div style={{ flexShrink: 0, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 12, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
