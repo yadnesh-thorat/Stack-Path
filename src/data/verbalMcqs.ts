@@ -1,6 +1,7 @@
 import { SecurityMcq } from './securityMcqs';
+import { VERBAL_MCQS_EXTRA } from './verbalMcqsExtra';
 
-export const VERBAL_MCQS: SecurityMcq[] = [
+const VERBAL_MCQS_BASE: SecurityMcq[] = [
   // ─── Subject-Verb Agreement & Tenses (1–12) ───
   { id: 1, category: 'Grammar', question: 'Each of the servers ___ updated last night.', options: ['was', 'were', 'are'], answer: 0, explanation: '`Each` is always singular and takes a singular verb (`was`).' },
   { id: 2, category: 'Grammar', question: 'The manager, along with her interns, ___ attending the review.', options: ['are', 'is', 'were'], answer: 1, explanation: 'Ignore `along with...`; match the verb to the first subject (`manager` → `is`).' },
@@ -58,4 +59,9 @@ export const VERBAL_MCQS: SecurityMcq[] = [
   { id: 48, category: 'Logic & RC', question: 'Which word in an RC option often signals an EXTREME distractor?', options: ['Usually', 'Always / Never', 'May'], answer: 1, explanation: 'Absolute words (`always, never, only`) are frequently wrong unless explicitly stated.' },
   { id: 49, category: 'Logic & RC', question: 'Choose the correct collocation: "We need to ___ a quick decision."', options: ['do', 'make', 'run'], answer: 1, explanation: 'Natural English collocation: `make a decision` / `make a mistake`.' },
   { id: 50, category: 'Logic & RC', question: 'Arrange: P. "Therefore, patch promptly." Q. "Unpatched servers are easy targets."', options: ['P → Q', 'Q → P', 'Cannot be ordered'], answer: 1, explanation: 'Cause/problem (`Q`) always precedes the conclusion (`P` starting with `Therefore`).' },
+];
+
+export const VERBAL_MCQS: SecurityMcq[] = [
+  ...VERBAL_MCQS_BASE,
+  ...VERBAL_MCQS_EXTRA,
 ];

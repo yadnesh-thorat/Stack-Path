@@ -1988,7 +1988,7 @@ export default function App() {
                                     { id: 'all', label: 'All (12)' },
                                     { id: 'basic', label: 'Basic' },
                                     { id: 'advanced', label: 'Tricks+' },
-                                    { id: 'mcq', label: 'MCQ (50)' },
+                                    { id: 'mcq', label: 'MCQ (400)' },
                                   ] as const).map((tier) => {
                                     const active = verbalTier === tier.id;
                                     return (
@@ -3038,8 +3038,8 @@ export default function App() {
                 storageKey="LayerUp_verbal_mcq_answers_v1"
                 orderStorageKey="LayerUp_verbal_mcq_order_v1"
                 sectionLabel="4. Verbal Ability MCQs · 3 Options Per Question"
-                title="50 Verbal Ability & English MCQs"
-                description="Practice grammar, error spotting, tenses, prepositions, synonyms/antonyms, idioms, homophones, voice/speech, and para jumbles. Pick A / B / C and check results inline or in checkpoints."
+                title="400 Verbal Ability & English MCQs"
+                description="Practice 400 curated MCQs covering Synonyms, Antonyms, One-Word Substitutions, Spellings, Idioms, Prepositions, Grammar, Tenses, Voice/Speech, and Para Jumbles. Pick A / B / C and check results inline or in checkpoints."
               />
             );
           }

@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { ArrowDown, CheckCircle2, Eye, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
+import { ArrowDown, CheckCircle2, ChevronLeft, ChevronRight, Eye, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
 import { SECURITY_MCQS, SecurityMcq } from '../data/securityMcqs';
 
 const OPTION_LETTERS = ['A', 'B', 'C'] as const;
@@ -44,6 +44,8 @@ export const SecurityMcqQuiz: React.FC<SecurityMcqQuizProps> = ({
   const [resultScope, setResultScope] = useState<ResultScope>('none');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [resultFilter, setResultFilter] = useState<'all' | 'correct' | 'wrong' | 'unanswered'>('all');
+  const [page, setPage] = useState<number>(1);
+  const PAGE_SIZE = 25;
 
   const submitted = resultScope !== 'none';
 
@@ -125,6 +127,19 @@ export const SecurityMcqQuiz: React.FC<SecurityMcqQuizProps> = ({
       return true;
     });
   }, [questions, categoryFilter, submitted, scopeIdSet, resultFilter, answers]);
+
+  const shouldPaginate = visibleQuestions.length > 50;
+  const totalPages = shouldPaginate ? Math.max(1, Math.ceil(visibleQuestions.length / PAGE_SIZE)) : 1;
+  const safePage = Math.min(page, totalPages);
+  const pageQuestions = useMemo(() => {
+    if (!shouldPaginate) return visibleQuestions;
+    const start = (safePage - 1) * PAGE_SIZE;
+    return visibleQuestions.slice(start, start + PAGE_SIZE);
+  }, [shouldPaginate, visibleQuestions, safePage]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [categoryFilter, resultScope, resultFilter, totalCount]);
 
   const selectOption = (qId: number, optIdx: 0 | 1 | 2) => {
     if (submitted) return;
@@ -425,7 +440,7 @@ export const SecurityMcqQuiz: React.FC<SecurityMcqQuizProps> = ({
 
       {/* Question Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {visibleQuestions.map((q) => {
+        {pageQuestions.map((q) => {
           const picked = answers[q.id];
           const isRevealed = (submitted && picked !== undefined) || revealedIds.has(q.id);
           const isCorrect = isRevealed && picked === q.answer;
@@ -713,6 +728,44 @@ export const SecurityMcqQuiz: React.FC<SecurityMcqQuizProps> = ({
           >
             Submit All {totalCount}
           </button>
+        </div>
+      )}
+
+      {/* Pagination Bar (auto-enabled when > 50 questions, e.g. 400 English MCQs) */}
+      {shouldPaginate && (
+        <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 10, padding: '10px 14px' }}>
+          <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>
+            Showing {visibleQuestions.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, visibleQuestions.length)} of {visibleQuestions.length}
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              className="btn"
+              disabled={safePage <= 1}
+              onClick={() => {
+                setPage((p) => Math.max(1, p - 1));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              style={{ height: 30, padding: '0 10px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              <ChevronLeft size={14} /> Prev
+            </button>
+            <span style={{ fontSize: 12, fontWeight: 700, fontFamily: 'var(--mono)', color: 'var(--ink)' }}>
+              Page {safePage} / {totalPages}
+            </span>
+            <button
+              type="button"
+              className="btn"
+              disabled={safePage >= totalPages}
+              onClick={() => {
+                setPage((p) => Math.min(totalPages, p + 1));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              style={{ height: 30, padding: '0 10px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              Next <ChevronRight size={14} />
+            </button>
+          </div>
         </div>
       )}
     </div>

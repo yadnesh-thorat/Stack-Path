@@ -442,28 +442,28 @@ Best fit: "insecure" / "vulnerable" (NOT "fast" or "reliable")`,
     ],
   },
 
-  // ─── 4. MCQ Practice (50 Questions, 3 Options) ───
+  // ─── 4. MCQ Practice (400 Questions, 3 Options) ───
   {
     id: 12,
-    category: '4. MCQ Practice (50 Qs)',
+    category: '4. MCQ Practice (400 Qs)',
     level: 'Intermediate',
-    title: '50 Verbal Ability & English MCQs (3 Options)',
+    title: '400 Verbal Ability & English MCQs (3 Options)',
     summary:
-      'Practice **50 interactive Verbal Ability & English MCQs** with **3 options (`A`, `B`, `C`)**: Grammar, Error Spotting, Tenses, Prepositions, Synonyms/Antonyms, Idioms, Homophones, Voice/Speech, and Para Jumbles.',
+      'Practice **400 interactive Verbal Ability & English MCQs** with **3 options (`A`, `B`, `C`)**: Synonyms, Antonyms, One-Word Substitutions, Spellings, Idioms, Prepositions, Grammar, Tenses, Voice/Speech, and Para Jumbles.',
     keyPoints: [
-      'Strictly 3 options per question (`A`, `B`, `C`).',
-      'Inline **See Result** & **Next** right on each question row.',
-      'Separate saved progress with **Latest 5**, **All Previous**, and **Submit All 50**.',
+      '400 curated questions with strictly 3 options (`A`, `B`, `C`).',
+      'Inline **See Result** & **Next** right on each question row + 25-per-page pagination.',
+      'Separate saved progress with **Latest 5**, **All Previous**, and **Submit All 400**.',
     ],
     code: '',
     codeLabel: 'Verbal MCQs',
     interviewTip: 'Read the 1-line grammar rule explanation after every wrong answer.',
     visual: {
-      title: '50 Verbal MCQs',
+      title: '400 Verbal MCQs',
       flow: [],
       caption: 'Interactive 3-option Verbal Ability MCQ practice.',
     },
-    analogy: 'Daily warm-up for placement and interview English rounds.',
+    analogy: 'Complete daily drill for placement and interview English rounds.',
     oneLiners: [],
   },
 ];

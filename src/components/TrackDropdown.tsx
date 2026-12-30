@@ -36,7 +36,7 @@ const TRACK_OPTIONS: TrackOption[] = [
   { value: 'security', label: 'IT Security', badge: '24 · 150 MCQ', icon: <ShieldCheck size={15} /> },
   { value: 'qa', label: 'Software QA', badge: '21 · 50 MCQ', icon: <TestTube2 size={15} /> },
   { value: 'aptitude', label: 'Aptitude', badge: 'Tricks + Formulas', icon: <Calculator size={15} /> },
-  { value: 'verbal', label: 'Verbal Ability', badge: '12 · 50 MCQ', icon: <Languages size={15} /> },
+  { value: 'verbal', label: 'Verbal Ability', badge: '12 · 400 MCQ', icon: <Languages size={15} /> },
   { value: 'dataqa', label: 'DS & QA', badge: 'Data + Test', icon: <FlaskConical size={15} /> },
   { value: 'interview', label: 'Interview Prep', badge: '150 Q&A', icon: <Briefcase size={15} /> },
 ];
