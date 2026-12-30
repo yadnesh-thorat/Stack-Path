@@ -432,16 +432,51 @@ export const SecurityMcqQuiz: React.FC = () => {
                 gap: 10,
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', lineHeight: 1.45 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', lineHeight: 1.45, flex: '1 1 280px', minWidth: 0 }}>
                   <span style={{ fontFamily: 'var(--mono)', fontSize: 11.5, fontWeight: 700, color: 'var(--accent)', marginRight: 8 }}>
                     Q{q.id}.
                   </span>
                   {q.question}
                 </div>
-                <span style={{ flex: 'none', fontSize: 10.5, fontWeight: 600, padding: '2px 7px', borderRadius: 6, background: 'var(--surface-2)', color: 'var(--muted)', border: '1px solid var(--line)' }}>
-                  {q.category}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', flex: 'none' }}>
+                  {showInlinePrompt && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => revealSingle(q.id)}
+                        style={{
+                          height: 26,
+                          padding: '0 10px',
+                          borderRadius: 7,
+                          border: '1px solid var(--accent)',
+                          background: 'var(--accent-soft)',
+                          color: 'var(--accent)',
+                          fontSize: 11.5,
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 5,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        <Eye size={13} /> See Result
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollToNext(q.id)}
+                        className="btn"
+                        style={{ height: 26, padding: '0 9px', fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 4, whiteSpace: 'nowrap' }}
+                      >
+                        Next <ArrowDown size={12} />
+                      </button>
+                    </>
+                  )}
+                  <span style={{ flex: 'none', fontSize: 10.5, fontWeight: 600, padding: '2px 7px', borderRadius: 6, background: 'var(--surface-2)', color: 'var(--muted)', border: '1px solid var(--line)' }}>
+                    {q.category}
+                  </span>
+                </div>
               </div>
 
               {/* Strictly 3 options: A, B, C */}
@@ -517,45 +552,6 @@ export const SecurityMcqQuiz: React.FC = () => {
                   );
                 })}
               </div>
-
-              {/* Per-question choice right after selecting an option */}
-              {showInlinePrompt && (
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 2 }}>
-                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
-                    Want to see the result of <strong>Q{q.id}</strong> now?
-                  </span>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    <button
-                      type="button"
-                      onClick={() => revealSingle(q.id)}
-                      style={{
-                        height: 27,
-                        padding: '0 10px',
-                        borderRadius: 7,
-                        border: '1px solid var(--accent)',
-                        background: 'var(--accent-soft)',
-                        color: 'var(--accent)',
-                        fontSize: 11.5,
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 5,
-                      }}
-                    >
-                      <Eye size={13} /> Yes, Show Result
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollToNext(q.id)}
-                      className="btn"
-                      style={{ height: 27, padding: '0 10px', fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                    >
-                      Continue Next <ArrowDown size={12} />
-                    </button>
-                  </div>
-                </div>
-              )}
 
               {submitted && picked === undefined && !revealedIds.has(q.id) && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 12, padding: '7px 10px', borderRadius: 8, background: 'var(--surface-2)', color: 'var(--muted)', border: '1px solid var(--line)' }}>
