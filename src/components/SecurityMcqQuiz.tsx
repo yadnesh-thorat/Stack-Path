@@ -412,7 +412,7 @@ export const SecurityMcqQuiz: React.FC = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {visibleQuestions.map((q) => {
           const picked = answers[q.id];
-          const isRevealed = submitted || revealedIds.has(q.id);
+          const isRevealed = (submitted && picked !== undefined) || revealedIds.has(q.id);
           const isCorrect = isRevealed && picked === q.answer;
           const isWrong = isRevealed && picked !== undefined && picked !== q.answer;
           const showInlinePrompt = !submitted && picked !== undefined && !isRevealed;
@@ -554,6 +554,32 @@ export const SecurityMcqQuiz: React.FC = () => {
                       Continue Next <ArrowDown size={12} />
                     </button>
                   </div>
+                </div>
+              )}
+
+              {submitted && picked === undefined && !revealedIds.has(q.id) && (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 12, padding: '7px 10px', borderRadius: 8, background: 'var(--surface-2)', color: 'var(--muted)', border: '1px solid var(--line)' }}>
+                  <span>Not answered yet — answer hidden so nothing is spoiled.</span>
+                  <button
+                    type="button"
+                    onClick={() => revealSingle(q.id)}
+                    style={{
+                      height: 25,
+                      padding: '0 9px',
+                      borderRadius: 6,
+                      border: '1px solid var(--line-2)',
+                      background: 'var(--surface)',
+                      color: 'var(--ink-2)',
+                      fontSize: 11,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 4,
+                    }}
+                  >
+                    <Eye size={12} /> Reveal Answer
+                  </button>
                 </div>
               )}
 
