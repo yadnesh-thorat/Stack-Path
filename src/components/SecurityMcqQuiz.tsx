@@ -1,17 +1,32 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { ArrowDown, CheckCircle2, Eye, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
-import { SECURITY_MCQS } from '../data/securityMcqs';
+import { SECURITY_MCQS, SecurityMcq } from '../data/securityMcqs';
 
 const OPTION_LETTERS = ['A', 'B', 'C'] as const;
-const STORAGE_KEY = 'LayerUp_sec_mcq_answers_v1';
-const ORDER_STORAGE_KEY = 'LayerUp_sec_mcq_order_v1';
 
-type ResultScope = 'none' | 'last5' | 'answered' | 'all100';
+type ResultScope = 'none' | 'last5' | 'answered' | 'all';
 
-export const SecurityMcqQuiz: React.FC = () => {
+interface SecurityMcqQuizProps {
+  questions?: SecurityMcq[];
+  storageKey?: string;
+  orderStorageKey?: string;
+  sectionLabel?: string;
+  title?: string;
+  description?: string;
+}
+
+export const SecurityMcqQuiz: React.FC<SecurityMcqQuizProps> = ({
+  questions = SECURITY_MCQS,
+  storageKey = 'LayerUp_sec_mcq_answers_v1',
+  orderStorageKey = 'LayerUp_sec_mcq_order_v1',
+  sectionLabel = '8. MCQ Practice · 3 Options Per Question',
+  title = '100 IT Security MCQ Test',
+  description = 'Click an option (A / B / C) to check that question immediately or continue. You can view results for your Latest 5, All Answered, or All questions anytime.',
+}) => {
+  const totalCount = questions.length;
   const [answers, setAnswers] = useState<Record<number, 0 | 1 | 2>>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const raw = JSON.parse(localStorage.getItem(storageKey) || '{}');
       return raw && typeof raw === 'object' ? raw : {};
     } catch {
       return {};
@@ -19,7 +34,7 @@ export const SecurityMcqQuiz: React.FC = () => {
   });
   const [answeredOrder, setAnsweredOrder] = useState<number[]>(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]');
+      const raw = JSON.parse(localStorage.getItem(orderStorageKey) || '[]');
       return Array.isArray(raw) ? raw : [];
     } catch {
       return [];
@@ -34,23 +49,23 @@ export const SecurityMcqQuiz: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      localStorage.setItem(storageKey, JSON.stringify(answers));
     } catch {
       /* ignore */
     }
-  }, [answers]);
+  }, [answers, storageKey]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(answeredOrder));
+      localStorage.setItem(orderStorageKey, JSON.stringify(answeredOrder));
     } catch {
       /* ignore */
     }
-  }, [answeredOrder]);
+  }, [answeredOrder, orderStorageKey]);
 
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(SECURITY_MCQS.map((q) => q.category)))],
-    []
+    () => ['All', ...Array.from(new Set(questions.map((q) => q.category)))],
+    [questions]
   );
 
   // Determine which question IDs are in the current result scope
@@ -61,17 +76,17 @@ export const SecurityMcqQuiz: React.FC = () => {
     if (resultScope === 'answered') {
       return new Set(Object.keys(answers).map(Number));
     }
-    if (resultScope === 'all100') {
-      return new Set(SECURITY_MCQS.map((q) => q.id));
+    if (resultScope === 'all') {
+      return new Set(questions.map((q) => q.id));
     }
     return new Set<number>();
-  }, [resultScope, answeredOrder, answers]);
+  }, [resultScope, answeredOrder, answers, questions]);
 
   const overallStats = useMemo(() => {
     let correct = 0;
     let wrong = 0;
     let unanswered = 0;
-    for (const q of SECURITY_MCQS) {
+    for (const q of questions) {
       const picked = answers[q.id];
       if (picked === undefined) unanswered++;
       else if (picked === q.answer) correct++;
@@ -79,10 +94,10 @@ export const SecurityMcqQuiz: React.FC = () => {
     }
     const answered = correct + wrong;
     return { correct, wrong, unanswered, answered };
-  }, [answers]);
+  }, [answers, questions]);
 
   const scopeStats = useMemo(() => {
-    const list = SECURITY_MCQS.filter((q) => (resultScope === 'none' ? true : scopeIdSet.has(q.id)));
+    const list = questions.filter((q) => (resultScope === 'none' ? true : scopeIdSet.has(q.id)));
     let correct = 0;
     let wrong = 0;
     let unanswered = 0;
@@ -95,10 +110,10 @@ export const SecurityMcqQuiz: React.FC = () => {
     const total = list.length;
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
     return { correct, wrong, unanswered, total, pct };
-  }, [resultScope, scopeIdSet, answers]);
+  }, [resultScope, scopeIdSet, answers, questions]);
 
   const visibleQuestions = useMemo(() => {
-    return SECURITY_MCQS.filter((q) => {
+    return questions.filter((q) => {
       if (submitted && !scopeIdSet.has(q.id)) return false;
       if (!submitted && categoryFilter !== 'All' && q.category !== categoryFilter) return false;
       if (submitted && resultFilter !== 'all') {
@@ -109,7 +124,7 @@ export const SecurityMcqQuiz: React.FC = () => {
       }
       return true;
     });
-  }, [categoryFilter, submitted, scopeIdSet, resultFilter, answers]);
+  }, [questions, categoryFilter, submitted, scopeIdSet, resultFilter, answers]);
 
   const selectOption = (qId: number, optIdx: 0 | 1 | 2) => {
     if (submitted) return;
@@ -160,15 +175,15 @@ export const SecurityMcqQuiz: React.FC = () => {
     setResultFilter('all');
     setCategoryFilter('All');
     try {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(ORDER_STORAGE_KEY);
+      localStorage.removeItem(storageKey);
+      localStorage.removeItem(orderStorageKey);
     } catch {
       /* ignore */
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const answeredPct = Math.round((overallStats.answered / SECURITY_MCQS.length) * 100);
+  const answeredPct = totalCount > 0 ? Math.round((overallStats.answered / totalCount) * 100) : 0;
   const last5Count = Math.min(5, answeredOrder.length);
 
   return (
@@ -178,13 +193,13 @@ export const SecurityMcqQuiz: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <div>
             <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <ShieldCheck size={14} /> 8. MCQ Practice · 3 Options Per Question
+              <ShieldCheck size={14} /> {sectionLabel}
             </div>
             <h1 style={{ margin: '4px 0 2px', fontSize: 21, letterSpacing: '-0.025em', color: 'var(--ink)' }}>
-              100 IT Security MCQ Test
+              {title}
             </h1>
             <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-2)' }}>
-              Click an option (<strong>A / B / C</strong>) to check that question immediately or continue. You can view results for your <strong>Latest 5</strong>, <strong>All Answered</strong>, or <strong>All 100</strong> anytime.
+              {description}
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
@@ -212,7 +227,7 @@ export const SecurityMcqQuiz: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => openScope('all100')}
+                  onClick={() => openScope('all')}
                   style={{
                     height: 32,
                     padding: '0 13px',
@@ -225,7 +240,7 @@ export const SecurityMcqQuiz: React.FC = () => {
                     fontWeight: 700,
                   }}
                 >
-                  Submit All 100
+                  Submit All {totalCount}
                 </button>
               </>
             ) : (
@@ -261,7 +276,7 @@ export const SecurityMcqQuiz: React.FC = () => {
         {/* Live Progress Bar */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: 'var(--muted)', marginBottom: 4, fontFamily: 'var(--mono)' }}>
-            <span>Answered: {overallStats.answered} / {SECURITY_MCQS.length}</span>
+            <span>Answered: {overallStats.answered} / {totalCount}</span>
             <span>{answeredPct}%</span>
           </div>
           <div style={{ height: 7, borderRadius: 999, background: 'var(--surface-3)', overflow: 'hidden' }}>
@@ -313,11 +328,11 @@ export const SecurityMcqQuiz: React.FC = () => {
                     ? `Latest ${scopeStats.total} Result: `
                     : resultScope === 'answered'
                       ? `All Previous (${scopeStats.total}) Result: `
-                      : 'Final Score (All 100): '}
+                      : `Final Score (All ${totalCount}): `}
                   {scopeStats.correct} / {scopeStats.total} ({scopeStats.pct}%)
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--muted)' }}>
-                  Switch between Latest 5, All Previous Answered, or All 100 below.
+                  Switch between Latest 5, All Previous Answered, or All {totalCount} below.
                 </div>
               </div>
             </div>
@@ -328,7 +343,7 @@ export const SecurityMcqQuiz: React.FC = () => {
               <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--c-soft)', color: 'var(--c-ink)', fontWeight: 700 }}>
                 Wrong: {scopeStats.wrong}
               </span>
-              {resultScope === 'all100' && (
+              {resultScope === 'all' && (
                 <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--surface-3)', color: 'var(--muted)', fontWeight: 700 }}>
                   Unanswered: {scopeStats.unanswered}
                 </span>
@@ -342,10 +357,10 @@ export const SecurityMcqQuiz: React.FC = () => {
               {([
                 { id: 'last5', label: `Latest ${last5Count || 5}` },
                 { id: 'answered', label: `All Previous (${overallStats.answered})` },
-                { id: 'all100', label: 'All 100' },
+                { id: 'all', label: `All ${totalCount}` },
               ] as const).map((sc) => {
                 const active = resultScope === sc.id;
-                const disabled = sc.id !== 'all100' && overallStats.answered === 0;
+                const disabled = sc.id !== 'all' && overallStats.answered === 0;
                 return (
                   <button
                     key={sc.id}
@@ -377,7 +392,7 @@ export const SecurityMcqQuiz: React.FC = () => {
                 { id: 'all', label: `All (${scopeStats.total})` },
                 { id: 'wrong', label: `Wrong (${scopeStats.wrong})` },
                 { id: 'correct', label: `Correct (${scopeStats.correct})` },
-                ...(resultScope === 'all100'
+                ...(resultScope === 'all'
                   ? ([{ id: 'unanswered', label: `Unanswered (${scopeStats.unanswered})` }] as const)
                   : []),
               ] as const).map((tab) => {
@@ -683,7 +698,7 @@ export const SecurityMcqQuiz: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => openScope('all100')}
+            onClick={() => openScope('all')}
             style={{
               height: 38,
               padding: '0 20px',
@@ -696,7 +711,7 @@ export const SecurityMcqQuiz: React.FC = () => {
               fontWeight: 700,
             }}
           >
-            Submit All 100
+            Submit All {totalCount}
           </button>
         </div>
       )}

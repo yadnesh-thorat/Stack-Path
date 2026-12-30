@@ -1476,4 +1476,29 @@ git commit -S -m "fix: validate input path"`,
     analogy: 'Fast self-check before your two technical interview rounds.',
     oneLiners: [],
   },
+
+  // ─── Module 9: Scenario-Based MCQs (50 Questions, 3 Options) ───
+  {
+    id: 24,
+    category: '9. Scenario MCQs (50 Qs)',
+    level: 'Advanced',
+    title: '50 Scenario-Based IT Security MCQs (3 Options)',
+    summary:
+      'Practice **50 real-world scenario MCQs** tailored for **Engineer – IT Security** interviews: code reviews, secret leaks, Linux/Windows incidents, patching, networking, and client pushback.',
+    keyPoints: [
+      '50 realistic workplace scenarios with strictly 3 options (`A`, `B`, `C`).',
+      'Inline **See Result** & **Next** controls on every question row, plus **Latest 5**, **All Previous**, and **Submit All 50**.',
+      'Separate saved progress from the 100-question MCQ set.',
+    ],
+    code: '',
+    codeLabel: 'Scenario MCQs',
+    interviewTip: 'Focus on why the right action reduces risk first (contain/rotate/parameterize/escalate).',
+    visual: {
+      title: '50 Scenario MCQs',
+      flow: [],
+      caption: 'Interactive scenario-based 3-option MCQ test.',
+    },
+    analogy: 'Dress rehearsal for Technical Round 2 situational questions.',
+    oneLiners: [],
+  },
 ];

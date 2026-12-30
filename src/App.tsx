@@ -74,6 +74,7 @@ import { ProgressDashboardModal } from './components/ProgressDashboardModal';
 import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
 import { SecurityView } from './components/SecurityView';
 import { SecurityMcqQuiz } from './components/SecurityMcqQuiz';
+import { SECURITY_SCENARIO_MCQS } from './data/securityScenarioMcqs';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
@@ -424,7 +425,7 @@ export default function App() {
   const [aptitudeId, setAptitudeId] = useState<number>(initial.aptitudeId);
   const [securityId, setSecurityId] = useState<number>(initial.securityId);
   const [securityQaIdx, setSecurityQaIdx] = useState<number | null>(null);
-  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq'>('all');
+  const [securityTier, setSecurityTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq' | 'scenario'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -1586,11 +1587,12 @@ export default function App() {
                           <>
                             <div style={{ display: 'flex', gap: 4, padding: '0 4px 8px', flexWrap: 'wrap' }}>
                               {([
-                                { id: 'all', label: 'All (23)' },
+                                { id: 'all', label: 'All (24)' },
                                 { id: 'basic', label: 'Basic' },
                                 { id: 'advanced', label: 'Advanced' },
                                 { id: 'qa', label: 'Interview Q&A' },
                                 { id: 'mcq', label: 'MCQ (100)' },
+                                { id: 'scenario', label: 'Scenario (50)' },
                               ] as const).map((tier) => {
                                 const active = securityTier === tier.id;
                                 return (
@@ -1599,7 +1601,10 @@ export default function App() {
                                     type="button"
                                     onClick={() => {
                                       setSecurityTier(tier.id);
-                                      if (tier.id === 'mcq') {
+                                      if (tier.id === 'scenario') {
+                                        setSecurityId(24);
+                                        setSecurityQaIdx(null);
+                                      } else if (tier.id === 'mcq') {
                                         setSecurityId(23);
                                         setSecurityQaIdx(null);
                                       } else if (tier.id === 'qa') {
@@ -1642,13 +1647,15 @@ export default function App() {
                                 (s) =>
                                   s.category === cat &&
                                   (securityTier === 'all' ||
-                                    (securityTier === 'mcq'
-                                      ? s.id === 23
-                                      : securityTier === 'qa'
-                                        ? Boolean(s.interviewQA && s.interviewQA.length > 0)
-                                        : securityTier === 'basic'
-                                          ? s.level === 'Beginner'
-                                          : s.level === 'Intermediate' || s.level === 'Advanced')) &&
+                                    (securityTier === 'scenario'
+                                      ? s.id === 24
+                                      : securityTier === 'mcq'
+                                        ? s.id === 23
+                                        : securityTier === 'qa'
+                                          ? Boolean(s.interviewQA && s.interviewQA.length > 0)
+                                          : securityTier === 'basic'
+                                            ? s.level === 'Beginner'
+                                            : s.level === 'Intermediate' || s.level === 'Advanced')) &&
                                   (!savedOnly || bookmarks.has(`security:${s.id}`)) &&
                                   (!searchQuery.trim() ||
                                     s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -2610,7 +2617,20 @@ export default function App() {
 
         {mode === 'security' && (() => {
           if (securityId === 23) {
-            return <SecurityMcqQuiz />;
+            return <SecurityMcqQuiz key="sec-mcq-100" />;
+          }
+          if (securityId === 24) {
+            return (
+              <SecurityMcqQuiz
+                key="sec-scenario-50"
+                questions={SECURITY_SCENARIO_MCQS}
+                storageKey="LayerUp_sec_scenario_answers_v1"
+                orderStorageKey="LayerUp_sec_scenario_order_v1"
+                sectionLabel="9. Scenario MCQs · 3 Options Per Question"
+                title="50 Scenario-Based IT Security MCQs"
+                description="Real-world workplace scenarios for Round 2 interviews. Pick an option (A / B / C), click See Result on the same row, or view Latest 5 / All Previous / All 50 results."
+              />
+            );
           }
           const idx = Math.max(0, SECURITY_TOPICS.findIndex((s) => s.id === securityId));
           const topic = SECURITY_TOPICS[idx] || SECURITY_TOPICS[0];
