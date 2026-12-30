@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Check, ChevronDown, Copy, Lightbulb, ShieldCheck } from 'lucide-react';
+import { Check, ChevronDown, Copy, Lightbulb, PanelRightClose, PanelRightOpen, ShieldCheck } from 'lucide-react';
 import { SecurityTopic } from '../data/securityTopics';
 import { AskChatGptButton } from './AskChatGptButton';
 import { BookmarkNotesBar } from './BookmarkNotesBar';
@@ -32,9 +32,10 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
   const [qaFilter, setQaFilter] = useState<'all' | 'Basic' | 'Advanced'>('all');
   const containerRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState<boolean>(false);
   const [rightPct, setRightPct] = useState<number>(() => {
     const saved = Number(localStorage.getItem('LayerUp_sec_right_pct'));
-    return saved >= 18 && saved <= 72 ? saved : 44;
+    return saved >= 12 && saved <= 75 ? saved : 44;
   });
 
   const startDrag = useCallback((e: React.MouseEvent) => {
@@ -46,7 +47,12 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0) return;
       const pctFromRight = ((rect.right - mv.clientX) / rect.width) * 100;
-      const clamped = Math.min(72, Math.max(18, Math.round(pctFromRight * 10) / 10));
+      if (pctFromRight < 10) {
+        setRightCollapsed(true);
+        return;
+      }
+      setRightCollapsed(false);
+      const clamped = Math.min(75, Math.max(12, Math.round(pctFromRight * 10) / 10));
       setRightPct(clamped);
       localStorage.setItem('LayerUp_sec_right_pct', String(clamped));
     };
@@ -97,7 +103,9 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
       ref={containerRef}
       className="py-view"
       style={{
-        gridTemplateColumns: `minmax(240px, 1fr) 10px minmax(200px, ${rightPct}%)`,
+        gridTemplateColumns: rightCollapsed
+          ? 'minmax(0, 1fr)'
+          : `minmax(200px, 1fr) 12px minmax(0, ${rightPct}%)`,
         gap: 0,
         userSelect: dragging ? 'none' : undefined,
       }}
@@ -119,6 +127,17 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
             <ShieldCheck size={14} /> {topic.category} · #{topic.id}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            {rightCollapsed && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setRightCollapsed(false)}
+                style={{ height: 26, padding: '0 9px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                title="Show Visual Concept panel"
+              >
+                <PanelRightOpen size={13} /> Show Visual
+              </button>
+            )}
             <AskChatGptButton
               title={topic.title}
               context={topic.summary}
@@ -400,11 +419,12 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
         </div>
       </section>
 
+      {!rightCollapsed && (
       <div
         role="separator"
         aria-orientation="vertical"
-        aria-label="Drag to resize panels"
-        title="Drag to resize · Double-click to reset"
+        aria-label="Drag to resize or minimize panels"
+        title="Drag to resize (drag far right to minimize) · Double-click to reset"
         className="sec-split-handle"
         onMouseDown={startDrag}
         onDoubleClick={() => {
@@ -423,27 +443,47 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
       >
         <div
           style={{
-            width: 3,
-            height: 44,
+            width: 4,
+            height: 52,
             borderRadius: 999,
             background: dragging ? 'var(--accent)' : 'var(--line-2)',
           }}
         />
       </div>
+      )}
 
-      <section className="py-pane" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      {!rightCollapsed && (
+      <section className="py-pane" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', background: 'var(--surface-2)' }}>
           <div
             style={{
-              fontSize: 11.5,
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              color: 'var(--accent)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 8,
               marginBottom: 10,
             }}
           >
-            Visual Concept · {topic.visual.title}
+            <div
+              style={{
+                fontSize: 11.5,
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                color: 'var(--accent)',
+              }}
+            >
+              Visual Concept · {topic.visual.title}
+            </div>
+            <button
+              type="button"
+              onClick={() => setRightCollapsed(true)}
+              className="btn"
+              title="Minimize Visual Concept panel"
+              style={{ height: 24, padding: '0 7px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4, flex: 'none' }}
+            >
+              <PanelRightClose size={13} /> Hide
+            </button>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
             {topic.visual.flow.map((node, idx, arr) => {
@@ -511,6 +551,7 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
           {topic.code}
         </div>
       </section>
+      )}
     </div>
   );
 };
