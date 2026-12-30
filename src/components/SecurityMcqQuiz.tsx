@@ -1,9 +1,12 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { CheckCircle2, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
+import { ArrowDown, CheckCircle2, Eye, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
 import { SECURITY_MCQS } from '../data/securityMcqs';
 
 const OPTION_LETTERS = ['A', 'B', 'C'] as const;
 const STORAGE_KEY = 'LayerUp_sec_mcq_answers_v1';
+const ORDER_STORAGE_KEY = 'LayerUp_sec_mcq_order_v1';
+
+type ResultScope = 'none' | 'last5' | 'answered' | 'all100';
 
 export const SecurityMcqQuiz: React.FC = () => {
   const [answers, setAnswers] = useState<Record<number, 0 | 1 | 2>>(() => {
@@ -14,24 +17,57 @@ export const SecurityMcqQuiz: React.FC = () => {
       return {};
     }
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [answeredOrder, setAnsweredOrder] = useState<number[]>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  });
+  const [revealedIds, setRevealedIds] = useState<Set<number>>(() => new Set());
+  const [resultScope, setResultScope] = useState<ResultScope>('none');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [resultFilter, setResultFilter] = useState<'all' | 'correct' | 'wrong' | 'unanswered'>('all');
+
+  const submitted = resultScope !== 'none';
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
     } catch {
-      /* ignore storage errors */
+      /* ignore */
     }
   }, [answers]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(answeredOrder));
+    } catch {
+      /* ignore */
+    }
+  }, [answeredOrder]);
 
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(SECURITY_MCQS.map((q) => q.category)))],
     []
   );
 
-  const stats = useMemo(() => {
+  // Determine which question IDs are in the current result scope
+  const scopeIdSet = useMemo(() => {
+    if (resultScope === 'last5') {
+      return new Set(answeredOrder.slice(-5));
+    }
+    if (resultScope === 'answered') {
+      return new Set(Object.keys(answers).map(Number));
+    }
+    if (resultScope === 'all100') {
+      return new Set(SECURITY_MCQS.map((q) => q.id));
+    }
+    return new Set<number>();
+  }, [resultScope, answeredOrder, answers]);
+
+  const overallStats = useMemo(() => {
     let correct = 0;
     let wrong = 0;
     let unanswered = 0;
@@ -42,13 +78,29 @@ export const SecurityMcqQuiz: React.FC = () => {
       else wrong++;
     }
     const answered = correct + wrong;
-    const pct = SECURITY_MCQS.length > 0 ? Math.round((correct / SECURITY_MCQS.length) * 100) : 0;
-    return { correct, wrong, unanswered, answered, pct };
+    return { correct, wrong, unanswered, answered };
   }, [answers]);
+
+  const scopeStats = useMemo(() => {
+    const list = SECURITY_MCQS.filter((q) => (resultScope === 'none' ? true : scopeIdSet.has(q.id)));
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+    for (const q of list) {
+      const picked = answers[q.id];
+      if (picked === undefined) unanswered++;
+      else if (picked === q.answer) correct++;
+      else wrong++;
+    }
+    const total = list.length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    return { correct, wrong, unanswered, total, pct };
+  }, [resultScope, scopeIdSet, answers]);
 
   const visibleQuestions = useMemo(() => {
     return SECURITY_MCQS.filter((q) => {
-      if (categoryFilter !== 'All' && q.category !== categoryFilter) return false;
+      if (submitted && !scopeIdSet.has(q.id)) return false;
+      if (!submitted && categoryFilter !== 'All' && q.category !== categoryFilter) return false;
       if (submitted && resultFilter !== 'all') {
         const picked = answers[q.id];
         if (resultFilter === 'correct' && picked !== q.answer) return false;
@@ -57,86 +109,151 @@ export const SecurityMcqQuiz: React.FC = () => {
       }
       return true;
     });
-  }, [categoryFilter, submitted, resultFilter, answers]);
+  }, [categoryFilter, submitted, scopeIdSet, resultFilter, answers]);
 
   const selectOption = (qId: number, optIdx: 0 | 1 | 2) => {
     if (submitted) return;
     setAnswers((prev) => ({ ...prev, [qId]: optIdx }));
+    setAnsweredOrder((prev) => {
+      const filtered = prev.filter((id) => id !== qId);
+      return [...filtered, qId];
+    });
+    // If user changes their answer on a revealed question, hide old result until they check again
+    setRevealedIds((prev) => {
+      if (!prev.has(qId)) return prev;
+      const next = new Set(prev);
+      next.delete(qId);
+      return next;
+    });
   };
 
-  const handleSubmit = () => {
-    setSubmitted(true);
+  const revealSingle = (qId: number) => {
+    setRevealedIds((prev) => {
+      const next = new Set(prev);
+      next.add(qId);
+      return next;
+    });
+  };
+
+  const scrollToNext = (currentId: number) => {
+    const idx = visibleQuestions.findIndex((q) => q.id === currentId);
+    const nextQ = visibleQuestions[idx + 1];
+    if (nextQ) {
+      document.getElementById(`sec-mcq-${nextQ.id}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  };
+
+  const openScope = (scope: ResultScope) => {
+    setResultScope(scope);
     setResultFilter('all');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleReset = () => {
     setAnswers({});
-    setSubmitted(false);
+    setAnsweredOrder([]);
+    setRevealedIds(new Set());
+    setResultScope('none');
     setResultFilter('all');
     setCategoryFilter('All');
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ORDER_STORAGE_KEY);
     } catch {
       /* ignore */
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const answeredPct = Math.round((stats.answered / SECURITY_MCQS.length) * 100);
+  const answeredPct = Math.round((overallStats.answered / SECURITY_MCQS.length) * 100);
+  const last5Count = Math.min(5, answeredOrder.length);
 
   return (
     <div style={{ padding: 0, margin: 0, width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Header Card */}
-      <div style={{ flexShrink: 0, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 12, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ flexShrink: 0, background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 12, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 11 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <div>
             <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <ShieldCheck size={14} /> 8. MCQ Practice · 3 Options Per Question
             </div>
-            <h1 style={{ margin: '4px 0 2px', fontSize: 22, letterSpacing: '-0.025em', color: 'var(--ink)' }}>
+            <h1 style={{ margin: '4px 0 2px', fontSize: 21, letterSpacing: '-0.025em', color: 'var(--ink)' }}>
               100 IT Security MCQ Test
             </h1>
-            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-2)' }}>
-              Click one option (<strong>A / B / C</strong>) for each question. Click <strong>Submit &amp; View Results</strong> at the end for your full score and answer breakdown.
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-2)' }}>
+              Click an option (<strong>A / B / C</strong>) to check that question immediately or continue. You can view results for your <strong>Latest 5</strong>, <strong>All Answered</strong>, or <strong>All 100</strong> anytime.
             </p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
             {!submitted ? (
+              <>
+                <button
+                  type="button"
+                  disabled={last5Count === 0}
+                  onClick={() => openScope('last5')}
+                  className="btn"
+                  style={{ height: 32, padding: '0 11px', fontSize: 12, fontWeight: 600, opacity: last5Count === 0 ? 0.5 : 1 }}
+                  title="See results for your latest 5 answered questions"
+                >
+                  Last {last5Count || 5} Result
+                </button>
+                <button
+                  type="button"
+                  disabled={overallStats.answered === 0}
+                  onClick={() => openScope('answered')}
+                  className="btn"
+                  style={{ height: 32, padding: '0 11px', fontSize: 12, fontWeight: 600, opacity: overallStats.answered === 0 ? 0.5 : 1 }}
+                  title="See results for all questions you have answered so far"
+                >
+                  Previous ({overallStats.answered})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openScope('all100')}
+                  style={{
+                    height: 32,
+                    padding: '0 13px',
+                    borderRadius: 8,
+                    border: 0,
+                    cursor: 'pointer',
+                    background: 'var(--accent)',
+                    color: '#fff',
+                    fontSize: 12,
+                    fontWeight: 700,
+                  }}
+                >
+                  Submit All 100
+                </button>
+              </>
+            ) : (
               <button
                 type="button"
-                onClick={handleSubmit}
+                onClick={() => openScope('none')}
                 style={{
-                  height: 34,
-                  padding: '0 14px',
+                  height: 32,
+                  padding: '0 13px',
                   borderRadius: 8,
                   border: 0,
                   cursor: 'pointer',
                   background: 'var(--accent)',
                   color: '#fff',
-                  fontSize: 12.5,
+                  fontSize: 12,
                   fontWeight: 700,
                 }}
               >
-                Submit &amp; View Results ({stats.answered}/100)
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="btn"
-                style={{ height: 34, padding: '0 12px', fontSize: 12.5 }}
-              >
-                Edit Answers
+                Continue Quiz
               </button>
             )}
             <button
               type="button"
               onClick={handleReset}
               className="btn"
-              style={{ height: 34, padding: '0 12px', fontSize: 12.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              style={{ height: 32, padding: '0 11px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}
             >
-              <RotateCcw size={13} /> Reset Quiz
+              <RotateCcw size={13} /> Reset
             </button>
           </div>
         </div>
@@ -144,7 +261,7 @@ export const SecurityMcqQuiz: React.FC = () => {
         {/* Live Progress Bar */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: 'var(--muted)', marginBottom: 4, fontFamily: 'var(--mono)' }}>
-            <span>Answered: {stats.answered} / {SECURITY_MCQS.length}</span>
+            <span>Answered: {overallStats.answered} / {SECURITY_MCQS.length}</span>
             <span>{answeredPct}%</span>
           </div>
           <div style={{ height: 7, borderRadius: 999, background: 'var(--surface-3)', overflow: 'hidden' }}>
@@ -152,83 +269,18 @@ export const SecurityMcqQuiz: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Filter Chips */}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {categories.map((cat) => {
-            const active = categoryFilter === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategoryFilter(cat)}
-                style={{
-                  height: 26,
-                  padding: '0 10px',
-                  borderRadius: 999,
-                  fontSize: 11.5,
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                  background: active ? 'var(--accent-soft)' : 'var(--surface-2)',
-                  color: active ? 'var(--accent)' : 'var(--ink-2)',
-                }}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Results Summary Card (shown after Submit) */}
-      {submitted && (
-        <div style={{ flexShrink: 0, background: 'var(--surface)', border: '1.5px solid var(--accent)', borderRadius: 12, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
-                <Trophy size={20} />
-              </div>
-              <div>
-                <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--ink)' }}>
-                  Final Score: {stats.correct} / {SECURITY_MCQS.length} ({stats.pct}%)
-                </div>
-                <div style={{ fontSize: 12.5, color: 'var(--muted)' }}>
-                  {stats.pct >= 80
-                    ? 'Strong readiness for both IT Security technical rounds!'
-                    : stats.pct >= 55
-                      ? 'Good base — review the Wrong / Unanswered questions below.'
-                      : 'Keep practicing — filter Wrong below and review the explanations.'}
-                </div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontFamily: 'var(--mono)', fontSize: 12 }}>
-              <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--b-soft)', color: 'var(--b-ink)', fontWeight: 700 }}>
-                Correct: {stats.correct}
-              </span>
-              <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--c-soft)', color: 'var(--c-ink)', fontWeight: 700 }}>
-                Wrong: {stats.wrong}
-              </span>
-              <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--surface-3)', color: 'var(--muted)', fontWeight: 700 }}>
-                Unanswered: {stats.unanswered}
-              </span>
-            </div>
-          </div>
-
+        {/* Category Filter Chips (only while taking quiz) */}
+        {!submitted && (
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-            {([
-              { id: 'all', label: `All Results (${SECURITY_MCQS.length})` },
-              { id: 'wrong', label: `Wrong (${stats.wrong})` },
-              { id: 'correct', label: `Correct (${stats.correct})` },
-              { id: 'unanswered', label: `Unanswered (${stats.unanswered})` },
-            ] as const).map((tab) => {
-              const active = resultFilter === tab.id;
+            {categories.map((cat) => {
+              const active = categoryFilter === cat;
               return (
                 <button
-                  key={tab.id}
+                  key={cat}
                   type="button"
-                  onClick={() => setResultFilter(tab.id)}
+                  onClick={() => setCategoryFilter(cat)}
                   style={{
-                    height: 26,
+                    height: 25,
                     padding: '0 10px',
                     borderRadius: 999,
                     fontSize: 11.5,
@@ -239,29 +291,142 @@ export const SecurityMcqQuiz: React.FC = () => {
                     color: active ? 'var(--accent)' : 'var(--ink-2)',
                   }}
                 >
-                  {tab.label}
+                  {cat}
                 </button>
               );
             })}
+          </div>
+        )}
+      </div>
+
+      {/* Results Summary Card (Latest 5 / All Answered / All 100) */}
+      {submitted && (
+        <div style={{ flexShrink: 0, background: 'var(--surface)', border: '1.5px solid var(--accent)', borderRadius: 12, padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 11 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--accent-soft)', color: 'var(--accent)', display: 'grid', placeItems: 'center' }}>
+                <Trophy size={19} />
+              </div>
+              <div>
+                <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--ink)' }}>
+                  {resultScope === 'last5'
+                    ? `Latest ${scopeStats.total} Result: `
+                    : resultScope === 'answered'
+                      ? `All Previous (${scopeStats.total}) Result: `
+                      : 'Final Score (All 100): '}
+                  {scopeStats.correct} / {scopeStats.total} ({scopeStats.pct}%)
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+                  Switch between Latest 5, All Previous Answered, or All 100 below.
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', fontFamily: 'var(--mono)', fontSize: 12 }}>
+              <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--b-soft)', color: 'var(--b-ink)', fontWeight: 700 }}>
+                Correct: {scopeStats.correct}
+              </span>
+              <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--c-soft)', color: 'var(--c-ink)', fontWeight: 700 }}>
+                Wrong: {scopeStats.wrong}
+              </span>
+              {resultScope === 'all100' && (
+                <span style={{ padding: '4px 10px', borderRadius: 8, background: 'var(--surface-3)', color: 'var(--muted)', fontWeight: 700 }}>
+                  Unanswered: {scopeStats.unanswered}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+            {/* Scope switcher */}
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {([
+                { id: 'last5', label: `Latest ${last5Count || 5}` },
+                { id: 'answered', label: `All Previous (${overallStats.answered})` },
+                { id: 'all100', label: 'All 100' },
+              ] as const).map((sc) => {
+                const active = resultScope === sc.id;
+                const disabled = sc.id !== 'all100' && overallStats.answered === 0;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => openScope(sc.id)}
+                    style={{
+                      height: 26,
+                      padding: '0 10px',
+                      borderRadius: 999,
+                      fontSize: 11.5,
+                      fontWeight: 700,
+                      cursor: disabled ? 'not-allowed' : 'pointer',
+                      border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
+                      background: active ? 'var(--accent)' : 'var(--surface-2)',
+                      color: active ? '#fff' : 'var(--ink-2)',
+                      opacity: disabled ? 0.5 : 1,
+                    }}
+                  >
+                    {sc.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Correct / Wrong filter */}
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {([
+                { id: 'all', label: `All (${scopeStats.total})` },
+                { id: 'wrong', label: `Wrong (${scopeStats.wrong})` },
+                { id: 'correct', label: `Correct (${scopeStats.correct})` },
+                ...(resultScope === 'all100'
+                  ? ([{ id: 'unanswered', label: `Unanswered (${scopeStats.unanswered})` }] as const)
+                  : []),
+              ] as const).map((tab) => {
+                const active = resultFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setResultFilter(tab.id)}
+                    style={{
+                      height: 25,
+                      padding: '0 9px',
+                      borderRadius: 999,
+                      fontSize: 11,
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
+                      background: active ? 'var(--accent-soft)' : 'var(--surface-2)',
+                      color: active ? 'var(--accent)' : 'var(--ink-2)',
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
 
       {/* Question Cards */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {visibleQuestions.map((q) => {
           const picked = answers[q.id];
-          const isCorrect = submitted && picked === q.answer;
-          const isWrong = submitted && picked !== undefined && picked !== q.answer;
+          const isRevealed = submitted || revealedIds.has(q.id);
+          const isCorrect = isRevealed && picked === q.answer;
+          const isWrong = isRevealed && picked !== undefined && picked !== q.answer;
+          const showInlinePrompt = !submitted && picked !== undefined && !isRevealed;
+
           return (
             <div
               key={q.id}
+              id={`sec-mcq-${q.id}`}
               style={{
                 flexShrink: 0,
                 background: 'var(--surface)',
-                border: `1px solid ${submitted ? (isCorrect ? 'var(--b)' : isWrong ? 'var(--c)' : 'var(--line)') : 'var(--line)'}`,
+                border: `1px solid ${isRevealed ? (isCorrect ? 'var(--b)' : isWrong ? 'var(--c)' : 'var(--line)') : 'var(--line)'}`,
                 borderRadius: 11,
-                padding: '14px 16px',
+                padding: '13px 15px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 10,
@@ -290,7 +455,7 @@ export const SecurityMcqQuiz: React.FC = () => {
                   let bgCol = isPicked ? 'var(--accent-soft)' : 'var(--surface-2)';
                   let textCol = isPicked ? 'var(--accent)' : 'var(--ink)';
 
-                  if (submitted) {
+                  if (isRevealed) {
                     if (isRightOpt) {
                       borderCol = 'var(--b)';
                       bgCol = 'var(--b-soft)';
@@ -323,7 +488,7 @@ export const SecurityMcqQuiz: React.FC = () => {
                         color: textCol,
                         textAlign: 'left',
                         fontSize: 12.5,
-                        fontWeight: isPicked || (submitted && isRightOpt) ? 600 : 500,
+                        fontWeight: isPicked || (isRevealed && isRightOpt) ? 600 : 500,
                         cursor: submitted ? 'default' : 'pointer',
                         lineHeight: 1.35,
                       }}
@@ -346,45 +511,170 @@ export const SecurityMcqQuiz: React.FC = () => {
                         {OPTION_LETTERS[optIdx]}
                       </span>
                       <span style={{ flex: 1 }}>{optText}</span>
-                      {submitted && isRightOpt && <CheckCircle2 size={15} style={{ flex: 'none' }} />}
-                      {submitted && isPicked && !isRightOpt && <XCircle size={15} style={{ flex: 'none' }} />}
+                      {isRevealed && isRightOpt && <CheckCircle2 size={15} style={{ flex: 'none' }} />}
+                      {isRevealed && isPicked && !isRightOpt && <XCircle size={15} style={{ flex: 'none' }} />}
                     </button>
                   );
                 })}
               </div>
 
-              {submitted && (
-                <div style={{ fontSize: 12.5, lineHeight: 1.5, padding: '8px 10px', borderRadius: 8, background: 'var(--surface-2)', color: 'var(--ink-2)', border: '1px solid var(--line)' }}>
-                  <strong style={{ color: isCorrect ? 'var(--b-ink)' : isWrong ? 'var(--c-ink)' : 'var(--muted)' }}>
-                    {isCorrect ? 'Correct' : isWrong ? `Wrong (You picked ${OPTION_LETTERS[picked!]})` : 'Unanswered'} · Answer: {OPTION_LETTERS[q.answer]}
-                  </strong>{' '}
-                  — {q.explanation}
+              {/* Per-question choice right after selecting an option */}
+              {showInlinePrompt && (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, paddingTop: 2 }}>
+                  <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                    Want to see the result of <strong>Q{q.id}</strong> now?
+                  </span>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      onClick={() => revealSingle(q.id)}
+                      style={{
+                        height: 27,
+                        padding: '0 10px',
+                        borderRadius: 7,
+                        border: '1px solid var(--accent)',
+                        background: 'var(--accent-soft)',
+                        color: 'var(--accent)',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 5,
+                      }}
+                    >
+                      <Eye size={13} /> Yes, Show Result
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollToNext(q.id)}
+                      className="btn"
+                      style={{ height: 27, padding: '0 10px', fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                    >
+                      Continue Next <ArrowDown size={12} />
+                    </button>
+                  </div>
                 </div>
               )}
+
+              {/* Result / Explanation (for single revealed Q OR checkpoint/final results) */}
+              {isRevealed && (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 12.5, lineHeight: 1.5, padding: '8px 10px', borderRadius: 8, background: 'var(--surface-2)', color: 'var(--ink-2)', border: '1px solid var(--line)' }}>
+                  <div style={{ flex: 1, minWidth: 200 }}>
+                    <strong style={{ color: isCorrect ? 'var(--b-ink)' : isWrong ? 'var(--c-ink)' : 'var(--muted)' }}>
+                      {isCorrect ? 'Correct' : isWrong ? `Wrong (You picked ${OPTION_LETTERS[picked!]})` : 'Unanswered'} · Answer: {OPTION_LETTERS[q.answer]}
+                    </strong>{' '}
+                    — {q.explanation}
+                  </div>
+                  {!submitted && (
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToNext(q.id)}
+                        className="btn"
+                        style={{ height: 26, padding: '0 9px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                      >
+                        Next <ArrowDown size={12} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Milestone banner every 5 answered questions */}
+              {!submitted &&
+                answeredOrder.length >= 5 &&
+                answeredOrder.length % 5 === 0 &&
+                answeredOrder[answeredOrder.length - 1] === q.id && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: 8,
+                      padding: '8px 11px',
+                      borderRadius: 8,
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--a-side)',
+                      fontSize: 12,
+                      color: 'var(--ink)',
+                    }}
+                  >
+                    <span>
+                      <strong>Checkpoint ({overallStats.answered} answered):</strong> View results for your latest 5 or all previous questions?
+                    </span>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => openScope('last5')}
+                        style={{
+                          height: 25,
+                          padding: '0 10px',
+                          borderRadius: 6,
+                          border: 0,
+                          background: 'var(--accent)',
+                          color: '#fff',
+                          fontSize: 11,
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Latest 5 Results
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openScope('answered')}
+                        className="btn"
+                        style={{ height: 25, padding: '0 10px', fontSize: 11 }}
+                      >
+                        All Previous ({overallStats.answered})
+                      </button>
+                    </div>
+                  </div>
+                )}
             </div>
           );
         })}
       </div>
 
-      {/* Bottom Submit Button */}
+      {/* Bottom Action Buttons */}
       {!submitted && (
-        <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'center', gap: 10, paddingTop: 8 }}>
+        <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 10, paddingTop: 8 }}>
           <button
             type="button"
-            onClick={handleSubmit}
+            disabled={last5Count === 0}
+            onClick={() => openScope('last5')}
+            className="btn"
+            style={{ height: 38, padding: '0 16px', fontSize: 13, fontWeight: 600, opacity: last5Count === 0 ? 0.5 : 1 }}
+          >
+            See Latest {last5Count || 5} Results
+          </button>
+          <button
+            type="button"
+            disabled={overallStats.answered === 0}
+            onClick={() => openScope('answered')}
+            className="btn"
+            style={{ height: 38, padding: '0 16px', fontSize: 13, fontWeight: 600, opacity: overallStats.answered === 0 ? 0.5 : 1 }}
+          >
+            See All Previous ({overallStats.answered})
+          </button>
+          <button
+            type="button"
+            onClick={() => openScope('all100')}
             style={{
-              height: 40,
-              padding: '0 22px',
+              height: 38,
+              padding: '0 20px',
               borderRadius: 10,
               border: 0,
               cursor: 'pointer',
               background: 'var(--accent)',
               color: '#fff',
-              fontSize: 13.5,
+              fontSize: 13,
               fontWeight: 700,
             }}
           >
-            Submit &amp; View Results ({stats.answered}/100 Answered)
+            Submit All 100
           </button>
         </div>
       )}
