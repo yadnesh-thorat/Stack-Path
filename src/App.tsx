@@ -16,6 +16,7 @@ import {
   GitBranch,
   HardDrive,
   HelpCircle,
+  Languages,
   Layers,
   Lightbulb,
   Menu,
@@ -51,6 +52,7 @@ import { DBMS_TOPICS } from './data/dbmsTopics';
 import { APTITUDE_TOPICS } from './data/aptitudeTopics';
 import { SECURITY_TOPICS } from './data/securityTopics';
 import { QA_TOPICS } from './data/qaTopics';
+import { VERBAL_TOPICS } from './data/verbalTopics';
 import { Language } from './types';
 
 const ALL_THEORY_QA = [...THEORY_QA, ...EXTRA_THEORY_QA];
@@ -78,10 +80,11 @@ import { SecurityView } from './components/SecurityView';
 import { SecurityMcqQuiz } from './components/SecurityMcqQuiz';
 import { SECURITY_SCENARIO_MCQS } from './data/securityScenarioMcqs';
 import { QA_MCQS } from './data/qaMcqs';
+import { VERBAL_MCQS } from './data/verbalMcqs';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
-type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security' | 'qa';
+type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security' | 'qa' | 'verbal';
 
 function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -114,12 +117,13 @@ function parseUrlState(): {
   aptitudeId: number;
   securityId: number;
   qaId: number;
+  verbalId: number;
   notFound: boolean;
 } {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
 
-  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security', 'qa']);
+  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security', 'qa', 'verbal']);
   let notFound = segments.length > 0 && !KNOWN_ROOTS.has(segments[0]);
 
   const language: Language =
@@ -139,6 +143,7 @@ function parseUrlState(): {
   let aptitudeId = 1;
   let securityId = 1;
   let qaId = 1;
+  let verbalId = 1;
 
   const numId = (idx: number) => {
     const n = Number(segments[idx]);
@@ -206,6 +211,11 @@ function parseUrlState(): {
     const idxPos = segments[0] === 'qa' ? 1 : 2;
     qaId = numId(idxPos);
     checkBounds(idxPos, QA_TOPICS.length);
+  } else if (segments[1] === 'verbal' || segments[0] === 'verbal') {
+    mode = 'verbal';
+    const idxPos = segments[0] === 'verbal' ? 1 : 2;
+    verbalId = numId(idxPos);
+    checkBounds(idxPos, VERBAL_TOPICS.length);
   } else if (language === 'sql') {
     sqlId = numId(2);
     checkBounds(2, SQL_QUESTIONS.length);
@@ -218,7 +228,7 @@ function parseUrlState(): {
     }
   }
 
-  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, securityId, qaId, notFound };
+  return { language, mode, lessonId, conceptId, sqlId, gitId, jsReactId, osId, dataQaId, interviewId, dbmsId, aptitudeId, securityId, qaId, verbalId, notFound };
 }
 
 function buildUrl(
@@ -235,7 +245,8 @@ function buildUrl(
   dbmsId?: number,
   aptitudeId?: number,
   securityId?: number,
-  qaId?: number
+  qaId?: number,
+  verbalId?: number
 ): string {
   const base = language === 'java' ? '/java' : language === 'sql' ? '/sql' : '/python';
   if (mode === 'python') return `${base}/concepts/${conceptId}`;
@@ -249,6 +260,7 @@ function buildUrl(
   if (mode === 'aptitude') return `/aptitude/${aptitudeId || 1}`;
   if (mode === 'security') return `/security/${securityId || 1}`;
   if (mode === 'qa') return `/qa/${qaId || 1}`;
+  if (mode === 'verbal') return `/verbal/${verbalId || 1}`;
   if (language === 'sql') return `/sql/dsa/${sqlId || 1}`;
   return `${base}/dsa/${lessonId}`;
 }
@@ -441,6 +453,8 @@ export default function App() {
   const [qaId, setQaId] = useState<number>(initial.qaId);
   const [qaSubIdx, setQaSubIdx] = useState<number | null>(null);
   const [qaTier, setQaTier] = useState<'all' | 'basic' | 'advanced' | 'qa' | 'mcq'>('all');
+  const [verbalId, setVerbalId] = useState<number>(initial.verbalId);
+  const [verbalTier, setVerbalTier] = useState<'all' | 'basic' | 'advanced' | 'mcq'>('all');
   const [notFound, setNotFound] = useState<boolean>(initial.notFound);
 
   // Data Science & Automation QA state
@@ -517,11 +531,11 @@ export default function App() {
       hasNavigatedRef.current = true;
       return;
     }
-    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId);
+    const nextUrl = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId, verbalId);
     if (window.location.pathname !== nextUrl) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId]);
+  }, [notFound, language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId, verbalId]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -532,6 +546,7 @@ export default function App() {
       setConceptId(parsed.conceptId);
       setSecurityId(parsed.securityId);
       setQaId(parsed.qaId);
+      setVerbalId(parsed.verbalId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -599,7 +614,7 @@ export default function App() {
 
   // Dynamic per-page SEO metadata, canonical URL & JSON-LD Schema
   useEffect(() => {
-    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId);
+    const path = buildUrl(language, mode, lessonId, conceptId, gitQId, jsReactQId, interviewId, dataQaId, osId, sqlQId, dbmsId, aptitudeId, securityId, qaId, verbalId);
     const langName = language === 'java' ? 'Java' : language === 'sql' ? 'SQL' : 'Python';
 
     if (mode === 'git') {
@@ -658,6 +673,16 @@ export default function App() {
         description: q.summary,
         path,
         section: 'Software QA',
+        itemTitle: t,
+      });
+    } else if (mode === 'verbal') {
+      const v = VERBAL_TOPICS.find((x) => x.id === verbalId) || VERBAL_TOPICS[0];
+      const t = cleanTitle(v.title);
+      applyPageSeo({
+        title: `${t} · Verbal Ability | Stack Up`,
+        description: v.summary,
+        path,
+        section: 'Verbal Ability',
         itemTitle: t,
       });
     } else if (mode === 'aptitude') {
@@ -924,6 +949,10 @@ export default function App() {
       const idx = Math.max(1, QA_TOPICS.findIndex((q) => q.id === qaId) + 1);
       return { name: 'Software QA', done: idx, total: QA_TOPICS.length, label: `${idx}/${QA_TOPICS.length}`, pct: Math.round((idx / QA_TOPICS.length) * 100) };
     }
+    if (mode === 'verbal') {
+      const idx = Math.max(1, VERBAL_TOPICS.findIndex((v) => v.id === verbalId) + 1);
+      return { name: 'Verbal Ability', done: idx, total: VERBAL_TOPICS.length, label: `${idx}/${VERBAL_TOPICS.length}`, pct: Math.round((idx / VERBAL_TOPICS.length) * 100) };
+    }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
       return { name: 'Aptitude', done: idx, total: APTITUDE_TOPICS.length, label: `${idx}/${APTITUDE_TOPICS.length}`, pct: Math.round((idx / APTITUDE_TOPICS.length) * 100) };
@@ -941,7 +970,7 @@ export default function App() {
       return { name: 'SQL Lab', done: idx, total: SQL_QUESTIONS.length, label: `${idx}/${SQL_QUESTIONS.length}`, pct: Math.round((idx / SQL_QUESTIONS.length) * 100) };
     }
     return { name: language === 'java' ? 'Java DSA' : 'Python DSA', done: solvedIds.size, total: LESSONS.length, label: `${solvedIds.size}/${LESSONS.length}`, pct };
-  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, securityId, qaId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
+  }, [mode, language, jsReactSubMode, osId, interviewId, dataQaId, dbmsId, securityId, qaId, verbalId, aptitudeId, gitQId, jsReactQId, sqlQId, solvedIds.size, pct]);
 
   const navArrows = useMemo(() => {
     let canPrev = false;
@@ -979,6 +1008,11 @@ export default function App() {
       canPrev = i > 0; canNext = i < QA_TOPICS.length - 1;
       onPrevItem = () => setQaId(QA_TOPICS[i - 1].id);
       onNextItem = () => setQaId(QA_TOPICS[i + 1].id);
+    } else if (mode === 'verbal') {
+      const i = VERBAL_TOPICS.findIndex((v) => v.id === verbalId);
+      canPrev = i > 0; canNext = i < VERBAL_TOPICS.length - 1;
+      onPrevItem = () => setVerbalId(VERBAL_TOPICS[i - 1].id);
+      onNextItem = () => setVerbalId(VERBAL_TOPICS[i + 1].id);
     } else if (mode === 'aptitude') {
       const i = APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId);
       canPrev = i > 0; canNext = i < APTITUDE_TOPICS.length - 1;
@@ -1010,7 +1044,7 @@ export default function App() {
     }
 
     return { canPrev, canNext, onPrevItem, onNextItem };
-  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dbmsId, securityId, qaId, aptitudeId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
+  }, [mode, gitQId, jsReactSubMode, jsReactQId, osId, dbmsId, securityId, qaId, verbalId, aptitudeId, dataQaId, interviewId, conceptIdx, activeConcepts, language, sqlQId, lessonIdx, selectLesson]);
 
   const handlePickRandom = useCallback(() => {
     if (mode === 'git') {
@@ -1036,6 +1070,9 @@ export default function App() {
     } else if (mode === 'qa') {
       const r = QA_TOPICS[Math.floor(Math.random() * QA_TOPICS.length)];
       setQaId(r.id);
+    } else if (mode === 'verbal') {
+      const r = VERBAL_TOPICS[Math.floor(Math.random() * VERBAL_TOPICS.length)];
+      setVerbalId(r.id);
     } else if (mode === 'aptitude') {
       const r = APTITUDE_TOPICS[Math.floor(Math.random() * APTITUDE_TOPICS.length)];
       setAptitudeId(r.id);
@@ -1319,15 +1356,17 @@ export default function App() {
                               ? 'Search IT Security topics...'
                               : mode === 'qa'
                                 ? 'Search Software QA topics...'
-                                : mode === 'aptitude'
-                              ? 'Search Aptitude tricks & formulas...'
-                              : mode === 'git'
-                                ? 'Search 50 Git questions...'
-                                : language === 'java'
-                                  ? 'Search Java concepts...'
-                                  : language === 'sql'
-                                    ? 'Search SQL concepts...'
-                                    : 'Search Python concepts...'
+                                : mode === 'verbal'
+                                  ? 'Search Verbal Ability topics...'
+                                  : mode === 'aptitude'
+                                  ? 'Search Aptitude tricks & formulas...'
+                                  : mode === 'git'
+                                    ? 'Search 50 Git questions...'
+                                    : language === 'java'
+                                      ? 'Search Java concepts...'
+                                      : language === 'sql'
+                                        ? 'Search SQL concepts...'
+                                        : 'Search Python concepts...'
             }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1926,103 +1965,115 @@ export default function App() {
                               })}
                             </>
                           )
-                          : mode === 'aptitude'
-                        ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
-                          const items = APTITUDE_TOPICS.filter(
-                            (a) =>
-                              a.category === cat &&
-                              (!savedOnly || bookmarks.has(`aptitude:${a.id}`)) &&
-                              (!searchQuery.trim() ||
-                                a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                a.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                          );
-                          if (items.length === 0) return null;
-                          return (
-                            <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
-                              <div className="day-label" style={{ paddingLeft: 6 }}>
-                                {cat}
-                              </div>
-                              <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                {items.map((a) => (
-                                  <li key={a.id}>
-                                    <button
-                                      className={a.id === aptitudeId ? 'on' : ''}
-                                      onClick={() => setAptitudeId(a.id)}
-                                    >
-                                      <Calculator
-                                        size={13}
-                                        style={{
-                                          flex: 'none',
-                                          color: a.id === aptitudeId ? 'var(--accent)' : 'var(--muted)',
-                                        }}
-                                      />
-                                      <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                        {a.id}. {cleanTitle(a.title)}
-                                      </span>
-                                    </button>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          );
-                        })
-                        : mode === 'dataqa'
-                          ? (['Data Analysis', 'Data Science & ML', 'Automation Testing'] as const).map((trk) => {
-                            const items = DATA_QA_TOPICS.filter(
-                              (d) =>
-                                d.track === trk &&
-                                (!savedOnly || bookmarks.has(`dataqa:${d.id}`)) &&
-                                (!searchQuery.trim() ||
-                                  d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                  d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                            );
-                            if (items.length === 0) return null;
-                            return (
-                              <div key={trk} className="chap open" style={{ marginBottom: 6 }}>
-                                <div className="day-label" style={{ paddingLeft: 6 }}>
-                                  {trk} ({items.length})
-                                </div>
-                                <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                  {items.map((d) => (
-                                    <li key={d.id}>
+                          : mode === 'verbal'
+                            ? (
+                              <>
+                                <div style={{ display: 'flex', gap: 4, padding: '0 4px 8px', flexWrap: 'wrap' }}>
+                                  {([
+                                    { id: 'all', label: 'All (12)' },
+                                    { id: 'basic', label: 'Basic' },
+                                    { id: 'advanced', label: 'Tricks+' },
+                                    { id: 'mcq', label: 'MCQ (50)' },
+                                  ] as const).map((tier) => {
+                                    const active = verbalTier === tier.id;
+                                    return (
                                       <button
-                                        className={d.id === dataQaId ? 'on' : ''}
-                                        onClick={() => setDataQaId(d.id)}
+                                        key={tier.id}
+                                        type="button"
+                                        onClick={() => {
+                                          setVerbalTier(tier.id);
+                                          if (tier.id === 'mcq') {
+                                            setVerbalId(12);
+                                          } else if (tier.id === 'basic') {
+                                            const cur = VERBAL_TOPICS.find((x) => x.id === verbalId);
+                                            if (!cur || cur.level !== 'Beginner') {
+                                              const first = VERBAL_TOPICS.find((x) => x.level === 'Beginner');
+                                              if (first) setVerbalId(first.id);
+                                            }
+                                          } else if (tier.id === 'advanced') {
+                                            const cur = VERBAL_TOPICS.find((x) => x.id === verbalId);
+                                            if (!cur || cur.level === 'Beginner') {
+                                              const first = VERBAL_TOPICS.find((x) => x.level !== 'Beginner');
+                                              if (first) setVerbalId(first.id);
+                                            }
+                                          }
+                                        }}
+                                        style={{
+                                          flex: '1 1 auto',
+                                          height: 24,
+                                          padding: '0 7px',
+                                          borderRadius: 6,
+                                          fontSize: 11,
+                                          fontWeight: 600,
+                                          whiteSpace: 'nowrap',
+                                          cursor: 'pointer',
+                                          border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
+                                          background: active ? 'var(--accent-soft)' : 'var(--surface)',
+                                          color: active ? 'var(--accent)' : 'var(--muted)',
+                                        }}
                                       >
-                                        <FlaskConical
-                                          size={13}
-                                          style={{
-                                            flex: 'none',
-                                            color: d.id === dataQaId ? 'var(--accent)' : 'var(--muted)',
-                                          }}
-                                        />
-                                        <span
-                                          style={{
-                                            flex: 1,
-                                            overflow: 'hidden',
-                                            textOverflow: 'ellipsis',
-                                            whiteSpace: 'nowrap',
-                                          }}
-                                        >
-                                          {d.id}. {cleanTitle(d.title)}
-                                        </span>
+                                        {tier.label}
                                       </button>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            );
-                          })
-                          : mode === 'interview'
-                            ? Array.from(new Set(INTERVIEW_TOPICS.map((t) => t.category))).map((cat) => {
-                              const items = INTERVIEW_TOPICS.filter(
-                                (t) =>
-                                  t.category === cat &&
-                                  (!savedOnly || bookmarks.has(`interview:${t.id}`)) &&
+                                    );
+                                  })}
+                                </div>
+                                {Array.from(new Set(VERBAL_TOPICS.map((v) => v.category))).map((cat) => {
+                                  const items = VERBAL_TOPICS.filter(
+                                    (v) =>
+                                      v.category === cat &&
+                                      (verbalTier === 'all' ||
+                                        (verbalTier === 'mcq'
+                                          ? v.id === 12
+                                          : verbalTier === 'basic'
+                                            ? v.level === 'Beginner'
+                                            : v.level !== 'Beginner')) &&
+                                      (!savedOnly || bookmarks.has(`verbal:${v.id}`)) &&
+                                      (!searchQuery.trim() ||
+                                        v.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                        v.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                                  );
+                                  if (items.length === 0) return null;
+                                  return (
+                                    <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
+                                      <div className="day-label" style={{ paddingLeft: 6 }}>
+                                        {cat}
+                                      </div>
+                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                        {items.map((v) => (
+                                          <li key={v.id}>
+                                            <button
+                                              className={v.id === verbalId ? 'on' : ''}
+                                              onClick={() => setVerbalId(v.id)}
+                                            >
+                                              <Languages
+                                                size={13}
+                                                style={{
+                                                  flex: 'none',
+                                                  color: v.id === verbalId ? 'var(--accent)' : 'var(--muted)',
+                                                }}
+                                              />
+                                              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                {v.id}. {cleanTitle(v.title)}
+                                              </span>
+                                            </button>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  );
+                                })}
+                              </>
+                            )
+                            : mode === 'aptitude'
+                            ? Array.from(new Set(APTITUDE_TOPICS.map((a) => a.category))).map((cat) => {
+                              const items = APTITUDE_TOPICS.filter(
+                                (a) =>
+                                  a.category === cat &&
+                                  (!savedOnly || bookmarks.has(`aptitude:${a.id}`)) &&
                                   (!searchQuery.trim() ||
-                                    t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                    t.summary.toLowerCase().includes(searchQuery.toLowerCase()))
-                              ).sort((a, b) => a.id - b.id);
+                                    a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    a.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                              );
                               if (items.length === 0) return null;
                               return (
                                 <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
@@ -2030,28 +2081,21 @@ export default function App() {
                                     {cat}
                                   </div>
                                   <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                    {items.map((t) => (
-                                      <li key={t.id}>
+                                    {items.map((a) => (
+                                      <li key={a.id}>
                                         <button
-                                          className={t.id === interviewId ? 'on' : ''}
-                                          onClick={() => setInterviewId(t.id)}
+                                          className={a.id === aptitudeId ? 'on' : ''}
+                                          onClick={() => setAptitudeId(a.id)}
                                         >
-                                          <Briefcase
+                                          <Calculator
                                             size={13}
                                             style={{
                                               flex: 'none',
-                                              color: t.id === interviewId ? 'var(--accent)' : 'var(--muted)',
+                                              color: a.id === aptitudeId ? 'var(--accent)' : 'var(--muted)',
                                             }}
                                           />
-                                          <span
-                                            style={{
-                                              flex: 1,
-                                              overflow: 'hidden',
-                                              textOverflow: 'ellipsis',
-                                              whiteSpace: 'nowrap',
-                                            }}
-                                          >
-                                            {t.id}. {cleanTitle(t.title)}
+                                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            {a.id}. {cleanTitle(a.title)}
                                           </span>
                                         </button>
                                       </li>
@@ -2060,38 +2104,34 @@ export default function App() {
                                 </div>
                               );
                             })
-                            : mode === 'jsreact'
-                              ? Array.from(new Set(JS_REACT_QUESTIONS.map((j) => j.part))).map((partName) => {
-                                const items = JS_REACT_QUESTIONS.filter(
-                                  (j) =>
-                                    j.part === partName &&
-                                    (!savedOnly || bookmarks.has(`jsreact:${j.id}`)) &&
+                            : mode === 'dataqa'
+                              ? (['Data Analysis', 'Data Science & ML', 'Automation Testing'] as const).map((trk) => {
+                                const items = DATA_QA_TOPICS.filter(
+                                  (d) =>
+                                    d.track === trk &&
+                                    (!savedOnly || bookmarks.has(`dataqa:${d.id}`)) &&
                                     (!searchQuery.trim() ||
-                                      j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                      j.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                      d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      d.summary.toLowerCase().includes(searchQuery.toLowerCase()))
                                 );
                                 if (items.length === 0) return null;
                                 return (
-                                  <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                  <div key={trk} className="chap open" style={{ marginBottom: 6 }}>
                                     <div className="day-label" style={{ paddingLeft: 6 }}>
-                                      {partName}
+                                      {trk} ({items.length})
                                     </div>
                                     <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                      {items.map((j) => (
-                                        <li key={j.id}>
+                                      {items.map((d) => (
+                                        <li key={d.id}>
                                           <button
-                                            className={j.id === activeJsReactQ.id ? 'on' : ''}
-                                            onClick={() => {
-                                              setJsReactQId(j.id);
-                                              setJsReactStepIdx(0);
-                                              setJsReactPlaying(false);
-                                            }}
+                                            className={d.id === dataQaId ? 'on' : ''}
+                                            onClick={() => setDataQaId(d.id)}
                                           >
-                                            <Code2
+                                            <FlaskConical
                                               size={13}
                                               style={{
                                                 flex: 'none',
-                                                color: j.id === activeJsReactQ.id ? 'var(--accent)' : 'var(--muted)',
+                                                color: d.id === dataQaId ? 'var(--accent)' : 'var(--muted)',
                                               }}
                                             />
                                             <span
@@ -2102,7 +2142,7 @@ export default function App() {
                                                 whiteSpace: 'nowrap',
                                               }}
                                             >
-                                              {j.id}. {cleanTitle(j.title)}
+                                              {d.id}. {cleanTitle(d.title)}
                                             </span>
                                           </button>
                                         </li>
@@ -2111,38 +2151,34 @@ export default function App() {
                                   </div>
                                 );
                               })
-                              : mode === 'git'
-                                ? Array.from(new Set(GIT_QUESTIONS.map((g) => g.part))).map((partName) => {
-                                  const items = GIT_QUESTIONS.filter(
-                                    (g) =>
-                                      g.part === partName &&
-                                      (!savedOnly || bookmarks.has(`git:${g.id}`)) &&
+                              : mode === 'interview'
+                                ? Array.from(new Set(INTERVIEW_TOPICS.map((t) => t.category))).map((cat) => {
+                                  const items = INTERVIEW_TOPICS.filter(
+                                    (t) =>
+                                      t.category === cat &&
+                                      (!savedOnly || bookmarks.has(`interview:${t.id}`)) &&
                                       (!searchQuery.trim() ||
-                                        g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                                        g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
-                                  );
+                                        t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                        t.summary.toLowerCase().includes(searchQuery.toLowerCase()))
+                                  ).sort((a, b) => a.id - b.id);
                                   if (items.length === 0) return null;
                                   return (
-                                    <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                    <div key={cat} className="chap open" style={{ marginBottom: 6 }}>
                                       <div className="day-label" style={{ paddingLeft: 6 }}>
-                                        {partName}
+                                        {cat}
                                       </div>
                                       <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                        {items.map((g) => (
-                                          <li key={g.id}>
+                                        {items.map((t) => (
+                                          <li key={t.id}>
                                             <button
-                                              className={g.id === activeGitQ.id ? 'on' : ''}
-                                              onClick={() => {
-                                                setGitQId(g.id);
-                                                setGitStepIdx(0);
-                                                setGitPlaying(false);
-                                              }}
+                                              className={t.id === interviewId ? 'on' : ''}
+                                              onClick={() => setInterviewId(t.id)}
                                             >
-                                              <GitBranch
+                                              <Briefcase
                                                 size={13}
                                                 style={{
                                                   flex: 'none',
-                                                  color: g.id === activeGitQ.id ? 'var(--accent)' : 'var(--muted)',
+                                                  color: t.id === interviewId ? 'var(--accent)' : 'var(--muted)',
                                                 }}
                                               />
                                               <span
@@ -2153,7 +2189,7 @@ export default function App() {
                                                   whiteSpace: 'nowrap',
                                                 }}
                                               >
-                                                {g.id}. {cleanTitle(g.title)}
+                                                {t.id}. {cleanTitle(t.title)}
                                               </span>
                                             </button>
                                           </li>
@@ -2162,50 +2198,122 @@ export default function App() {
                                     </div>
                                   );
                                 })
-                                : language === 'sql' ? (
-                                  <div className="chap open" style={{ marginBottom: 8 }}>
-                                    <div className="day-label" style={{ paddingLeft: 6 }}>
-                                      SQL Theory ({SQL_THEORY.length})
-                                    </div>
-                                    <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                      {SQL_THEORY.filter(
-                                        (t) =>
-                                          !searchQuery.trim() ||
-                                          t.question.toLowerCase().includes(searchQuery.toLowerCase())
-                                      ).map((t) => (
-                                        <li key={t.id}>
-                                          <button
-                                            className={selectedTheoryId === t.id ? 'on' : ''}
-                                            onClick={() => {
-                                              setTheoryTab('theory');
-                                              setSelectedTheoryId(t.id);
-                                            }}
-                                          >
-                                            <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
-                                            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                              {t.id - 200}. {cleanTitle(t.question)}
-                                            </span>
-                                          </button>
-                                        </li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                ) : (
-                                  <>
-                                    {language === 'java' && (
-                                      <div className="chap open" style={{ marginBottom: 8 }}>
+                                : mode === 'jsreact'
+                                  ? Array.from(new Set(JS_REACT_QUESTIONS.map((j) => j.part))).map((partName) => {
+                                    const items = JS_REACT_QUESTIONS.filter(
+                                      (j) =>
+                                        j.part === partName &&
+                                        (!savedOnly || bookmarks.has(`jsreact:${j.id}`)) &&
+                                        (!searchQuery.trim() ||
+                                          j.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                          j.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                    );
+                                    if (items.length === 0) return null;
+                                    return (
+                                      <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
                                         <div className="day-label" style={{ paddingLeft: 6 }}>
-                                          Java &amp; OOP Theory ({JAVA_OOP_THEORY.length})
+                                          {partName}
                                         </div>
                                         <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                          {JAVA_OOP_THEORY.filter(
+                                          {items.map((j) => (
+                                            <li key={j.id}>
+                                              <button
+                                                className={j.id === activeJsReactQ.id ? 'on' : ''}
+                                                onClick={() => {
+                                                  setJsReactQId(j.id);
+                                                  setJsReactStepIdx(0);
+                                                  setJsReactPlaying(false);
+                                                }}
+                                              >
+                                                <Code2
+                                                  size={13}
+                                                  style={{
+                                                    flex: 'none',
+                                                    color: j.id === activeJsReactQ.id ? 'var(--accent)' : 'var(--muted)',
+                                                  }}
+                                                />
+                                                <span
+                                                  style={{
+                                                    flex: 1,
+                                                    overflow: 'hidden',
+                                                    textOverflow: 'ellipsis',
+                                                    whiteSpace: 'nowrap',
+                                                  }}
+                                                >
+                                                  {j.id}. {cleanTitle(j.title)}
+                                                </span>
+                                              </button>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    );
+                                  })
+                                  : mode === 'git'
+                                    ? Array.from(new Set(GIT_QUESTIONS.map((g) => g.part))).map((partName) => {
+                                      const items = GIT_QUESTIONS.filter(
+                                        (g) =>
+                                          g.part === partName &&
+                                          (!savedOnly || bookmarks.has(`git:${g.id}`)) &&
+                                          (!searchQuery.trim() ||
+                                            g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                            g.answer.toLowerCase().includes(searchQuery.toLowerCase()))
+                                      );
+                                      if (items.length === 0) return null;
+                                      return (
+                                        <div key={partName} className="chap open" style={{ marginBottom: 6 }}>
+                                          <div className="day-label" style={{ paddingLeft: 6 }}>
+                                            {partName}
+                                          </div>
+                                          <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                            {items.map((g) => (
+                                              <li key={g.id}>
+                                                <button
+                                                  className={g.id === activeGitQ.id ? 'on' : ''}
+                                                  onClick={() => {
+                                                    setGitQId(g.id);
+                                                    setGitStepIdx(0);
+                                                    setGitPlaying(false);
+                                                  }}
+                                                >
+                                                  <GitBranch
+                                                    size={13}
+                                                    style={{
+                                                      flex: 'none',
+                                                      color: g.id === activeGitQ.id ? 'var(--accent)' : 'var(--muted)',
+                                                    }}
+                                                  />
+                                                  <span
+                                                    style={{
+                                                      flex: 1,
+                                                      overflow: 'hidden',
+                                                      textOverflow: 'ellipsis',
+                                                      whiteSpace: 'nowrap',
+                                                    }}
+                                                  >
+                                                    {g.id}. {cleanTitle(g.title)}
+                                                  </span>
+                                                </button>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        </div>
+                                      );
+                                    })
+                                    : language === 'sql' ? (
+                                      <div className="chap open" style={{ marginBottom: 8 }}>
+                                        <div className="day-label" style={{ paddingLeft: 6 }}>
+                                          SQL Theory ({SQL_THEORY.length})
+                                        </div>
+                                        <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                          {SQL_THEORY.filter(
                                             (t) =>
                                               !searchQuery.trim() ||
                                               t.question.toLowerCase().includes(searchQuery.toLowerCase())
                                           ).map((t) => (
                                             <li key={t.id}>
                                               <button
-                                                className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
+                                                className={selectedTheoryId === t.id ? 'on' : ''}
                                                 onClick={() => {
                                                   setTheoryTab('theory');
                                                   setSelectedTheoryId(t.id);
@@ -2213,77 +2321,107 @@ export default function App() {
                                               >
                                                 <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
                                                 <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                  {t.id - 100}. {cleanTitle(t.question)}
+                                                  {t.id - 200}. {cleanTitle(t.question)}
                                                 </span>
                                               </button>
                                             </li>
                                           ))}
                                         </ul>
                                       </div>
+                                    ) : (
+                                      <>
+                                        {language === 'java' && (
+                                          <div className="chap open" style={{ marginBottom: 8 }}>
+                                            <div className="day-label" style={{ paddingLeft: 6 }}>
+                                              Java &amp; OOP Theory ({JAVA_OOP_THEORY.length})
+                                            </div>
+                                            <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                              {JAVA_OOP_THEORY.filter(
+                                                (t) =>
+                                                  !searchQuery.trim() ||
+                                                  t.question.toLowerCase().includes(searchQuery.toLowerCase())
+                                              ).map((t) => (
+                                                <li key={t.id}>
+                                                  <button
+                                                    className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
+                                                    onClick={() => {
+                                                      setTheoryTab('theory');
+                                                      setSelectedTheoryId(t.id);
+                                                    }}
+                                                  >
+                                                    <BookOpen size={13} style={{ flex: 'none', color: 'var(--accent)' }} />
+                                                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                      {t.id - 100}. {cleanTitle(t.question)}
+                                                    </span>
+                                                  </button>
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          </div>
+                                        )}
+
+                                        <div className="chap open" style={{ marginBottom: 8 }}>
+                                          <div className="day-label" style={{ paddingLeft: 6 }}>
+                                            Core &amp; DSA Theory ({ALL_THEORY_QA.length})
+                                          </div>
+                                          <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                            {ALL_THEORY_QA.filter(
+                                              (t) =>
+                                                !searchQuery.trim() ||
+                                                t.question.toLowerCase().includes(searchQuery.toLowerCase())
+                                            ).map((t) => (
+                                              <li key={t.id}>
+                                                <button
+                                                  className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
+                                                  onClick={() => {
+                                                    setTheoryTab('theory');
+                                                    setSelectedTheoryId(t.id);
+                                                  }}
+                                                >
+                                                  <BookOpen size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
+                                                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                    {t.id}. {cleanTitle(t.question)}
+                                                  </span>
+                                                </button>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        </div>
+
+                                        <div className="chap open">
+                                          <div className="day-label" style={{ paddingLeft: 6 }}>
+                                            Practical Patterns ({PRACTICAL_SOLUTIONS.length})
+                                          </div>
+                                          <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
+                                            {PRACTICAL_SOLUTIONS.filter(
+                                              (p) =>
+                                                !searchQuery.trim() ||
+                                                p.title.toLowerCase().includes(searchQuery.toLowerCase())
+                                            ).map((p) => (
+                                              <li key={p.id}>
+                                                <button
+                                                  className={theoryTab === 'practical' && selectedPracticalId === p.id ? 'on' : ''}
+                                                  onClick={() => {
+                                                    setTheoryTab('practical');
+                                                    setSelectedPracticalId(p.id);
+                                                  }}
+                                                >
+                                                  <Code2 size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
+                                                  <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                                    {p.id}. {cleanTitle(p.title)}
+                                                  </span>
+                                                </button>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        </div>
+                                      </>
                                     )}
-
-                                    <div className="chap open" style={{ marginBottom: 8 }}>
-                                      <div className="day-label" style={{ paddingLeft: 6 }}>
-                                        Core &amp; DSA Theory ({ALL_THEORY_QA.length})
-                                      </div>
-                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                        {ALL_THEORY_QA.filter(
-                                          (t) =>
-                                            !searchQuery.trim() ||
-                                            t.question.toLowerCase().includes(searchQuery.toLowerCase())
-                                        ).map((t) => (
-                                          <li key={t.id}>
-                                            <button
-                                              className={theoryTab === 'theory' && selectedTheoryId === t.id ? 'on' : ''}
-                                              onClick={() => {
-                                                setTheoryTab('theory');
-                                                setSelectedTheoryId(t.id);
-                                              }}
-                                            >
-                                              <BookOpen size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
-                                              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {t.id}. {cleanTitle(t.question)}
-                                              </span>
-                                            </button>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-
-                                    <div className="chap open">
-                                      <div className="day-label" style={{ paddingLeft: 6 }}>
-                                        Practical Patterns ({PRACTICAL_SOLUTIONS.length})
-                                      </div>
-                                      <ul style={{ marginLeft: 6, paddingLeft: 6 }}>
-                                        {PRACTICAL_SOLUTIONS.filter(
-                                          (p) =>
-                                            !searchQuery.trim() ||
-                                            p.title.toLowerCase().includes(searchQuery.toLowerCase())
-                                        ).map((p) => (
-                                          <li key={p.id}>
-                                            <button
-                                              className={theoryTab === 'practical' && selectedPracticalId === p.id ? 'on' : ''}
-                                              onClick={() => {
-                                                setTheoryTab('practical');
-                                                setSelectedPracticalId(p.id);
-                                              }}
-                                            >
-                                              <Code2 size={13} style={{ flex: 'none', color: 'var(--muted)' }} />
-                                              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {p.id}. {cleanTitle(p.title)}
-                                              </span>
-                                            </button>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-                                  </>
-                                )}
-          {savedOnly && (
-            <div style={{ padding: '8px 10px', fontSize: 11.5, color: 'var(--muted)', textAlign: 'center' }}>
-              Showing saved items ({bookmarks.size} total across tracks). Click <strong>Save</strong> on any topic to pin it here.
-            </div>
-          )}
+            {savedOnly && (
+              <div style={{ padding: '8px 10px', fontSize: 11.5, color: 'var(--muted)', textAlign: 'center' }}>
+                Showing saved items ({bookmarks.size} total across tracks). Click <strong>Save</strong> on any topic to pin it here.
+              </div>
+            )}
           </div>
         </aside>
 
@@ -2320,668 +2458,12 @@ export default function App() {
             </section>
           </div>
         ) : (
-        <>
-        {mode === 'dsa' && language === 'sql' && (
-          <div className="dsa-split">
-            <main className="center">
-              <div className="canvas">
-                <SqlVisualStage question={activeSqlQ} step={activeSqlStep} />
-              </div>
-
-              <div className="scrubber">
-                <div className="scrub-controls">
-                  <button
-                    className="icon-btn"
-                    onClick={() => {
-                      setSqlPlaying(false);
-                      setSqlStepIdx(0);
-                    }}
-                    title="Reset SQL animation"
-                    aria-label="Reset SQL animation"
-                  >
-                    <RotateCcw size={14} />
-                  </button>
-                  <button
-                    className="icon-btn"
-                    disabled={sqlStepIdx === 0}
-                    onClick={() => {
-                      setSqlPlaying(false);
-                      setSqlStepIdx((p) => Math.max(0, p - 1));
-                    }}
-                    title="Previous step"
-                    aria-label="Previous step"
-                  >
-                    <SkipBack size={14} />
-                  </button>
-                  <button
-                    className="play-btn"
-                    onClick={() => {
-                      if (sqlStepIdx >= activeSqlQ.steps.length - 1) setSqlStepIdx(0);
-                      setSqlPlaying((p) => !p);
-                    }}
-                  >
-                    {sqlPlaying ? <Pause size={14} /> : <Play size={14} />}
-                    <span>{sqlPlaying ? 'Pause' : 'Play'}</span>
-                  </button>
-                  <button
-                    className="icon-btn"
-                    disabled={sqlStepIdx >= activeSqlQ.steps.length - 1}
-                    onClick={() => {
-                      setSqlPlaying(false);
-                      setSqlStepIdx((p) => Math.min(activeSqlQ.steps.length - 1, p + 1));
-                    }}
-                    title="Next step"
-                    aria-label="Next step"
-                  >
-                    <SkipForward size={14} />
-                  </button>
-                </div>
-
-                <div className="scrub-track">
-                  {activeSqlQ.steps.map((_, i) => (
-                    <button
-                      key={i}
-                      className={`step-dot ${i === sqlStepIdx ? 'active' : i < sqlStepIdx ? 'done' : ''
-                        }`}
-                      onClick={() => {
-                        setSqlPlaying(false);
-                        setSqlStepIdx(i);
-                      }}
-                    />
-                  ))}
-                </div>
-
-                <span className="scrub-meta">
-                  Step {sqlStepIdx + 1} / {activeSqlQ.steps.length}
-                </span>
-              </div>
-            </main>
-
-            <div
-              className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
-              onMouseDown={(e) => startDrag('right', e)}
-              title="Drag to resize right panel"
-            />
-
-            <aside className="right" style={{ width: rightWidth }}>
-              <section className="card step-card">
-                <div className="step-no">
-                  <span>{activeSqlQ.part}</span>
-                  <span className="diff-badge diff-easy">Q{activeSqlQ.id} / {SQL_QUESTIONS.length}</span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
-                  <h1>{cleanTitle(activeSqlQ.title)}</h1>
-                  <div style={{ marginTop: 6, flex: 'none' }}>
-                    <AskChatGptButton
-                      title={cleanTitle(activeSqlQ.title)}
-                      context={activeSqlQ.concept}
-                      language="SQL"
-                      code={activeSqlQ.sql}
-                      compact
-                    />
-                  </div>
-                </div>
-
-                {activeSqlQ.concept && (
-                  <div className="concept-box">{renderInlineCode(activeSqlQ.concept)}</div>
-                )}
-
-                <BookmarkNotesBar
-                  bookmarked={bookmarks.has(`sql:${activeSqlQ.id}`)}
-                  onToggleBookmark={() => toggleBookmark(`sql:${activeSqlQ.id}`)}
-                  note={notes[`sql:${activeSqlQ.id}`] || ''}
-                  onChangeNote={(val) => updateNote(`sql:${activeSqlQ.id}`, val)}
-                />
-
-                <div className="narrative-box">
-                  <div
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: 'var(--accent)',
-                      marginBottom: 3,
-                    }}
-                  >
-                    Clause: {activeSqlStep.clause}
-                  </div>
-                  {renderInlineCode(activeSqlStep.narrative)}
-                </div>
-              </section>
-
-              <SqlCodePanel question={activeSqlQ} />
-            </aside>
-          </div>
-        )}
-
-        {mode === 'dsa' && language !== 'sql' && (
-          <div className="dsa-split">
-            <main className="center">
-              {/* Two-Option Bar: Visual Demo vs Test Cases Practice */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '8px 14px',
-                  borderBottom: '1px solid var(--line)',
-                  background: 'var(--surface)',
-                  gap: 10,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div className="mode-tabs" style={{ padding: 3 }}>
-                  <button
-                    className={`mode-tab ${dsaPracticeMode === 'visual' ? 'active' : ''}`}
-                    style={{ padding: '4px 10px', fontSize: 12.5 }}
-                    onClick={() => setDsaPracticeMode('visual')}
-                  >
-                    <Eye size={14} /> Visual Demo
-                  </button>
-                  <button
-                    className={`mode-tab ${dsaPracticeMode === 'testcases' ? 'active' : ''}`}
-                    style={{ padding: '4px 10px', fontSize: 12.5 }}
-                    onClick={() => {
-                      setPlaying(false);
-                      setDsaPracticeMode('testcases');
-                    }}
-                  >
-                    <FlaskConical size={14} /> Test Cases Practice
-                  </button>
-                </div>
-                <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>
-                  Day {lesson.day} · {lesson.difficulty}
-                </span>
-              </div>
-
-              <div className="canvas">
-                {dsaPracticeMode === 'visual' ? (
-                  <VisualStage lesson={lesson} step={currentStep} />
-                ) : (
-                  <TestCasesPanel
-                    lesson={lesson}
-                    language={language}
-                    javaCode={javaCode}
-                  />
-                )}
-              </div>
-
-              {dsaPracticeMode === 'visual' && (
-                <div className="scrubber">
-                  <div className="scrub-controls">
-                    <button
-                      className="icon-btn"
-                      onClick={() => {
-                        setPlaying(false);
-                        setStepIdx(0);
-                      }}
-                      title="Reset to step 1"
-                    >
-                      <RotateCcw size={14} />
-                    </button>
-                    <button
-                      className="icon-btn"
-                      disabled={stepIdx === 0}
-                      onClick={() => {
-                        setPlaying(false);
-                        setStepIdx((p) => Math.max(0, p - 1));
-                      }}
-                      title="Previous step (←)"
-                    >
-                      <SkipBack size={14} />
-                    </button>
-                    <button
-                      className="play-btn"
-                      onClick={() => {
-                        if (stepIdx >= steps.length - 1) setStepIdx(0);
-                        setPlaying((p) => !p);
-                      }}
-                    >
-                      {playing ? <Pause size={14} /> : <Play size={14} />}
-                      <span>{playing ? 'Pause' : 'Play'}</span>
-                    </button>
-                    <button
-                      className="icon-btn"
-                      disabled={stepIdx >= steps.length - 1}
-                      onClick={() => {
-                        setPlaying(false);
-                        setStepIdx((p) => Math.min(steps.length - 1, p + 1));
-                      }}
-                      title="Next step (→)"
-                    >
-                      <SkipForward size={14} />
-                    </button>
-                  </div>
-
-                  <div className="scrub-track">
-                    {steps.map((_, i) => (
-                      <button
-                        key={i}
-                        className={`step-dot ${i === stepIdx ? 'active' : i < stepIdx ? 'done' : ''
-                          }`}
-                        onClick={() => {
-                          setPlaying(false);
-                          setStepIdx(i);
-                        }}
-                        title={`Step ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-
-                  <span className="scrub-meta">
-                    Step {stepIdx + 1} / {steps.length}
-                  </span>
-
-                  <button className="speed-btn" onClick={cycleSpeed} title="Playback speed">
-                    {speed}x
-                  </button>
-                </div>
-              )}
-            </main>
-
-            <div
-              className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
-              onMouseDown={(e) => startDrag('right', e)}
-              title="Drag to resize right panel"
-            />
-
-            <aside className="right" style={{ width: rightWidth, gap: 0 }}>
-              <div
-                className="code-pane-wrap"
-                style={{ height: codeHeight, minHeight: 140, display: 'flex', flexDirection: 'column', flex: 'none' }}
-              >
-                <CodePanel
-                  code={lesson.code}
-                  javaCode={javaCode}
-                  language={language}
-                  activeLine={currentStep.line}
-                  lessonId={lesson.id}
-                />
-              </div>
-
-              <div
-                className={`resizer-row ${draggingPane === 'code' ? 'dragging' : ''}`}
-                onMouseDown={startDragCode}
-                title="Drag to resize code editor height"
-              />
-
-              <section className="card step-card">
-                <div className="step-no">
-                  <span>
-                    WEEK {lesson.week} · DAY {lesson.day}
-                  </span>
-                  <span className={`diff-badge diff-${lesson.difficulty.toLowerCase()}`}>
-                    {lesson.difficulty}
-                  </span>
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'space-between',
-                    gap: 8,
-                  }}
-                >
-                  <h1>{lesson.title}</h1>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, flex: 'none' }}>
-                    <AskChatGptButton
-                      title={lesson.title}
-                      context={lesson.concept}
-                      language={language === 'java' ? 'Java' : 'Python'}
-                      code={language === 'java' ? javaCode : lesson.code}
-                      compact
-                    />
-                    <button
-                      className={`solve-btn ${isSolved ? 'solved' : ''}`}
-                      onClick={() => toggleSolved(lesson.id)}
-                    >
-                      {isSolved ? <CheckCircle2 size={14} /> : <Circle size={14} />}
-                      <span>{isSolved ? 'Solved' : 'Mark Done'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {lesson.concept && (
-                  <div className="concept-box">{renderInlineCode(lesson.concept)}</div>
-                )}
-
-                <BookmarkNotesBar
-                  bookmarked={bookmarks.has(`dsa:${lesson.id}`)}
-                  onToggleBookmark={() => toggleBookmark(`dsa:${lesson.id}`)}
-                  note={notes[`dsa:${lesson.id}`] || ''}
-                  onChangeNote={(val) => updateNote(`dsa:${lesson.id}`, val)}
-                />
-
-                {/* Prerequisites: Python & Theory Notes */}
-                <div className="prereq-box">
-                  <div className="prereq-title">
-                    <span>Prerequisites · Learn Needed Concepts</span>
-                    <span>Click to view</span>
-                  </div>
-                  <div className="prereq-chips">
-                    {prereqs.pythonConcepts.map((pc) => (
-                      <button
-                        key={pc.id}
-                        className="prereq-chip py"
-                        onClick={() => {
-                          setConceptId(pc.id);
-                          setReturnToDsa(true);
-                          setMode('python');
-                        }}
-                        title={`Open Python guide: ${pc.title}`}
-                      >
-                        <Code2 size={12} /> {cleanTitle(pc.title.split(':')[0])}
-                      </button>
-                    ))}
-                    {prereqs.theoryNotes.map((tn) => (
-                      <button
-                        key={tn.id}
-                        className={`prereq-chip th ${openTheoryId === tn.id ? 'active' : ''}`}
-                        onClick={() =>
-                          setOpenTheoryId((cur) => (cur === tn.id ? null : tn.id))
-                        }
-                        title={`Read theory note: ${tn.question}`}
-                      >
-                        <BookOpen size={12} /> {tn.question.replace(/^What is (a |an |the )?/i, '').replace(/\?$/, '')}
-                      </button>
-                    ))}
-                  </div>
-                  {activeTheoryNote && (
-                    <div className="prereq-note">
-                      <strong style={{ display: 'block', marginBottom: 3, color: 'var(--ink)' }}>
-                        {activeTheoryNote.question}
-                      </strong>
-                      {renderInlineCode(activeTheoryNote.answer)}
-                    </div>
-                  )}
-                </div>
-
-                <div className="narrative-box">
-                  <div
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: 'var(--accent)',
-                      marginBottom: 3,
-                    }}
-                  >
-                    Step {stepIdx + 1} · Line {currentStep.line}
-                  </div>
-                  {renderInlineCode(
-                    language === 'java'
-                      ? currentStep.narrative
-                          .replace(/\bmax_val\b/g, 'maxVal')
-                          .replace(/\bmin_val\b/g, 'minVal')
-                          .replace(/for i, x in enumerate\(nums\):/g, 'for (int x : nums)')
-                          .replace(/len\(nums\)/g, 'nums.length')
-                      : currentStep.narrative
-                  )}
-                </div>
-
-                {lesson.hint && (
-                  <>
-                    <button className="hint-toggle" onClick={() => setHintOpen((o) => !o)}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <Lightbulb size={14} /> {language === 'java' ? 'Java' : 'Python'} Trick / Hint
-                      </span>
-                      <span>{hintOpen ? 'Hide' : 'Reveal'}</span>
-                    </button>
-                    {hintOpen && <div className="hint-body">{renderInlineCode(lesson.hint)}</div>}
-                  </>
-                )}
-              </section>
-            </aside>
-          </div>
-        )}
-
-        {mode === 'python' && (
-          <PythonConceptsView
-            concept={currentConcept}
-            language={language}
-            lessons={LESSONS}
-            solvedIds={solvedIds}
-            onOpenLesson={(id) => {
-              selectLesson(id);
-              setMode('dsa');
-            }}
-            hasPrev={conceptIdx > 0}
-            hasNext={conceptIdx < activeConcepts.length - 1}
-            onPrev={() => setConceptId(activeConcepts[conceptIdx - 1].id)}
-            onNext={() => setConceptId(activeConcepts[conceptIdx + 1].id)}
-            backToLessonTitle={returnToDsa ? lesson.title : undefined}
-            onBackToLesson={
-              returnToDsa
-                ? () => {
-                  setReturnToDsa(false);
-                  setMode('dsa');
-                }
-                : undefined
-            }
-            renderInline={renderInlineCode}
-          />
-        )}
-
-        {mode === 'os' && (() => {
-          const idx = Math.max(0, OS_TOPICS.findIndex((o) => o.id === osId));
-          const topic = OS_TOPICS[idx] || OS_TOPICS[0];
-          return (
-            <DataQaView
-              topic={{ ...topic, track: 'Operating Systems & Coding' as any }}
-              hasPrev={idx > 0}
-              hasNext={idx < OS_TOPICS.length - 1}
-              onPrev={() => setOsId(OS_TOPICS[idx - 1].id)}
-              onNext={() => setOsId(OS_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`Operating Systems & Coding:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`Operating Systems & Coding:${topic.id}`)}
-              note={notes[`Operating Systems & Coding:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`Operating Systems & Coding:${topic.id}`, val)}
-            />
-          );
-        })()}
-
-        {mode === 'dbms' && (() => {
-          const idx = Math.max(0, DBMS_TOPICS.findIndex((d) => d.id === dbmsId));
-          const topic = DBMS_TOPICS[idx] || DBMS_TOPICS[0];
-          return (
-            <DbmsView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < DBMS_TOPICS.length - 1}
-              onPrev={() => setDbmsId(DBMS_TOPICS[idx - 1].id)}
-              onNext={() => setDbmsId(DBMS_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`dbms:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`dbms:${topic.id}`)}
-              note={notes[`dbms:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`dbms:${topic.id}`, val)}
-            />
-          );
-        })()}
-
-        {mode === 'security' && (() => {
-          if (securityId === 23) {
-            return <SecurityMcqQuiz key="sec-mcq-100" />;
-          }
-          if (securityId === 24) {
-            return (
-              <SecurityMcqQuiz
-                key="sec-scenario-50"
-                questions={SECURITY_SCENARIO_MCQS}
-                storageKey="LayerUp_sec_scenario_answers_v1"
-                orderStorageKey="LayerUp_sec_scenario_order_v1"
-                sectionLabel="9. Scenario MCQs · 3 Options Per Question"
-                title="50 Scenario-Based IT Security MCQs"
-                description="Real-world workplace scenarios for Round 2 interviews. Pick an option (A / B / C), click See Result on the same row, or view Latest 5 / All Previous / All 50 results."
-              />
-            );
-          }
-          const idx = Math.max(0, SECURITY_TOPICS.findIndex((s) => s.id === securityId));
-          const topic = SECURITY_TOPICS[idx] || SECURITY_TOPICS[0];
-          return (
-            <SecurityView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < SECURITY_TOPICS.length - 1}
-              onPrev={() => setSecurityId(SECURITY_TOPICS[idx - 1].id)}
-              onNext={() => setSecurityId(SECURITY_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`security:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`security:${topic.id}`)}
-              note={notes[`security:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`security:${topic.id}`, val)}
-              selectedQaIdx={securityQaIdx}
-            />
-          );
-        })()}
-
-        {mode === 'qa' && (() => {
-          if (qaId === 21) {
-            return (
-              <SecurityMcqQuiz
-                key="qa-mcq-50"
-                questions={QA_MCQS}
-                storageKey="LayerUp_qa_mcq_answers_v1"
-                orderStorageKey="LayerUp_qa_mcq_order_v1"
-                sectionLabel="8. Software QA MCQs · 3 Options Per Question"
-                title="50 Software QA & Testing MCQs"
-                description="Test your QA fundamentals, STLC, EP/BVA, bug tracking, API/DB, security QA, and automation skills. Pick A / B / C and check results inline or in checkpoints."
-              />
-            );
-          }
-          const idx = Math.max(0, QA_TOPICS.findIndex((q) => q.id === qaId));
-          const topic = QA_TOPICS[idx] || QA_TOPICS[0];
-          return (
-            <SecurityView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < QA_TOPICS.length - 1}
-              onPrev={() => setQaId(QA_TOPICS[idx - 1].id)}
-              onNext={() => setQaId(QA_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`qa:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`qa:${topic.id}`)}
-              note={notes[`qa:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`qa:${topic.id}`, val)}
-              selectedQaIdx={qaSubIdx}
-              trackLabel="Software QA"
-            />
-          );
-        })()}
-
-        {mode === 'aptitude' && (() => {
-          const idx = Math.max(0, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId));
-          const topic = APTITUDE_TOPICS[idx] || APTITUDE_TOPICS[0];
-          return (
-            <AptitudeView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < APTITUDE_TOPICS.length - 1}
-              onPrev={() => setAptitudeId(APTITUDE_TOPICS[idx - 1].id)}
-              onNext={() => setAptitudeId(APTITUDE_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`aptitude:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`aptitude:${topic.id}`)}
-              note={notes[`aptitude:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`aptitude:${topic.id}`, val)}
-            />
-          );
-        })()}
-
-        {mode === 'dataqa' && (() => {
-          const idx = Math.max(0, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId));
-          const topic = DATA_QA_TOPICS[idx] || DATA_QA_TOPICS[0];
-          return (
-            <DataQaView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < DATA_QA_TOPICS.length - 1}
-              onPrev={() => setDataQaId(DATA_QA_TOPICS[idx - 1].id)}
-              onNext={() => setDataQaId(DATA_QA_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`dataqa:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`dataqa:${topic.id}`)}
-              note={notes[`dataqa:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`dataqa:${topic.id}`, val)}
-            />
-          );
-        })()}
-
-        {mode === 'interview' && (() => {
-          const idx = Math.max(0, INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId));
-          const topic = INTERVIEW_TOPICS[idx] || INTERVIEW_TOPICS[0];
-          return (
-            <InterviewPrepView
-              topic={topic}
-              hasPrev={idx > 0}
-              hasNext={idx < INTERVIEW_TOPICS.length - 1}
-              onPrev={() => setInterviewId(INTERVIEW_TOPICS[idx - 1].id)}
-              onNext={() => setInterviewId(INTERVIEW_TOPICS[idx + 1].id)}
-              renderInline={renderInlineCode}
-              bookmarked={bookmarks.has(`interview:${topic.id}`)}
-              onToggleBookmark={() => toggleBookmark(`interview:${topic.id}`)}
-              note={notes[`interview:${topic.id}`] || ''}
-              onChangeNote={(val) => updateNote(`interview:${topic.id}`, val)}
-            />
-          );
-        })()}
-
-        {mode === 'jsreact' && (
-          <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div
-              className="card"
-              style={{
-                padding: '7px 12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 10,
-                flexWrap: 'wrap',
-              }}
-            >
-              <div className="mode-tabs" style={{ padding: 3 }}>
-                <button
-                  className={`mode-tab ${jsReactSubMode === 'concepts' ? 'active' : ''}`}
-                  style={{ padding: '4px 10px', fontSize: 12.5 }}
-                  onClick={() => setJsReactSubMode('concepts')}
-                >
-                  JS &amp; React Concepts ({JS_REACT_QUESTIONS.length})
-                </button>
-                <button
-                  className={`mode-tab ${jsReactSubMode === 'coding' ? 'active' : ''}`}
-                  style={{ padding: '4px 10px', fontSize: 12.5 }}
-                  onClick={() => {
-                    setJsReactPlaying(false);
-                    setJsReactSubMode('coding');
-                  }}
-                >
-                  JS Coding Practice ({LESSONS.length})
-                </button>
-              </div>
-              <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>
-                {jsReactSubMode === 'concepts' ? 'Animated Concepts' : 'Live In-Browser JS Runner'}
-              </span>
-            </div>
-
-            {jsReactSubMode === 'coding' ? (
-              <JsCodingPracticeView
-                lesson={lesson}
-                renderInline={renderInlineCode}
-                bookmarked={bookmarks.has(`jscoding:${lesson.id}`)}
-                onToggleBookmark={() => toggleBookmark(`jscoding:${lesson.id}`)}
-                note={notes[`jscoding:${lesson.id}`] || ''}
-                onChangeNote={(val) => updateNote(`jscoding:${lesson.id}`, val)}
-              />
-            ) : (
+          <>
+            {mode === 'dsa' && language === 'sql' && (
               <div className="dsa-split">
                 <main className="center">
                   <div className="canvas">
-                    <JsReactVisualStage question={activeJsReactQ} step={activeJsReactStep} />
+                    <SqlVisualStage question={activeSqlQ} step={activeSqlStep} />
                   </div>
 
                   <div className="scrubber">
@@ -2989,63 +2471,66 @@ export default function App() {
                       <button
                         className="icon-btn"
                         onClick={() => {
-                          setJsReactPlaying(false);
-                          setJsReactStepIdx(0);
+                          setSqlPlaying(false);
+                          setSqlStepIdx(0);
                         }}
-                        title="Reset animation"
+                        title="Reset SQL animation"
+                        aria-label="Reset SQL animation"
                       >
                         <RotateCcw size={14} />
                       </button>
                       <button
                         className="icon-btn"
-                        disabled={jsReactStepIdx === 0}
+                        disabled={sqlStepIdx === 0}
                         onClick={() => {
-                          setJsReactPlaying(false);
-                          setJsReactStepIdx((p) => Math.max(0, p - 1));
+                          setSqlPlaying(false);
+                          setSqlStepIdx((p) => Math.max(0, p - 1));
                         }}
                         title="Previous step"
+                        aria-label="Previous step"
                       >
                         <SkipBack size={14} />
                       </button>
                       <button
                         className="play-btn"
                         onClick={() => {
-                          if (jsReactStepIdx >= activeJsReactQ.steps.length - 1) setJsReactStepIdx(0);
-                          setJsReactPlaying((p) => !p);
+                          if (sqlStepIdx >= activeSqlQ.steps.length - 1) setSqlStepIdx(0);
+                          setSqlPlaying((p) => !p);
                         }}
                       >
-                        {jsReactPlaying ? <Pause size={14} /> : <Play size={14} />}
-                        <span>{jsReactPlaying ? 'Pause' : 'Play'}</span>
+                        {sqlPlaying ? <Pause size={14} /> : <Play size={14} />}
+                        <span>{sqlPlaying ? 'Pause' : 'Play'}</span>
                       </button>
                       <button
                         className="icon-btn"
-                        disabled={jsReactStepIdx >= activeJsReactQ.steps.length - 1}
+                        disabled={sqlStepIdx >= activeSqlQ.steps.length - 1}
                         onClick={() => {
-                          setJsReactPlaying(false);
-                          setJsReactStepIdx((p) => Math.min(activeJsReactQ.steps.length - 1, p + 1));
+                          setSqlPlaying(false);
+                          setSqlStepIdx((p) => Math.min(activeSqlQ.steps.length - 1, p + 1));
                         }}
                         title="Next step"
+                        aria-label="Next step"
                       >
                         <SkipForward size={14} />
                       </button>
                     </div>
 
                     <div className="scrub-track">
-                      {activeJsReactQ.steps.map((_, i) => (
+                      {activeSqlQ.steps.map((_, i) => (
                         <button
                           key={i}
-                          className={`step-dot ${i === jsReactStepIdx ? 'active' : i < jsReactStepIdx ? 'done' : ''
+                          className={`step-dot ${i === sqlStepIdx ? 'active' : i < sqlStepIdx ? 'done' : ''
                             }`}
                           onClick={() => {
-                            setJsReactPlaying(false);
-                            setJsReactStepIdx(i);
+                            setSqlPlaying(false);
+                            setSqlStepIdx(i);
                           }}
                         />
                       ))}
                     </div>
 
                     <span className="scrub-meta">
-                      Step {jsReactStepIdx + 1} / {activeJsReactQ.steps.length}
+                      Step {sqlStepIdx + 1} / {activeSqlQ.steps.length}
                     </span>
                   </div>
                 </main>
@@ -3059,32 +2544,32 @@ export default function App() {
                 <aside className="right" style={{ width: rightWidth }}>
                   <section className="card step-card">
                     <div className="step-no">
-                      <span>{activeJsReactQ.part}</span>
-                      <span className="diff-badge diff-easy">Q{activeJsReactQ.id} / {JS_REACT_QUESTIONS.length}</span>
+                      <span>{activeSqlQ.part}</span>
+                      <span className="diff-badge diff-easy">Q{activeSqlQ.id} / {SQL_QUESTIONS.length}</span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
-                      <h1>{cleanTitle(activeJsReactQ.title)}</h1>
+                      <h1>{cleanTitle(activeSqlQ.title)}</h1>
                       <div style={{ marginTop: 6, flex: 'none' }}>
                         <AskChatGptButton
-                          title={cleanTitle(activeJsReactQ.title)}
-                          context={activeJsReactQ.answer}
-                          language={activeJsReactQ.track}
-                          code={activeJsReactQ.code}
+                          title={cleanTitle(activeSqlQ.title)}
+                          context={activeSqlQ.concept}
+                          language="SQL"
+                          code={activeSqlQ.sql}
                           compact
                         />
                       </div>
                     </div>
 
-                    <div className="concept-box" style={{ whiteSpace: 'pre-line' }}>
-                      {renderInlineCode(activeJsReactQ.answer)}
-                    </div>
+                    {activeSqlQ.concept && (
+                      <div className="concept-box">{renderInlineCode(activeSqlQ.concept)}</div>
+                    )}
 
                     <BookmarkNotesBar
-                      bookmarked={bookmarks.has(`jsreact:${activeJsReactQ.id}`)}
-                      onToggleBookmark={() => toggleBookmark(`jsreact:${activeJsReactQ.id}`)}
-                      note={notes[`jsreact:${activeJsReactQ.id}`] || ''}
-                      onChangeNote={(val) => updateNote(`jsreact:${activeJsReactQ.id}`, val)}
+                      bookmarked={bookmarks.has(`sql:${activeSqlQ.id}`)}
+                      onToggleBookmark={() => toggleBookmark(`sql:${activeSqlQ.id}`)}
+                      note={notes[`sql:${activeSqlQ.id}`] || ''}
+                      onChangeNote={(val) => updateNote(`sql:${activeSqlQ.id}`, val)}
                     />
 
                     <div className="narrative-box">
@@ -3098,242 +2583,928 @@ export default function App() {
                           marginBottom: 3,
                         }}
                       >
-                        Animation Step {jsReactStepIdx + 1}
+                        Clause: {activeSqlStep.clause}
                       </div>
-                      {renderInlineCode(activeJsReactStep.narrative)}
+                      {renderInlineCode(activeSqlStep.narrative)}
+                    </div>
+                  </section>
+
+                  <SqlCodePanel question={activeSqlQ} />
+                </aside>
+              </div>
+            )}
+
+            {mode === 'dsa' && language !== 'sql' && (
+              <div className="dsa-split">
+                <main className="center">
+                  {/* Two-Option Bar: Visual Demo vs Test Cases Practice */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 14px',
+                      borderBottom: '1px solid var(--line)',
+                      background: 'var(--surface)',
+                      gap: 10,
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <div className="mode-tabs" style={{ padding: 3 }}>
+                      <button
+                        className={`mode-tab ${dsaPracticeMode === 'visual' ? 'active' : ''}`}
+                        style={{ padding: '4px 10px', fontSize: 12.5 }}
+                        onClick={() => setDsaPracticeMode('visual')}
+                      >
+                        <Eye size={14} /> Visual Demo
+                      </button>
+                      <button
+                        className={`mode-tab ${dsaPracticeMode === 'testcases' ? 'active' : ''}`}
+                        style={{ padding: '4px 10px', fontSize: 12.5 }}
+                        onClick={() => {
+                          setPlaying(false);
+                          setDsaPracticeMode('testcases');
+                        }}
+                      >
+                        <FlaskConical size={14} /> Test Cases Practice
+                      </button>
+                    </div>
+                    <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>
+                      Day {lesson.day} · {lesson.difficulty}
+                    </span>
+                  </div>
+
+                  <div className="canvas">
+                    {dsaPracticeMode === 'visual' ? (
+                      <VisualStage lesson={lesson} step={currentStep} />
+                    ) : (
+                      <TestCasesPanel
+                        lesson={lesson}
+                        language={language}
+                        javaCode={javaCode}
+                      />
+                    )}
+                  </div>
+
+                  {dsaPracticeMode === 'visual' && (
+                    <div className="scrubber">
+                      <div className="scrub-controls">
+                        <button
+                          className="icon-btn"
+                          onClick={() => {
+                            setPlaying(false);
+                            setStepIdx(0);
+                          }}
+                          title="Reset to step 1"
+                        >
+                          <RotateCcw size={14} />
+                        </button>
+                        <button
+                          className="icon-btn"
+                          disabled={stepIdx === 0}
+                          onClick={() => {
+                            setPlaying(false);
+                            setStepIdx((p) => Math.max(0, p - 1));
+                          }}
+                          title="Previous step (←)"
+                        >
+                          <SkipBack size={14} />
+                        </button>
+                        <button
+                          className="play-btn"
+                          onClick={() => {
+                            if (stepIdx >= steps.length - 1) setStepIdx(0);
+                            setPlaying((p) => !p);
+                          }}
+                        >
+                          {playing ? <Pause size={14} /> : <Play size={14} />}
+                          <span>{playing ? 'Pause' : 'Play'}</span>
+                        </button>
+                        <button
+                          className="icon-btn"
+                          disabled={stepIdx >= steps.length - 1}
+                          onClick={() => {
+                            setPlaying(false);
+                            setStepIdx((p) => Math.min(steps.length - 1, p + 1));
+                          }}
+                          title="Next step (→)"
+                        >
+                          <SkipForward size={14} />
+                        </button>
+                      </div>
+
+                      <div className="scrub-track">
+                        {steps.map((_, i) => (
+                          <button
+                            key={i}
+                            className={`step-dot ${i === stepIdx ? 'active' : i < stepIdx ? 'done' : ''
+                              }`}
+                            onClick={() => {
+                              setPlaying(false);
+                              setStepIdx(i);
+                            }}
+                            title={`Step ${i + 1}`}
+                          />
+                        ))}
+                      </div>
+
+                      <span className="scrub-meta">
+                        Step {stepIdx + 1} / {steps.length}
+                      </span>
+
+                      <button className="speed-btn" onClick={cycleSpeed} title="Playback speed">
+                        {speed}x
+                      </button>
+                    </div>
+                  )}
+                </main>
+
+                <div
+                  className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
+                  onMouseDown={(e) => startDrag('right', e)}
+                  title="Drag to resize right panel"
+                />
+
+                <aside className="right" style={{ width: rightWidth, gap: 0 }}>
+                  <div
+                    className="code-pane-wrap"
+                    style={{ height: codeHeight, minHeight: 140, display: 'flex', flexDirection: 'column', flex: 'none' }}
+                  >
+                    <CodePanel
+                      code={lesson.code}
+                      javaCode={javaCode}
+                      language={language}
+                      activeLine={currentStep.line}
+                      lessonId={lesson.id}
+                    />
+                  </div>
+
+                  <div
+                    className={`resizer-row ${draggingPane === 'code' ? 'dragging' : ''}`}
+                    onMouseDown={startDragCode}
+                    title="Drag to resize code editor height"
+                  />
+
+                  <section className="card step-card">
+                    <div className="step-no">
+                      <span>
+                        WEEK {lesson.week} · DAY {lesson.day}
+                      </span>
+                      <span className={`diff-badge diff-${lesson.difficulty.toLowerCase()}`}>
+                        {lesson.difficulty}
+                      </span>
+                    </div>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        justifyContent: 'space-between',
+                        gap: 8,
+                      }}
+                    >
+                      <h1>{lesson.title}</h1>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, flex: 'none' }}>
+                        <AskChatGptButton
+                          title={lesson.title}
+                          context={lesson.concept}
+                          language={language === 'java' ? 'Java' : 'Python'}
+                          code={language === 'java' ? javaCode : lesson.code}
+                          compact
+                        />
+                        <button
+                          className={`solve-btn ${isSolved ? 'solved' : ''}`}
+                          onClick={() => toggleSolved(lesson.id)}
+                        >
+                          {isSolved ? <CheckCircle2 size={14} /> : <Circle size={14} />}
+                          <span>{isSolved ? 'Solved' : 'Mark Done'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {lesson.concept && (
+                      <div className="concept-box">{renderInlineCode(lesson.concept)}</div>
+                    )}
+
+                    <BookmarkNotesBar
+                      bookmarked={bookmarks.has(`dsa:${lesson.id}`)}
+                      onToggleBookmark={() => toggleBookmark(`dsa:${lesson.id}`)}
+                      note={notes[`dsa:${lesson.id}`] || ''}
+                      onChangeNote={(val) => updateNote(`dsa:${lesson.id}`, val)}
+                    />
+
+                    {/* Prerequisites: Python & Theory Notes */}
+                    <div className="prereq-box">
+                      <div className="prereq-title">
+                        <span>Prerequisites · Learn Needed Concepts</span>
+                        <span>Click to view</span>
+                      </div>
+                      <div className="prereq-chips">
+                        {prereqs.pythonConcepts.map((pc) => (
+                          <button
+                            key={pc.id}
+                            className="prereq-chip py"
+                            onClick={() => {
+                              setConceptId(pc.id);
+                              setReturnToDsa(true);
+                              setMode('python');
+                            }}
+                            title={`Open Python guide: ${pc.title}`}
+                          >
+                            <Code2 size={12} /> {cleanTitle(pc.title.split(':')[0])}
+                          </button>
+                        ))}
+                        {prereqs.theoryNotes.map((tn) => (
+                          <button
+                            key={tn.id}
+                            className={`prereq-chip th ${openTheoryId === tn.id ? 'active' : ''}`}
+                            onClick={() =>
+                              setOpenTheoryId((cur) => (cur === tn.id ? null : tn.id))
+                            }
+                            title={`Read theory note: ${tn.question}`}
+                          >
+                            <BookOpen size={12} /> {tn.question.replace(/^What is (a |an |the )?/i, '').replace(/\?$/, '')}
+                          </button>
+                        ))}
+                      </div>
+                      {activeTheoryNote && (
+                        <div className="prereq-note">
+                          <strong style={{ display: 'block', marginBottom: 3, color: 'var(--ink)' }}>
+                            {activeTheoryNote.question}
+                          </strong>
+                          {renderInlineCode(activeTheoryNote.answer)}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="narrative-box">
+                      <div
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em',
+                          color: 'var(--accent)',
+                          marginBottom: 3,
+                        }}
+                      >
+                        Step {stepIdx + 1} · Line {currentStep.line}
+                      </div>
+                      {renderInlineCode(
+                        language === 'java'
+                          ? currentStep.narrative
+                            .replace(/\bmax_val\b/g, 'maxVal')
+                            .replace(/\bmin_val\b/g, 'minVal')
+                            .replace(/for i, x in enumerate\(nums\):/g, 'for (int x : nums)')
+                            .replace(/len\(nums\)/g, 'nums.length')
+                          : currentStep.narrative
+                      )}
+                    </div>
+
+                    {lesson.hint && (
+                      <>
+                        <button className="hint-toggle" onClick={() => setHintOpen((o) => !o)}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                            <Lightbulb size={14} /> {language === 'java' ? 'Java' : 'Python'} Trick / Hint
+                          </span>
+                          <span>{hintOpen ? 'Hide' : 'Reveal'}</span>
+                        </button>
+                        {hintOpen && <div className="hint-body">{renderInlineCode(lesson.hint)}</div>}
+                      </>
+                    )}
+                  </section>
+                </aside>
+              </div>
+            )}
+
+            {mode === 'python' && (
+              <PythonConceptsView
+                concept={currentConcept}
+                language={language}
+                lessons={LESSONS}
+                solvedIds={solvedIds}
+                onOpenLesson={(id) => {
+                  selectLesson(id);
+                  setMode('dsa');
+                }}
+                hasPrev={conceptIdx > 0}
+                hasNext={conceptIdx < activeConcepts.length - 1}
+                onPrev={() => setConceptId(activeConcepts[conceptIdx - 1].id)}
+                onNext={() => setConceptId(activeConcepts[conceptIdx + 1].id)}
+                backToLessonTitle={returnToDsa ? lesson.title : undefined}
+                onBackToLesson={
+                  returnToDsa
+                    ? () => {
+                      setReturnToDsa(false);
+                      setMode('dsa');
+                    }
+                    : undefined
+                }
+                renderInline={renderInlineCode}
+              />
+            )}
+
+            {mode === 'os' && (() => {
+              const idx = Math.max(0, OS_TOPICS.findIndex((o) => o.id === osId));
+              const topic = OS_TOPICS[idx] || OS_TOPICS[0];
+              return (
+                <DataQaView
+                  topic={{ ...topic, track: 'Operating Systems & Coding' as any }}
+                  hasPrev={idx > 0}
+                  hasNext={idx < OS_TOPICS.length - 1}
+                  onPrev={() => setOsId(OS_TOPICS[idx - 1].id)}
+                  onNext={() => setOsId(OS_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`Operating Systems & Coding:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`Operating Systems & Coding:${topic.id}`)}
+                  note={notes[`Operating Systems & Coding:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`Operating Systems & Coding:${topic.id}`, val)}
+                />
+              );
+            })()}
+
+            {mode === 'dbms' && (() => {
+              const idx = Math.max(0, DBMS_TOPICS.findIndex((d) => d.id === dbmsId));
+              const topic = DBMS_TOPICS[idx] || DBMS_TOPICS[0];
+              return (
+                <DbmsView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < DBMS_TOPICS.length - 1}
+                  onPrev={() => setDbmsId(DBMS_TOPICS[idx - 1].id)}
+                  onNext={() => setDbmsId(DBMS_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`dbms:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`dbms:${topic.id}`)}
+                  note={notes[`dbms:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`dbms:${topic.id}`, val)}
+                />
+              );
+            })()}
+
+            {mode === 'security' && (() => {
+              if (securityId === 23) {
+                return <SecurityMcqQuiz key="sec-mcq-100" />;
+              }
+              if (securityId === 24) {
+                return (
+                  <SecurityMcqQuiz
+                    key="sec-scenario-50"
+                    questions={SECURITY_SCENARIO_MCQS}
+                    storageKey="LayerUp_sec_scenario_answers_v1"
+                    orderStorageKey="LayerUp_sec_scenario_order_v1"
+                    sectionLabel="9. Scenario MCQs · 3 Options Per Question"
+                    title="50 Scenario-Based IT Security MCQs"
+                    description="Real-world workplace scenarios for Round 2 interviews. Pick an option (A / B / C), click See Result on the same row, or view Latest 5 / All Previous / All 50 results."
+                  />
+                );
+              }
+              const idx = Math.max(0, SECURITY_TOPICS.findIndex((s) => s.id === securityId));
+              const topic = SECURITY_TOPICS[idx] || SECURITY_TOPICS[0];
+              return (
+                <SecurityView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < SECURITY_TOPICS.length - 1}
+                  onPrev={() => setSecurityId(SECURITY_TOPICS[idx - 1].id)}
+                  onNext={() => setSecurityId(SECURITY_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`security:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`security:${topic.id}`)}
+                  note={notes[`security:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`security:${topic.id}`, val)}
+                  selectedQaIdx={securityQaIdx}
+                />
+              );
+            })()}
+
+            {mode === 'qa' && (() => {
+              if (qaId === 21) {
+                return (
+                  <SecurityMcqQuiz
+                    key="qa-mcq-50"
+                    questions={QA_MCQS}
+                    storageKey="LayerUp_qa_mcq_answers_v1"
+                    orderStorageKey="LayerUp_qa_mcq_order_v1"
+                    sectionLabel="8. Software QA MCQs · 3 Options Per Question"
+                    title="50 Software QA & Testing MCQs"
+                    description="Test your QA fundamentals, STLC, EP/BVA, bug tracking, API/DB, security QA, and automation skills. Pick A / B / C and check results inline or in checkpoints."
+                  />
+                );
+              }
+              const idx = Math.max(0, QA_TOPICS.findIndex((q) => q.id === qaId));
+              const topic = QA_TOPICS[idx] || QA_TOPICS[0];
+              return (
+                <SecurityView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < QA_TOPICS.length - 1}
+                  onPrev={() => setQaId(QA_TOPICS[idx - 1].id)}
+                  onNext={() => setQaId(QA_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`qa:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`qa:${topic.id}`)}
+                  note={notes[`qa:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`qa:${topic.id}`, val)}
+                  selectedQaIdx={qaSubIdx}
+                  trackLabel="Software QA"
+                />
+              );
+            })()}
+
+            {mode === 'verbal' && (() => {
+          if (verbalId === 12) {
+            return (
+              <SecurityMcqQuiz
+                key="verbal-mcq-50"
+                questions={VERBAL_MCQS}
+                storageKey="LayerUp_verbal_mcq_answers_v1"
+                orderStorageKey="LayerUp_verbal_mcq_order_v1"
+                sectionLabel="4. Verbal Ability MCQs · 3 Options Per Question"
+                title="50 Verbal Ability & English MCQs"
+                description="Practice grammar, error spotting, tenses, prepositions, synonyms/antonyms, idioms, homophones, voice/speech, and para jumbles. Pick A / B / C and check results inline or in checkpoints."
+              />
+            );
+          }
+          const idx = Math.max(0, VERBAL_TOPICS.findIndex((v) => v.id === verbalId));
+          const topic = VERBAL_TOPICS[idx] || VERBAL_TOPICS[0];
+          return (
+            <SecurityView
+              topic={topic}
+              hasPrev={idx > 0}
+              hasNext={idx < VERBAL_TOPICS.length - 1}
+              onPrev={() => setVerbalId(VERBAL_TOPICS[idx - 1].id)}
+              onNext={() => setVerbalId(VERBAL_TOPICS[idx + 1].id)}
+              renderInline={renderInlineCode}
+              bookmarked={bookmarks.has(`verbal:${topic.id}`)}
+              onToggleBookmark={() => toggleBookmark(`verbal:${topic.id}`)}
+              note={notes[`verbal:${topic.id}`] || ''}
+              onChangeNote={(val) => updateNote(`verbal:${topic.id}`, val)}
+              trackLabel="Verbal Ability"
+            />
+          );
+        })()}
+
+        {mode === 'aptitude' && (() => {
+              const idx = Math.max(0, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId));
+              const topic = APTITUDE_TOPICS[idx] || APTITUDE_TOPICS[0];
+              return (
+                <AptitudeView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < APTITUDE_TOPICS.length - 1}
+                  onPrev={() => setAptitudeId(APTITUDE_TOPICS[idx - 1].id)}
+                  onNext={() => setAptitudeId(APTITUDE_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`aptitude:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`aptitude:${topic.id}`)}
+                  note={notes[`aptitude:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`aptitude:${topic.id}`, val)}
+                />
+              );
+            })()}
+
+            {mode === 'dataqa' && (() => {
+              const idx = Math.max(0, DATA_QA_TOPICS.findIndex((d) => d.id === dataQaId));
+              const topic = DATA_QA_TOPICS[idx] || DATA_QA_TOPICS[0];
+              return (
+                <DataQaView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < DATA_QA_TOPICS.length - 1}
+                  onPrev={() => setDataQaId(DATA_QA_TOPICS[idx - 1].id)}
+                  onNext={() => setDataQaId(DATA_QA_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`dataqa:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`dataqa:${topic.id}`)}
+                  note={notes[`dataqa:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`dataqa:${topic.id}`, val)}
+                />
+              );
+            })()}
+
+            {mode === 'interview' && (() => {
+              const idx = Math.max(0, INTERVIEW_TOPICS.findIndex((t) => t.id === interviewId));
+              const topic = INTERVIEW_TOPICS[idx] || INTERVIEW_TOPICS[0];
+              return (
+                <InterviewPrepView
+                  topic={topic}
+                  hasPrev={idx > 0}
+                  hasNext={idx < INTERVIEW_TOPICS.length - 1}
+                  onPrev={() => setInterviewId(INTERVIEW_TOPICS[idx - 1].id)}
+                  onNext={() => setInterviewId(INTERVIEW_TOPICS[idx + 1].id)}
+                  renderInline={renderInlineCode}
+                  bookmarked={bookmarks.has(`interview:${topic.id}`)}
+                  onToggleBookmark={() => toggleBookmark(`interview:${topic.id}`)}
+                  note={notes[`interview:${topic.id}`] || ''}
+                  onChangeNote={(val) => updateNote(`interview:${topic.id}`, val)}
+                />
+              );
+            })()}
+
+            {mode === 'jsreact' && (
+              <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div
+                  className="card"
+                  style={{
+                    padding: '7px 12px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div className="mode-tabs" style={{ padding: 3 }}>
+                    <button
+                      className={`mode-tab ${jsReactSubMode === 'concepts' ? 'active' : ''}`}
+                      style={{ padding: '4px 10px', fontSize: 12.5 }}
+                      onClick={() => setJsReactSubMode('concepts')}
+                    >
+                      JS &amp; React Concepts ({JS_REACT_QUESTIONS.length})
+                    </button>
+                    <button
+                      className={`mode-tab ${jsReactSubMode === 'coding' ? 'active' : ''}`}
+                      style={{ padding: '4px 10px', fontSize: 12.5 }}
+                      onClick={() => {
+                        setJsReactPlaying(false);
+                        setJsReactSubMode('coding');
+                      }}
+                    >
+                      JS Coding Practice ({LESSONS.length})
+                    </button>
+                  </div>
+                  <span style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>
+                    {jsReactSubMode === 'concepts' ? 'Animated Concepts' : 'Live In-Browser JS Runner'}
+                  </span>
+                </div>
+
+                {jsReactSubMode === 'coding' ? (
+                  <JsCodingPracticeView
+                    lesson={lesson}
+                    renderInline={renderInlineCode}
+                    bookmarked={bookmarks.has(`jscoding:${lesson.id}`)}
+                    onToggleBookmark={() => toggleBookmark(`jscoding:${lesson.id}`)}
+                    note={notes[`jscoding:${lesson.id}`] || ''}
+                    onChangeNote={(val) => updateNote(`jscoding:${lesson.id}`, val)}
+                  />
+                ) : (
+                  <div className="dsa-split">
+                    <main className="center">
+                      <div className="canvas">
+                        <JsReactVisualStage question={activeJsReactQ} step={activeJsReactStep} />
+                      </div>
+
+                      <div className="scrubber">
+                        <div className="scrub-controls">
+                          <button
+                            className="icon-btn"
+                            onClick={() => {
+                              setJsReactPlaying(false);
+                              setJsReactStepIdx(0);
+                            }}
+                            title="Reset animation"
+                          >
+                            <RotateCcw size={14} />
+                          </button>
+                          <button
+                            className="icon-btn"
+                            disabled={jsReactStepIdx === 0}
+                            onClick={() => {
+                              setJsReactPlaying(false);
+                              setJsReactStepIdx((p) => Math.max(0, p - 1));
+                            }}
+                            title="Previous step"
+                          >
+                            <SkipBack size={14} />
+                          </button>
+                          <button
+                            className="play-btn"
+                            onClick={() => {
+                              if (jsReactStepIdx >= activeJsReactQ.steps.length - 1) setJsReactStepIdx(0);
+                              setJsReactPlaying((p) => !p);
+                            }}
+                          >
+                            {jsReactPlaying ? <Pause size={14} /> : <Play size={14} />}
+                            <span>{jsReactPlaying ? 'Pause' : 'Play'}</span>
+                          </button>
+                          <button
+                            className="icon-btn"
+                            disabled={jsReactStepIdx >= activeJsReactQ.steps.length - 1}
+                            onClick={() => {
+                              setJsReactPlaying(false);
+                              setJsReactStepIdx((p) => Math.min(activeJsReactQ.steps.length - 1, p + 1));
+                            }}
+                            title="Next step"
+                          >
+                            <SkipForward size={14} />
+                          </button>
+                        </div>
+
+                        <div className="scrub-track">
+                          {activeJsReactQ.steps.map((_, i) => (
+                            <button
+                              key={i}
+                              className={`step-dot ${i === jsReactStepIdx ? 'active' : i < jsReactStepIdx ? 'done' : ''
+                                }`}
+                              onClick={() => {
+                                setJsReactPlaying(false);
+                                setJsReactStepIdx(i);
+                              }}
+                            />
+                          ))}
+                        </div>
+
+                        <span className="scrub-meta">
+                          Step {jsReactStepIdx + 1} / {activeJsReactQ.steps.length}
+                        </span>
+                      </div>
+                    </main>
+
+                    <div
+                      className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
+                      onMouseDown={(e) => startDrag('right', e)}
+                      title="Drag to resize right panel"
+                    />
+
+                    <aside className="right" style={{ width: rightWidth }}>
+                      <section className="card step-card">
+                        <div className="step-no">
+                          <span>{activeJsReactQ.part}</span>
+                          <span className="diff-badge diff-easy">Q{activeJsReactQ.id} / {JS_REACT_QUESTIONS.length}</span>
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+                          <h1>{cleanTitle(activeJsReactQ.title)}</h1>
+                          <div style={{ marginTop: 6, flex: 'none' }}>
+                            <AskChatGptButton
+                              title={cleanTitle(activeJsReactQ.title)}
+                              context={activeJsReactQ.answer}
+                              language={activeJsReactQ.track}
+                              code={activeJsReactQ.code}
+                              compact
+                            />
+                          </div>
+                        </div>
+
+                        <div className="concept-box" style={{ whiteSpace: 'pre-line' }}>
+                          {renderInlineCode(activeJsReactQ.answer)}
+                        </div>
+
+                        <BookmarkNotesBar
+                          bookmarked={bookmarks.has(`jsreact:${activeJsReactQ.id}`)}
+                          onToggleBookmark={() => toggleBookmark(`jsreact:${activeJsReactQ.id}`)}
+                          note={notes[`jsreact:${activeJsReactQ.id}`] || ''}
+                          onChangeNote={(val) => updateNote(`jsreact:${activeJsReactQ.id}`, val)}
+                        />
+
+                        <div className="narrative-box">
+                          <div
+                            style={{
+                              fontSize: 10.5,
+                              fontWeight: 700,
+                              textTransform: 'uppercase',
+                              letterSpacing: '0.06em',
+                              color: 'var(--accent)',
+                              marginBottom: 3,
+                            }}
+                          >
+                            Animation Step {jsReactStepIdx + 1}
+                          </div>
+                          {renderInlineCode(activeJsReactStep.narrative)}
+                        </div>
+                      </section>
+
+                      <div className="card code-card" style={{ minHeight: 160 }}>
+                        <div className="card-head">
+                          <span style={{ fontSize: 12.5, fontWeight: 700 }}>
+                            {activeJsReactQ.track} Example
+                          </span>
+                        </div>
+                        <div className="code" style={{ padding: '12px 14px', whiteSpace: 'pre-wrap' }}>
+                          {activeJsReactQ.code}
+                        </div>
+                        {activeJsReactStep.output && activeJsReactStep.output.length > 0 && (
+                          <div
+                            style={{
+                              padding: '8px 14px',
+                              borderTop: '1px solid var(--code-line)',
+                              background: 'var(--code-bg)',
+                              color: '#34d399',
+                              fontFamily: 'var(--mono)',
+                              fontSize: 12,
+                            }}
+                          >
+                            <strong>Output:</strong> {activeJsReactStep.output.join(' | ')}
+                          </div>
+                        )}
+                      </div>
+                    </aside>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {mode === 'git' && (
+              <div className="dsa-split">
+                <main className="center">
+                  <div className="canvas">
+                    <GitVisualStage question={activeGitQ} step={activeGitStep} />
+                  </div>
+
+                  <div className="scrubber">
+                    <div className="scrub-controls">
+                      <button
+                        className="icon-btn"
+                        onClick={() => {
+                          setGitPlaying(false);
+                          setGitStepIdx(0);
+                        }}
+                        title="Reset animation"
+                      >
+                        <RotateCcw size={14} />
+                      </button>
+                      <button
+                        className="icon-btn"
+                        disabled={gitStepIdx === 0}
+                        onClick={() => {
+                          setGitPlaying(false);
+                          setGitStepIdx((p) => Math.max(0, p - 1));
+                        }}
+                        title="Previous step"
+                      >
+                        <SkipBack size={14} />
+                      </button>
+                      <button
+                        className="play-btn"
+                        onClick={() => {
+                          if (gitStepIdx >= activeGitQ.steps.length - 1) setGitStepIdx(0);
+                          setGitPlaying((p) => !p);
+                        }}
+                      >
+                        {gitPlaying ? <Pause size={14} /> : <Play size={14} />}
+                        <span>{gitPlaying ? 'Pause' : 'Play'}</span>
+                      </button>
+                      <button
+                        className="icon-btn"
+                        disabled={gitStepIdx >= activeGitQ.steps.length - 1}
+                        onClick={() => {
+                          setGitPlaying(false);
+                          setGitStepIdx((p) => Math.min(activeGitQ.steps.length - 1, p + 1));
+                        }}
+                        title="Next step"
+                      >
+                        <SkipForward size={14} />
+                      </button>
+                    </div>
+
+                    <div className="scrub-track">
+                      {activeGitQ.steps.map((_, i) => (
+                        <button
+                          key={i}
+                          className={`step-dot ${i === gitStepIdx ? 'active' : i < gitStepIdx ? 'done' : ''
+                            }`}
+                          onClick={() => {
+                            setGitPlaying(false);
+                            setGitStepIdx(i);
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    <span className="scrub-meta">
+                      Step {gitStepIdx + 1} / {activeGitQ.steps.length}
+                    </span>
+                  </div>
+                </main>
+
+                <div
+                  className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
+                  onMouseDown={(e) => startDrag('right', e)}
+                  title="Drag to resize right panel"
+                />
+
+                <aside className="right" style={{ width: rightWidth }}>
+                  <section className="card step-card">
+                    <div className="step-no">
+                      <span>{activeGitQ.part}</span>
+                      <span className="diff-badge diff-easy">Q{activeGitQ.id} / 50</span>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+                      <h1>{cleanTitle(activeGitQ.title)}</h1>
+                      <div style={{ marginTop: 6, flex: 'none' }}>
+                        <AskChatGptButton
+                          title={cleanTitle(activeGitQ.title)}
+                          context={activeGitQ.answer}
+                          language="Git & GitHub"
+                          code={activeGitStep.cmd}
+                          compact
+                        />
+                      </div>
+                    </div>
+
+                    <div className="concept-box" style={{ whiteSpace: 'pre-line' }}>
+                      {renderInlineCode(activeGitQ.answer)}
+                    </div>
+
+                    <BookmarkNotesBar
+                      bookmarked={bookmarks.has(`git:${activeGitQ.id}`)}
+                      onToggleBookmark={() => toggleBookmark(`git:${activeGitQ.id}`)}
+                      note={notes[`git:${activeGitQ.id}`] || ''}
+                      onChangeNote={(val) => updateNote(`git:${activeGitQ.id}`, val)}
+                    />
+
+                    <div className="narrative-box">
+                      <div
+                        style={{
+                          fontSize: 10.5,
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em',
+                          color: 'var(--accent)',
+                          marginBottom: 3,
+                        }}
+                      >
+                        Animation Step {gitStepIdx + 1}
+                      </div>
+                      {renderInlineCode(activeGitStep.narrative)}
                     </div>
                   </section>
 
                   <div className="card code-card" style={{ minHeight: 160 }}>
                     <div className="card-head">
-                      <span style={{ fontSize: 12.5, fontWeight: 700 }}>
-                        {activeJsReactQ.track} Example
-                      </span>
+                      <span style={{ fontSize: 12.5, fontWeight: 700 }}>Git Commands Trace</span>
                     </div>
-                    <div className="code" style={{ padding: '12px 14px', whiteSpace: 'pre-wrap' }}>
-                      {activeJsReactQ.code}
+                    <div className="code">
+                      {activeGitQ.steps.map((st, idx) => (
+                        <div
+                          key={idx}
+                          className={`code-line ${idx === gitStepIdx ? 'hl' : ''}`}
+                          style={{ cursor: 'pointer' }}
+                          onClick={() => {
+                            setGitPlaying(false);
+                            setGitStepIdx(idx);
+                          }}
+                        >
+                          <span className="cnum">$</span>
+                          <span style={{ whiteSpace: 'pre' }}>{st.cmd}</span>
+                        </div>
+                      ))}
                     </div>
-                    {activeJsReactStep.output && activeJsReactStep.output.length > 0 && (
-                      <div
-                        style={{
-                          padding: '8px 14px',
-                          borderTop: '1px solid var(--code-line)',
-                          background: 'var(--code-bg)',
-                          color: '#34d399',
-                          fontFamily: 'var(--mono)',
-                          fontSize: 12,
-                        }}
-                      >
-                        <strong>Output:</strong> {activeJsReactStep.output.join(' | ')}
-                      </div>
-                    )}
                   </div>
                 </aside>
               </div>
             )}
-          </div>
-        )}
 
-        {mode === 'git' && (
-          <div className="dsa-split">
-            <main className="center">
-              <div className="canvas">
-                <GitVisualStage question={activeGitQ} step={activeGitStep} />
-              </div>
-
-              <div className="scrubber">
-                <div className="scrub-controls">
-                  <button
-                    className="icon-btn"
-                    onClick={() => {
-                      setGitPlaying(false);
-                      setGitStepIdx(0);
-                    }}
-                    title="Reset animation"
-                  >
-                    <RotateCcw size={14} />
-                  </button>
-                  <button
-                    className="icon-btn"
-                    disabled={gitStepIdx === 0}
-                    onClick={() => {
-                      setGitPlaying(false);
-                      setGitStepIdx((p) => Math.max(0, p - 1));
-                    }}
-                    title="Previous step"
-                  >
-                    <SkipBack size={14} />
-                  </button>
-                  <button
-                    className="play-btn"
-                    onClick={() => {
-                      if (gitStepIdx >= activeGitQ.steps.length - 1) setGitStepIdx(0);
-                      setGitPlaying((p) => !p);
-                    }}
-                  >
-                    {gitPlaying ? <Pause size={14} /> : <Play size={14} />}
-                    <span>{gitPlaying ? 'Pause' : 'Play'}</span>
-                  </button>
-                  <button
-                    className="icon-btn"
-                    disabled={gitStepIdx >= activeGitQ.steps.length - 1}
-                    onClick={() => {
-                      setGitPlaying(false);
-                      setGitStepIdx((p) => Math.min(activeGitQ.steps.length - 1, p + 1));
-                    }}
-                    title="Next step"
-                  >
-                    <SkipForward size={14} />
-                  </button>
-                </div>
-
-                <div className="scrub-track">
-                  {activeGitQ.steps.map((_, i) => (
-                    <button
-                      key={i}
-                      className={`step-dot ${i === gitStepIdx ? 'active' : i < gitStepIdx ? 'done' : ''
-                        }`}
-                      onClick={() => {
-                        setGitPlaying(false);
-                        setGitStepIdx(i);
-                      }}
-                    />
-                  ))}
-                </div>
-
-                <span className="scrub-meta">
-                  Step {gitStepIdx + 1} / {activeGitQ.steps.length}
-                </span>
-              </div>
-            </main>
-
-            <div
-              className={`resizer-col ${draggingPane === 'right' ? 'dragging' : ''}`}
-              onMouseDown={(e) => startDrag('right', e)}
-              title="Drag to resize right panel"
-            />
-
-            <aside className="right" style={{ width: rightWidth }}>
-              <section className="card step-card">
-                <div className="step-no">
-                  <span>{activeGitQ.part}</span>
-                  <span className="diff-badge diff-easy">Q{activeGitQ.id} / 50</span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
-                  <h1>{cleanTitle(activeGitQ.title)}</h1>
-                  <div style={{ marginTop: 6, flex: 'none' }}>
-                    <AskChatGptButton
-                      title={cleanTitle(activeGitQ.title)}
-                      context={activeGitQ.answer}
-                      language="Git & GitHub"
-                      code={activeGitStep.cmd}
-                      compact
-                    />
-                  </div>
-                </div>
-
-                <div className="concept-box" style={{ whiteSpace: 'pre-line' }}>
-                  {renderInlineCode(activeGitQ.answer)}
-                </div>
-
-                <BookmarkNotesBar
-                  bookmarked={bookmarks.has(`git:${activeGitQ.id}`)}
-                  onToggleBookmark={() => toggleBookmark(`git:${activeGitQ.id}`)}
-                  note={notes[`git:${activeGitQ.id}`] || ''}
-                  onChangeNote={(val) => updateNote(`git:${activeGitQ.id}`, val)}
+            {mode === 'theory' && (() => {
+              const theoryList =
+                language === 'sql'
+                  ? SQL_THEORY
+                  : language === 'java'
+                    ? [...JAVA_OOP_THEORY, ...ALL_THEORY_QA]
+                    : ALL_THEORY_QA;
+              const tIdx = Math.max(0, theoryList.findIndex((t) => t.id === selectedTheoryId));
+              const pIdx = Math.max(0, PRACTICAL_SOLUTIONS.findIndex((p) => p.id === selectedPracticalId));
+              return (
+                <TheoryView
+                  selectedKind={language === 'sql' ? 'theory' : theoryTab}
+                  theoryItem={theoryList[tIdx] || theoryList[0]}
+                  practicalItem={PRACTICAL_SOLUTIONS[pIdx] || PRACTICAL_SOLUTIONS[0]}
+                  language={language}
+                  lessons={LESSONS}
+                  solvedIds={solvedIds}
+                  onOpenLesson={(id) => {
+                    selectLesson(id);
+                    setMode('dsa');
+                  }}
+                  onOpenSqlQuestion={(sqlId) => {
+                    setSqlQId(sqlId);
+                    setSqlStepIdx(0);
+                    setSqlPlaying(false);
+                    setMode('dsa');
+                  }}
+                  hasPrev={theoryTab === 'theory' ? tIdx > 0 : pIdx > 0}
+                  hasNext={
+                    theoryTab === 'theory'
+                      ? tIdx < theoryList.length - 1
+                      : pIdx < PRACTICAL_SOLUTIONS.length - 1
+                  }
+                  onPrev={() => {
+                    if (theoryTab === 'theory' && tIdx > 0) setSelectedTheoryId(theoryList[tIdx - 1].id);
+                    else if (pIdx > 0) setSelectedPracticalId(PRACTICAL_SOLUTIONS[pIdx - 1].id);
+                  }}
+                  onNext={() => {
+                    if (theoryTab === 'theory' && tIdx < theoryList.length - 1)
+                      setSelectedTheoryId(theoryList[tIdx + 1].id);
+                    else if (pIdx < PRACTICAL_SOLUTIONS.length - 1)
+                      setSelectedPracticalId(PRACTICAL_SOLUTIONS[pIdx + 1].id);
+                  }}
+                  renderInline={renderInlineCode}
                 />
-
-                <div className="narrative-box">
-                  <div
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: 'var(--accent)',
-                      marginBottom: 3,
-                    }}
-                  >
-                    Animation Step {gitStepIdx + 1}
-                  </div>
-                  {renderInlineCode(activeGitStep.narrative)}
-                </div>
-              </section>
-
-              <div className="card code-card" style={{ minHeight: 160 }}>
-                <div className="card-head">
-                  <span style={{ fontSize: 12.5, fontWeight: 700 }}>Git Commands Trace</span>
-                </div>
-                <div className="code">
-                  {activeGitQ.steps.map((st, idx) => (
-                    <div
-                      key={idx}
-                      className={`code-line ${idx === gitStepIdx ? 'hl' : ''}`}
-                      style={{ cursor: 'pointer' }}
-                      onClick={() => {
-                        setGitPlaying(false);
-                        setGitStepIdx(idx);
-                      }}
-                    >
-                      <span className="cnum">$</span>
-                      <span style={{ whiteSpace: 'pre' }}>{st.cmd}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </aside>
-          </div>
-        )}
-
-        {mode === 'theory' && (() => {
-          const theoryList =
-            language === 'sql'
-              ? SQL_THEORY
-              : language === 'java'
-                ? [...JAVA_OOP_THEORY, ...ALL_THEORY_QA]
-                : ALL_THEORY_QA;
-          const tIdx = Math.max(0, theoryList.findIndex((t) => t.id === selectedTheoryId));
-          const pIdx = Math.max(0, PRACTICAL_SOLUTIONS.findIndex((p) => p.id === selectedPracticalId));
-          return (
-            <TheoryView
-              selectedKind={language === 'sql' ? 'theory' : theoryTab}
-              theoryItem={theoryList[tIdx] || theoryList[0]}
-              practicalItem={PRACTICAL_SOLUTIONS[pIdx] || PRACTICAL_SOLUTIONS[0]}
-              language={language}
-              lessons={LESSONS}
-              solvedIds={solvedIds}
-              onOpenLesson={(id) => {
-                selectLesson(id);
-                setMode('dsa');
-              }}
-              onOpenSqlQuestion={(sqlId) => {
-                setSqlQId(sqlId);
-                setSqlStepIdx(0);
-                setSqlPlaying(false);
-                setMode('dsa');
-              }}
-              hasPrev={theoryTab === 'theory' ? tIdx > 0 : pIdx > 0}
-              hasNext={
-                theoryTab === 'theory'
-                  ? tIdx < theoryList.length - 1
-                  : pIdx < PRACTICAL_SOLUTIONS.length - 1
-              }
-              onPrev={() => {
-                if (theoryTab === 'theory' && tIdx > 0) setSelectedTheoryId(theoryList[tIdx - 1].id);
-                else if (pIdx > 0) setSelectedPracticalId(PRACTICAL_SOLUTIONS[pIdx - 1].id);
-              }}
-              onNext={() => {
-                if (theoryTab === 'theory' && tIdx < theoryList.length - 1)
-                  setSelectedTheoryId(theoryList[tIdx + 1].id);
-                else if (pIdx < PRACTICAL_SOLUTIONS.length - 1)
-                  setSelectedPracticalId(PRACTICAL_SOLUTIONS[pIdx + 1].id);
-              }}
-              renderInline={renderInlineCode}
-            />
-          );
-        })()}
-        </>
+              );
+            })()}
+          </>
         )}
       </div>
 
@@ -3409,6 +3580,11 @@ export default function App() {
           setNotFound(false);
           setQaId(id);
           setMode('qa');
+        }}
+        onJumpVerbal={(id) => {
+          setNotFound(false);
+          setVerbalId(id);
+          setMode('verbal');
         }}
         onJumpTheory={(lang, id) => {
           setNotFound(false);

@@ -17,6 +17,7 @@ import { DBMS_TOPICS } from '../data/dbmsTopics';
 import { APTITUDE_TOPICS } from '../data/aptitudeTopics';
 import { SECURITY_TOPICS } from '../data/securityTopics';
 import { QA_TOPICS } from '../data/qaTopics';
+import { VERBAL_TOPICS } from '../data/verbalTopics';
 
 export interface SearchHit {
   key: string;
@@ -41,6 +42,7 @@ interface GlobalSearchModalProps {
   onJumpAptitude: (id: number) => void;
   onJumpSecurity: (id: number) => void;
   onJumpQa: (id: number) => void;
+  onJumpVerbal: (id: number) => void;
   onJumpTheory: (lang: 'python' | 'java' | 'sql', id: number) => void;
 }
 
@@ -59,6 +61,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onJumpAptitude,
   onJumpSecurity,
   onJumpQa,
+  onJumpVerbal,
   onJumpTheory,
 }) => {
   const [query, setQuery] = useState('');
@@ -159,6 +162,17 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           title: d.title.replace(/`/g, ''),
           subtitle: d.category,
           onSelect: () => onJumpDbms(d.id),
+        });
+      }
+    }
+    for (const v of VERBAL_TOPICS) {
+      if (v.title.toLowerCase().includes(q) || v.summary.toLowerCase().includes(q)) {
+        push({
+          key: `verbal-${v.id}`,
+          track: 'Verbal Ability',
+          title: v.title.replace(/`/g, ''),
+          subtitle: `${v.category} · ${v.level}`,
+          onSelect: () => onJumpVerbal(v.id),
         });
       }
     }
