@@ -28,6 +28,7 @@ const TRACK_OPTIONS: TrackOption[] = [
   { value: 'python', label: 'Python', badge: '109 DSA', icon: <Code2 size={15} /> },
   { value: 'java', label: 'Java', badge: 'OOP + DSA', icon: <Cpu size={15} /> },
   { value: 'sql', label: 'SQL', badge: '131 Queries', icon: <Database size={15} /> },
+  { value: 'sqlmcq', label: 'SQL 300 MCQ', badge: '300 · Check AI', icon: <Database size={15} /> },
   { value: 'jsreact', label: 'JS / React', badge: '100 + Coding', icon: <Braces size={15} /> },
   { value: 'git', label: 'Git & GitHub', badge: '50 Visual', icon: <GitBranch size={15} /> },
   { value: 'os', label: 'OS & Coding', badge: 'Core + Code', icon: <Terminal size={15} /> },
@@ -112,11 +113,10 @@ export const TrackDropdown: React.FC<TrackDropdownProps> = ({ value, onChange })
                     onChange(opt.value);
                     setOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-[12.5px] transition-colors cursor-pointer border-0 ${
-                    isSelected
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                      : 'bg-transparent text-[var(--ink)] hover:bg-[var(--surface-2)] font-medium'
-                  }`}
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-[12.5px] transition-colors cursor-pointer border-0 ${isSelected
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                    : 'bg-transparent text-[var(--ink)] hover:bg-[var(--surface-2)] font-medium'
+                    }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <span className={isSelected ? 'text-[var(--accent)]' : 'text-[var(--muted)]'}>

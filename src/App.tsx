@@ -78,13 +78,14 @@ import { ProgressDashboardModal } from './components/ProgressDashboardModal';
 import { DbmsView, AptitudeView } from './components/DbmsAptitudeViews';
 import { SecurityView } from './components/SecurityView';
 import { SecurityMcqQuiz } from './components/SecurityMcqQuiz';
+import { SqlMcqQuiz } from './components/SqlMcqQuiz';
 import { SECURITY_SCENARIO_MCQS } from './data/securityScenarioMcqs';
 import { QA_MCQS } from './data/qaMcqs';
 import { VERBAL_MCQS } from './data/verbalMcqs';
 import { Analytics } from '@vercel/analytics/react';
 import { applyPageSeo } from './utils/seo';
 
-type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security' | 'qa' | 'verbal';
+type AppMode = 'dsa' | 'python' | 'theory' | 'git' | 'jsreact' | 'interview' | 'dataqa' | 'os' | 'dbms' | 'aptitude' | 'security' | 'qa' | 'verbal' | 'sqlmcq';
 
 function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g);
@@ -123,7 +124,7 @@ function parseUrlState(): {
   const path = window.location.pathname.toLowerCase();
   const segments = path.split('/').filter(Boolean);
 
-  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security', 'qa', 'verbal']);
+  const KNOWN_ROOTS = new Set(['python', 'java', 'sql', 'sql-mcq', 'git', 'js-react', 'interview-prep', 'ds-qa', 'os', 'dbms', 'aptitude', 'security', 'qa', 'verbal']);
   let notFound = segments.length > 0 && !KNOWN_ROOTS.has(segments[0]);
 
   const language: Language =
@@ -216,6 +217,8 @@ function parseUrlState(): {
     const idxPos = segments[0] === 'verbal' ? 1 : 2;
     verbalId = numId(idxPos);
     checkBounds(idxPos, VERBAL_TOPICS.length);
+  } else if (segments[1] === 'sql-mcq' || segments[0] === 'sql-mcq') {
+    mode = 'sqlmcq';
   } else if (language === 'sql') {
     sqlId = numId(2);
     checkBounds(2, SQL_QUESTIONS.length);
@@ -261,6 +264,7 @@ function buildUrl(
   if (mode === 'security') return `/security/${securityId || 1}`;
   if (mode === 'qa') return `/qa/${qaId || 1}`;
   if (mode === 'verbal') return `/verbal/${verbalId || 1}`;
+  if (mode === 'sqlmcq') return '/sql-mcq';
   if (language === 'sql') return `/sql/dsa/${sqlId || 1}`;
   return `${base}/dsa/${lessonId}`;
 }
@@ -685,6 +689,14 @@ export default function App() {
         section: 'Verbal Ability',
         itemTitle: t,
       });
+    } else if (mode === 'sqlmcq') {
+      applyPageSeo({
+        title: '300 SQL MCQs + Query Check | Stack Up',
+        description: '300 SQL MCQs across Theory, Find the Bug, Expected Output, and Queries with Write Query & ChatGPT verification.',
+        path,
+        section: 'SQL 300 MCQ',
+        itemTitle: '300 SQL MCQs',
+      });
     } else if (mode === 'aptitude') {
       const a = APTITUDE_TOPICS.find((x) => x.id === aptitudeId) || APTITUDE_TOPICS[0];
       const t = cleanTitle(a.title);
@@ -952,6 +964,9 @@ export default function App() {
     if (mode === 'verbal') {
       const idx = Math.max(1, VERBAL_TOPICS.findIndex((v) => v.id === verbalId) + 1);
       return { name: 'Verbal Ability', done: idx, total: VERBAL_TOPICS.length, label: `${idx}/${VERBAL_TOPICS.length}`, pct: Math.round((idx / VERBAL_TOPICS.length) * 100) };
+    }
+    if (mode === 'sqlmcq') {
+      return { name: 'SQL 300 MCQ', done: 300, total: 300, label: '300 MCQ', pct: 100 };
     }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);
@@ -3012,7 +3027,9 @@ export default function App() {
               );
             })()}
 
-            {mode === 'verbal' && (() => {
+            {mode === 'sqlmcq' && <SqlMcqQuiz />}
+
+        {mode === 'verbal' && (() => {
           if (verbalId === 12) {
             return (
               <SecurityMcqQuiz
