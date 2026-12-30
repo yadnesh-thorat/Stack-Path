@@ -1393,10 +1393,14 @@ textarea:focus-visible {
 
   .py-view {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 12px;
+    gap: 12px !important;
     width: 100%;
     max-width: 100%;
     overflow: visible;
+  }
+
+  .sec-split-handle {
+    display: none !important;
   }
 
   .py-pane {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Check, ChevronDown, Copy, Lightbulb, ShieldCheck } from 'lucide-react';
 import { SecurityTopic } from '../data/securityTopics';
 import { AskChatGptButton } from './AskChatGptButton';
@@ -30,6 +30,34 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
   const [copied, setCopied] = useState(false);
   const [openQa, setOpenQa] = useState<Set<number>>(() => new Set([0]));
   const [qaFilter, setQaFilter] = useState<'all' | 'Basic' | 'Advanced'>('all');
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const [rightPct, setRightPct] = useState<number>(() => {
+    const saved = Number(localStorage.getItem('LayerUp_sec_right_pct'));
+    return saved >= 18 && saved <= 72 ? saved : 44;
+  });
+
+  const startDrag = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setDragging(true);
+    const onMove = (mv: MouseEvent) => {
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pctFromRight = ((rect.right - mv.clientX) / rect.width) * 100;
+      const clamped = Math.min(72, Math.max(18, Math.round(pctFromRight * 10) / 10));
+      setRightPct(clamped);
+      localStorage.setItem('LayerUp_sec_right_pct', String(clamped));
+    };
+    const onUp = () => {
+      setDragging(false);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+  }, []);
 
   useEffect(() => {
     setQaFilter('all');
@@ -65,7 +93,15 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
   };
 
   return (
-    <div className="py-view">
+    <div
+      ref={containerRef}
+      className="py-view"
+      style={{
+        gridTemplateColumns: `minmax(240px, 1fr) 10px minmax(200px, ${rightPct}%)`,
+        gap: 0,
+        userSelect: dragging ? 'none' : undefined,
+      }}
+    >
       <section className="py-pane">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span
@@ -363,6 +399,37 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
           </div>
         </div>
       </section>
+
+      <div
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Drag to resize panels"
+        title="Drag to resize · Double-click to reset"
+        className="sec-split-handle"
+        onMouseDown={startDrag}
+        onDoubleClick={() => {
+          setRightPct(44);
+          localStorage.setItem('LayerUp_sec_right_pct', '44');
+        }}
+        style={{
+          cursor: 'col-resize',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: dragging ? 'var(--accent-soft)' : 'transparent',
+          borderRadius: 6,
+          transition: 'background 120ms ease',
+        }}
+      >
+        <div
+          style={{
+            width: 3,
+            height: 44,
+            borderRadius: 999,
+            background: dragging ? 'var(--accent)' : 'var(--line-2)',
+          }}
+        />
+      </div>
 
       <section className="py-pane" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', background: 'var(--surface-2)' }}>
