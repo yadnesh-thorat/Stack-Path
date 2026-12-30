@@ -24,7 +24,7 @@ export function buildChatGptUrl({
     parts.push(`Concept: ${stripMd(context)}`);
   }
   if (code) {
-    parts.push(`Here is the code/query:\n\`\`\`\n${code.slice(0, 900)}\n\`\`\``);
+    parts.push(`Here is the code/reference:\n\`\`\`\n${code.slice(0, 2500)}\n\`\`\``);
   }
   parts.push(
     'Please explain the intuition step-by-step, walk through an example, mention common edge cases/mistakes, and give me 1-2 follow-up practice variations.'

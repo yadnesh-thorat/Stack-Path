@@ -98,6 +98,25 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
     setTimeout(() => setCopied(false), 1500);
   };
 
+  const fullChatGptContext = [
+    `Section: ${topic.category} · #${topic.id} (${topic.level})`,
+    `Summary: ${topic.summary}`,
+    `Core Concepts & Security Controls:\n${topic.keyPoints.map((p) => `- ${p}`).join('\n')}`,
+    `Beginner Analogy: ${topic.analogy}`,
+    topic.oneLiners.length > 0
+      ? `Interview One-Liners:\n${topic.oneLiners.map((o) => `- Q: ${o.q}\n  A: ${o.a}`).join('\n')}`
+      : '',
+    `Interview Tip: ${topic.interviewTip}`,
+    topic.visual.flow.length > 0
+      ? `Visual Concept (${topic.visual.title}): ${topic.visual.flow.map((n) => (n.sub ? `${n.label} [${n.sub}]` : n.label)).join(' -> ')}\nCaption: ${topic.visual.caption}`
+      : '',
+    topic.interviewQA && topic.interviewQA.length > 0
+      ? `Expected Interview Q&A (${topic.interviewQA.length} items):\n${topic.interviewQA.slice(0, 10).map((qa, i) => `Q${i + 1}: ${qa.q}\nA: ${qa.a}`).join('\n')}${topic.interviewQA.length > 10 ? `\n(...plus ${topic.interviewQA.length - 10} more Q&As in this section)` : ''}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
   return (
     <div
       ref={containerRef}
@@ -140,8 +159,8 @@ export const SecurityView: React.FC<SecurityViewProps> = ({
             )}
             <AskChatGptButton
               title={topic.title}
-              context={topic.summary}
-              language="IT Security"
+              context={fullChatGptContext}
+              language={`IT Security · ${topic.codeLabel}`}
               code={topic.code}
               compact
             />
