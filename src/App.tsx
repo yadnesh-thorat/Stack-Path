@@ -691,11 +691,11 @@ export default function App() {
       });
     } else if (mode === 'sqlmcq') {
       applyPageSeo({
-        title: '300 SQL MCQs + Query Check | Stack Up',
-        description: '300 SQL MCQs across Theory, Find the Bug, Expected Output, and Queries with Write Query & ChatGPT verification.',
+        title: '500 SQL MCQs + Query Check | Stack Up',
+        description: '500 SQL MCQs across Theory, Find the Bug, Expected Output, and Queries with Write Query & ChatGPT verification.',
         path,
-        section: 'SQL 300 MCQ',
-        itemTitle: '300 SQL MCQs',
+        section: 'SQL 500 MCQ',
+        itemTitle: '500 SQL MCQs',
       });
     } else if (mode === 'aptitude') {
       const a = APTITUDE_TOPICS.find((x) => x.id === aptitudeId) || APTITUDE_TOPICS[0];
@@ -966,7 +966,7 @@ export default function App() {
       return { name: 'Verbal Ability', done: idx, total: VERBAL_TOPICS.length, label: `${idx}/${VERBAL_TOPICS.length}`, pct: Math.round((idx / VERBAL_TOPICS.length) * 100) };
     }
     if (mode === 'sqlmcq') {
-      return { name: 'SQL 300 MCQ', done: 300, total: 300, label: '300 MCQ', pct: 100 };
+      return { name: 'SQL 500 MCQ', done: 500, total: 500, label: '500 MCQ', pct: 100 };
     }
     if (mode === 'aptitude') {
       const idx = Math.max(1, APTITUDE_TOPICS.findIndex((a) => a.id === aptitudeId) + 1);

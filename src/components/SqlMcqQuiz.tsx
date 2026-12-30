@@ -49,6 +49,15 @@ function buildSqlCheckUrl(q: SqlMcqItem, userQuery: string, picked?: 0 | 1 | 2):
   return `https://chatgpt.com/?q=${encodeURIComponent(parts.join('\n\n'))}`;
 }
 
+const renderSqlInline = (text: string) => {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) =>
+    part.startsWith('`') && part.endsWith('`')
+      ? <code key={i} style={{ fontFamily: 'var(--mono)', fontSize: '0.92em', padding: '1px 5px', borderRadius: 4, background: 'var(--surface-3)', color: 'var(--ink)' }}>{part.slice(1, -1)}</code>
+      : <React.Fragment key={i}>{part}</React.Fragment>
+  );
+};
+
 export const SqlMcqQuiz: React.FC = () => {
   const [answers, setAnswers] = useState<Record<number, 0 | 1 | 2>>(() => {
     try {
@@ -242,10 +251,10 @@ export const SqlMcqQuiz: React.FC = () => {
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <div>
             <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--accent)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Database size={14} /> SQL Practice · 300 MCQs · Theory, Bugs, Output &amp; Queries
+              <Database size={14} /> SQL Practice · 500 MCQs · Theory, Bugs, Output &amp; Queries
             </div>
             <h1 style={{ margin: '4px 0 2px', fontSize: 21, letterSpacing: '-0.025em', color: 'var(--ink)' }}>
-              300 SQL MCQs + Write Query &amp; ChatGPT Check
+              500 SQL MCQs + Write Query &amp; ChatGPT Check
             </h1>
             <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-2)' }}>
               Pick an option (<strong>A / B / C</strong>) to check inline, or click <strong>Write Query</strong> on any question to type your own SQL and verify it directly in <strong>ChatGPT</strong>.
@@ -287,7 +296,7 @@ export const SqlMcqQuiz: React.FC = () => {
                     fontWeight: 700,
                   }}
                 >
-                  Submit All 300
+                  Submit All 500
                 </button>
               </>
             ) : (
@@ -339,7 +348,7 @@ export const SqlMcqQuiz: React.FC = () => {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search 300 SQL MCQs (e.g. NULL, JOIN, RANK, DEADLOCK)..."
+                placeholder="Search 500 SQL MCQs (e.g. NULL, JOIN, RANK, DEADLOCK)..."
                 style={{
                   flex: '1 1 240px',
                   height: 30,
@@ -421,7 +430,7 @@ export const SqlMcqQuiz: React.FC = () => {
                     ? `Latest ${scopeStats.total} Result: `
                     : resultScope === 'answered'
                       ? `All Previous (${scopeStats.total}) Result: `
-                      : 'Final Score (All 300): '}
+                      : 'Final Score (All 500): '}
                   {scopeStats.correct} / {scopeStats.total} ({scopeStats.pct}%)
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--muted)' }}>
@@ -449,7 +458,7 @@ export const SqlMcqQuiz: React.FC = () => {
               {([
                 { id: 'last5', label: `Latest ${last5Count || 5}` },
                 { id: 'answered', label: `All Previous (${overallStats.answered})` },
-                { id: 'all', label: 'All 300' },
+                { id: 'all', label: 'All 500' },
               ] as const).map((sc) => {
                 const active = resultScope === sc.id;
                 const disabled = sc.id !== 'all' && overallStats.answered === 0;
@@ -543,7 +552,7 @@ export const SqlMcqQuiz: React.FC = () => {
                   <span style={{ fontFamily: 'var(--mono)', fontSize: 11.5, fontWeight: 700, color: 'var(--accent)', marginRight: 8 }}>
                     Q{q.id}.
                   </span>
-                  {q.question}
+                  {renderSqlInline(q.question)}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', flex: 'none' }}>
                   {showInlinePrompt && (
